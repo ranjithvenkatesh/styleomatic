@@ -1,0 +1,68 @@
+import { expect, test as base, type Page } from '@playwright/test'
+
+/** Every test fails if the app contacts another server, sends anything, or logs an error. */
+export const test = base.extend<{ watched: void }>({
+  watched: [
+    async ({ page, baseURL }, use) => {
+      const problems: string[] = []
+      const own = new URL(baseURL!)
+      page.on('request', (r) => {
+        const url = new URL(r.url())
+        if (url.protocol === 'data:' || url.protocol === 'blob:') return
+        if (url.origin !== own.origin || !url.pathname.startsWith(own.pathname)) problems.push(`Foreign address: ${r.url()}`)
+        if (r.method() !== 'GET') problems.push(`Sent data: ${r.method()} ${r.url()}`)
+      })
+      page.on('pageerror', (e) => problems.push(`Error: ${e.message}`))
+      page.on('console', (m) => {
+        if (m.type() === 'error' && !m.text().includes('ERR_INTERNET_DISCONNECTED')) problems.push(`Console: ${m.text()}`)
+      })
+      await use()
+      expect(problems).toEqual([])
+    },
+    { auto: true },
+  ],
+})
+
+export { expect }
+
+/** First visit: choose an avatar, then arrive at "Look starten". */
+export async function setUpAvatar(page: Page, shape = 'Figur 3') {
+  await page.goto('./')
+  await page.getByRole('radio', { name: shape }).check()
+  await page.getByRole('radio', { name: 'Mokka' }).check()
+  await page.getByRole('radio', { name: 'Sommersprossen' }).check()
+  await page.getByRole('button', { name: 'Weiter', exact: true }).click()
+  await expect(page.getByRole('heading', { name: 'Look starten' })).toBeVisible()
+}
+
+export async function startBlank(page: Page) {
+  await setUpAvatar(page)
+  await page.getByRole('button', { name: 'Leer anfangen' }).click()
+  await expect(avatar(page)).toHaveAttribute('data-ready', 'true')
+}
+
+export const avatar = (page: Page) => page.getByRole('img', { name: /Dein Avatar von/ })
+export const slot = (page: Page, name: string) => page.getByRole('navigation', { name: 'Bereiche' }).getByRole('button', { name })
+export const item = (page: Page, name: string) => page.getByRole('list', { name: /Auswahl/ }).getByRole('button', { name, exact: true })
+
+/** The items on the avatar, bottom to top. */
+export async function worn(page: Page) {
+  await expect(avatar(page)).toHaveAttribute('data-ready', 'true')
+  const all = await avatar(page).locator('[data-layer]').evaluateAll((els) => els.map((e) => (e as SVGElement).dataset.layer!))
+  return [...new Set(all.filter((id) => id !== 'avatar'))]
+}
+
+export async function saveAs(page: Page, name: string, occasion: string) {
+  await page.getByRole('button', { name: 'Speichern' }).click()
+  const dialog = page.getByRole('dialog', { name: 'Look speichern' })
+  await dialog.getByLabel('Name').fill(name)
+  await dialog.getByRole('radio', { name: occasion }).check()
+  await dialog.getByRole('button', { name: 'Speichern', exact: true }).click()
+  await expect(page.getByRole('status')).toHaveText(`„${name}“ ist gespeichert.`)
+}
+
+/** The editor fetches the remaining items quietly. Wait for that to finish. */
+export async function allItemsLoaded(page: Page) {
+  const loaded = () => performance.getEntriesByType('resource').filter((r) => r.name.includes('/catalogue/items/')).length
+  await expect.poll(() => page.evaluate(loaded)).toBe(53)
+}

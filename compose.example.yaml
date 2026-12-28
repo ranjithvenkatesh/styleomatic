@@ -1,0 +1,20 @@
+# Copy to the server as compose.yaml, next to .env (see .env.example) and legal/.
+name: styleomatic
+
+services:
+  app:
+    image: ghcr.io/ranjithvenkatesh/styleomatic:${VERSION:?set VERSION in .env}
+    restart: unless-stopped
+    # Keep 127.0.0.1: only the web server on the same machine may reach the app.
+    ports: ["127.0.0.1:${PORT:?set PORT in .env}:8080"]
+    read_only: true
+    tmpfs: ["/tmp:uid=101,gid=101,mode=0700"]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 128m
+    pids_limit: 100
+    volumes:
+      - ./legal:/srv/www/styleomatic/legal:ro
+    logging:
+      driver: json-file
+      options: { max-size: "10m", max-file: "3" }

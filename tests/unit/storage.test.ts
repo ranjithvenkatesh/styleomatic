@@ -1,0 +1,72 @@
+import 'fake-indexeddb/auto'
+import { openDB } from 'idb'
+import { afterEach, describe, expect, it } from 'vitest'
+import { DB_NAME, deleteStorage, openStorage, UPGRADES } from '../../src/storage/db.ts'
+import type { SavedLook } from '../../src/domain/types.ts'
+import { wear } from './helpers.ts'
+
+const look = (id: string, updatedAt: string): SavedLook => ({
+  id, name: `Look ${id}`, occasion: 'school', outfit: wear('hair-fade', 'top-polo'), createdAt: '2026-01-01', updatedAt,
+})
+
+afterEach(deleteStorage)
+
+describe('storage on the device', () => {
+  it('uses a name no other app on the domain has', () => expect(DB_NAME).toBe('styleomatic'))
+
+  it('keeps settings and looks after closing', async () => {
+    const first = await openStorage()
+    await first.set('avatar', { shape: 'e', skin: 'skin-2', face: 'face-grin' })
+    await first.putLook(look('1', '2026-01-01'))
+    first.close()
+
+    const second = await openStorage()
+    expect(await second.get('avatar')).toEqual({ shape: 'e', skin: 'skin-2', face: 'face-grin' })
+    expect(await second.looks()).toEqual([look('1', '2026-01-01')])
+    expect(await second.get('styleNotes')).toBeUndefined()
+    second.close()
+  })
+
+  it('lists the newest look first, updates by id and deletes', async () => {
+    const s = await openStorage()
+    await s.putLook(look('1', '2026-01-01'))
+    await s.putLook(look('2', '2026-01-02'))
+    expect((await s.looks()).map((l) => l.id)).toEqual(['2', '1'])
+    await s.putLook({ ...look('1', '2026-01-03'), name: 'Neu' })
+    expect((await s.looks()).map((l) => l.name)).toEqual(['Neu', 'Look 2'])
+    await s.deleteLook('1')
+    expect((await s.looks()).map((l) => l.id)).toEqual(['2'])
+    s.close()
+  })
+
+  it('opens a database made by version 1 of the app', async () => {
+    // Written out by hand on purpose: this is what phones already hold. Never edit it.
+    const old = await openDB('styleomatic', 1, {
+      upgrade(db) {
+        db.createObjectStore('settings')
+        db.createObjectStore('looks', { keyPath: 'id' })
+        db.createObjectStore('drawings', { keyPath: 'id' })
+      },
+    })
+    await old.put('settings', { shape: 'b', skin: 'skin-1', face: 'face-calm' }, 'avatar')
+    await old.put('looks', look('old', '2026-01-01'))
+    old.close()
+
+    const s = await openStorage()
+    expect((await s.get('avatar'))?.shape).toBe('b')
+    expect((await s.looks()).map((l) => l.id)).toEqual(['old'])
+    expect([...s.db.objectStoreNames]).toEqual(['drawings', 'looks', 'settings'])
+    s.close()
+  })
+
+  it('keeps data when a later version adds a store', async () => {
+    const now = await openStorage()
+    await now.putLook(look('1', '2026-01-01'))
+    now.close()
+
+    const later = await openStorage([...UPGRADES, (db) => void db.createObjectStore('later' as 'looks')])
+    expect(later.db.version).toBe(UPGRADES.length + 1)
+    expect(await later.looks()).toHaveLength(1)
+    later.close()
+  })
+})
