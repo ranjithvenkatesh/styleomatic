@@ -70,6 +70,27 @@ export async function saveAs(page: Page, name: string, occasion: string) {
   await expect(page.getByRole('status')).toHaveText(`„${name}“ ist gespeichert.`)
 }
 
+/** Reload once everything is stored. A write that is still running would be lost, which no person is quick enough to cause. */
+export async function reload(page: Page) {
+  await page.evaluate(
+    () =>
+      new Promise<void>((resolve, reject) => {
+        const open = indexedDB.open('styleomatic')
+        open.onerror = reject
+        open.onsuccess = () => {
+          // The browser runs this only after all earlier writes.
+          const tx = open.result.transaction([...open.result.objectStoreNames], 'readwrite')
+          tx.objectStore('settings').count()
+          tx.oncomplete = () => {
+            open.result.close()
+            resolve()
+          }
+        }
+      }),
+  )
+  await page.reload()
+}
+
 /** A picture made with canvas commands, optionally painted on top of another one. */
 export async function paint(page: Page, commands: string, on?: Buffer, type = 'image/png'): Promise<Buffer> {
   const url = await page.evaluate(

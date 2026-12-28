@@ -1,4 +1,4 @@
-import { avatar, expect, item, saveAs, setUpAvatar, slot, startBlank, test, worn } from './fixtures.ts'
+import { avatar, expect, item, reload, saveAs, setUpAvatar, slot, startBlank, test, worn } from './fixtures.ts'
 
 test('checks out a look full screen, front and back, on a background', async ({ page }) => {
   await setUpAvatar(page)
@@ -26,7 +26,7 @@ test('shows a style note that can be turned off for good', async ({ page }) => {
   await expect(page.getByTestId('style-note')).toContainText('taucht mehrmals auf')
   await page.getByRole('button', { name: 'Stilnotiz ausblenden' }).click()
   await expect(page.getByTestId('style-note')).toHaveCount(0)
-  await page.reload()
+  await reload(page)
   await expect(page.getByRole('button', { name: 'Stilnotiz zeigen' })).toBeVisible()
   await expect(page.getByTestId('style-note')).toHaveCount(0)
 })
@@ -37,7 +37,7 @@ test('saves, reopens, updates, renames, copies and deletes looks', async ({ page
   await saveAs(page, 'Erster Schultag', 'Schule')
 
   await page.goto('./#/looks')
-  await page.reload()
+  await reload(page)
   const look = (name: string) => page.getByRole('listitem', { name: `Look „${name}“`, exact: true })
   await expect(look('Erster Schultag')).toContainText('Schule')
   await expect(page.getByRole('button', { name: /teilen|share/i })).toHaveCount(0)
@@ -65,7 +65,7 @@ test('saves, reopens, updates, renames, copies and deletes looks', async ({ page
   await look('Opas Geburtstag').getByRole('button', { name: 'Löschen' }).click()
   await page.getByRole('dialog').getByRole('button', { name: 'Löschen' }).click()
   await expect(page.getByRole('listitem')).toHaveCount(1)
-  await page.reload()
+  await reload(page)
   await expect(look('Opas Geburtstag (Kopie)')).toBeVisible()
 })
 

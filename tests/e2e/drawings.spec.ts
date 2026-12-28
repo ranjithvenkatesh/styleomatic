@@ -1,5 +1,5 @@
 import type { Page } from '@playwright/test'
-import { addDrawing, avatar, downloaded, expect, item, paint, saveAs, slot, startBlank, test, worn } from './fixtures.ts'
+import { addDrawing, avatar, downloaded, expect, item, paint, reload, saveAs, slot, startBlank, test, worn } from './fixtures.ts'
 
 const SHIRT = 'colour #2f9e8f; rect 270 420 260 340'
 
@@ -65,7 +65,7 @@ test('renames and deletes a drawing; looks that used it still open', async ({ pa
   await slot(page, 'Hose').click()
   await item(page, 'Shorts').click()
   await saveAs(page, 'Selbst gemacht', 'Party')
-  await page.reload()
+  await reload(page)
   await expect.poll(async () => (await worn(page)).some((id) => id.startsWith('own/'))).toBe(true)
 
   await page.getByRole('button', { name: 'Umbenennen' }).click()

@@ -1,4 +1,4 @@
-import { avatar, expect, setUpAvatar, test } from './fixtures.ts'
+import { avatar, expect, reload, setUpAvatar, test } from './fixtures.ts'
 
 test('sets up an avatar without signing up, and changes it later', async ({ page }) => {
   await page.goto('./')
@@ -6,7 +6,7 @@ test('sets up an avatar without signing up, and changes it later', async ({ page
   await expect(page.getByRole('group', { name: 'Figur' }).getByRole('radio')).toHaveCount(6)
   await setUpAvatar(page, 'Figur 5')
 
-  await page.reload()
+  await reload(page)
   await page.getByRole('button', { name: 'Leer anfangen' }).click()
   await expect(avatar(page)).toHaveAttribute('data-shape', 'e')
 

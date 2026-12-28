@@ -1,4 +1,4 @@
-import { addDrawing, avatar, downloaded, expect, item, openSave, paint, saveAs, setUpAvatar, startBlank, test } from './fixtures.ts'
+import { addDrawing, avatar, downloaded, expect, item, openSave, paint, reload, saveAs, setUpAvatar, startBlank, test } from './fixtures.ts'
 
 const load = (page: import('@playwright/test').Page, buffer: Buffer) =>
   page.getByLabel('Sicherung laden').setInputFiles({ name: 'sicherung.zip', mimeType: 'application/zip', buffer })
@@ -68,7 +68,7 @@ test('deletes everything of this app and nothing of another app', async ({ page 
 
   // The app is ready for a fresh start.
   await setUpAvatar(page)
-  await page.reload()
+  await reload(page)
   await expect(page.getByRole('button', { name: /Meine Looks/ })).toHaveCount(0)
 })
 
