@@ -15,7 +15,10 @@ export const test = base.extend<{ watched: void }>({
       })
       page.on('pageerror', (e) => problems.push(`Error: ${e.message}`))
       page.on('console', (m) => {
-        if (m.type() === 'error' && !m.text().includes('ERR_INTERNET_DISCONNECTED')) problems.push(`Console: ${m.text()}`)
+        if (m.type() !== 'error' || m.text().includes('ERR_INTERNET_DISCONNECTED')) return
+        // Playwright's trace recorder tries to read pictures again and is blocked. A blob: address never leaves the browser.
+        if (m.text().startsWith("Connecting to 'blob:")) return
+        problems.push(`Console: ${m.text()}`)
       })
       await use()
       expect(problems).toEqual([])

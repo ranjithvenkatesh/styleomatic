@@ -1,81 +1,105 @@
 # Styleomatic
 
-A web app for mixing and matching outfits on an illustrated avatar. Change
-hair, shawl, accessories, top, bottoms, socks and shoes, then look at the whole
-outfit. The interface is in German.
+Styleomatic is a web app for trying out outfits on a drawn avatar. It is made
+for teens from 13 to 17. The app itself is in German.
 
-Teens can add their own drawings, which only they can see. The app can be
-installed on a phone and works offline after one visit.
+| Make your avatar | Mix clothes | Look at the result | Draw your own |
+| --- | --- | --- | --- |
+| <img src="docs/screenshots/avatar.png" width="200" alt="Choosing a body shape, skin tone and face"> | <img src="docs/screenshots/mix.png" width="200" alt="Changing the top of an outfit"> | <img src="docs/screenshots/look.png" width="200" alt="The finished outfit in a park"> | <img src="docs/screenshots/draw.png" width="200" alt="Getting a template and adding a drawing"> |
 
-There are no accounts and no server-side data. Looks and drawings stay in the
-browser, and the server only hands out files. A zip file in the settings moves
-everything to another phone.
+## What you can do
 
-## Develop
+- Choose a body shape, a skin tone and a face.
+- Change hair, scarf, accessories, top, trousers or skirt, socks and shoes.
+- Shuffle an outfit, and lock the parts you want to keep.
+- Save outfits and compare two of them.
+- Draw your own clothes on a template and wear them.
+- Install the app on a phone and use it without internet.
+- Save everything in one zip file and open it on a new phone.
 
-Needs Node 26 (22.22 or later also works).
+## Privacy
+
+There are no accounts, no ads and no tracking. Outfits and drawings stay on the
+person's own device. The server only sends the app's files.
+
+## Test it on your computer
+
+You need [Git](https://git-scm.com) and [Node.js](https://nodejs.org) 26.
+Version 22.22 or later also works.
+
+1. Get the code and install what it needs:
+
+   ```sh
+   git clone https://github.com/ranjithvenkatesh/styleomatic.git
+   cd styleomatic
+   npm ci
+   ```
+
+2. Start the app:
+
+   ```sh
+   npm run dev
+   ```
+
+3. Open <http://localhost:5173/styleomatic/>. The page updates when you change
+   the code.
+
+Offline use and installing do not work in this mode. To try them, run
+`npm run build` and `npm run preview`, then open
+<http://localhost:4173/styleomatic/>.
+
+### Run the tests
 
 ```sh
-npm ci
-npm run dev        # http://localhost:5173/styleomatic/
-npm test           # unit tests
+npm test                                     # quick tests of the rules
+npx playwright install chromium webkit       # only once
 npm run build
-npx playwright install chromium webkit
-npm run test:e2e   # browser tests, run against the build
+npm run test:e2e                             # tests in real browsers
 ```
 
-The app lives under `/styleomatic/`. To build it for another path, set
-`BASE_PATH`, for example `BASE_PATH=/ npm run build`.
+The browser tests use the last build, so build again after a change.
 
-## Where things are
+## Host it yourself with Docker
 
-| Path | Contents |
-| --- | --- |
-| `catalogue/catalogue.json` | Items, colours, stacking order, skin tones, faces, ready-made looks |
-| `catalogue/drawings/` | One SVG per item, body shape and view |
-| `illustrations/` | Python code that makes the drawings |
-| `src/domain/` | The rules: outfits, shuffle, undo, filters, style notes |
-| `src/own/` | Own drawings: cleaning, trimming and fitting to every body shape |
-| `src/backup/` | The zip file: writing it, and checking it before anything changes |
-| `src/storage/` | Saved looks, drawings and settings in IndexedDB |
-| `src/text.ts` | All interface text |
-| `build/pack-catalogue.ts` | Checks the catalogue and packs each item into one file |
+You need [Docker](https://docs.docker.com/get-docker/) with Docker Compose.
 
-## Add an item
+### Try it first
 
-No code change is needed.
-
-1. Add twelve drawings to `catalogue/drawings/`, named `<id>_<shape>_<view>.svg`.
-   Shapes are `a` to `f`, views are `front` and `back`, and the canvas is
-   400 × 860. Hair can also have parts behind the body, named
-   `<id>-under_<shape>_front.svg`.
-2. Write colours as variables with a default, such as `var(--main,#e8705a)`.
-   Shades can use `color-mix`.
-3. Add an entry to `catalogue/catalogue.json`. The build names any field or
-   drawing that is missing.
-
-To have the drawings fitted to all six body shapes for you, draw the item once in
-`illustrations/items.py` and run `npm run drawings`.
-
-## Run with Docker
+This builds the app and starts it on your computer:
 
 ```sh
 docker build -t styleomatic .
-docker run --rm -p 8080:8080 styleomatic   # http://localhost:8080/styleomatic/
+docker run --rm -p 8080:8080 styleomatic
 ```
 
-## Put it on a server
+Open <http://localhost:8080/styleomatic/>. Press Ctrl+C to stop.
 
-The setup expects a web server that already handles HTTPS, such as Caddy.
+### Put it on a server
 
-1. Make a folder on the server. Copy `compose.example.yaml` to it as
-   `compose.yaml`, and `.env.example` as `.env`. Set the version and a free port.
-2. Add a `legal/` folder with `impressum.html`, `datenschutz.html` and any files
-   they need. They hold contact details, so they are not in this repository. The
-   security policy allows style sheets in files only, not inside the page.
-3. Run `docker compose up -d`.
-4. Let the web server pass on the full path, including `/styleomatic`. For Caddy,
-   inside the block of the domain and before any general rule:
+You need a web server that handles HTTPS, such as Caddy. Without HTTPS, phones
+cannot install the app or use it offline.
+
+1. Make a folder on the server, for example `/opt/styleomatic`. Copy
+   `compose.example.yaml` into it as `compose.yaml`, and `.env.example` as `.env`.
+2. Open `.env`. Set `VERSION` to a version from the
+   [releases](https://github.com/ranjithvenkatesh/styleomatic/tags), without the
+   `v`. Set `PORT` to a free port.
+
+   Is there no release yet, or did you change the code? Then build the image on
+   the server with
+   `docker build -t ghcr.io/ranjithvenkatesh/styleomatic:0.1.0 .` and set
+   `VERSION=0.1.0`.
+3. Make a folder named `legal` next to it, with your own `impressum.html` and
+   `datenschutz.html`. The app links to these two pages. Put styles in a separate
+   CSS file, because the app's security rules block styles inside a page.
+4. Start the app:
+
+   ```sh
+   docker compose up -d
+   ```
+
+5. Send the path `/styleomatic/` from your web server to the app. In Caddy, add
+   these lines inside the block of your domain:
 
    ```caddyfile
    redir /styleomatic /styleomatic/
@@ -84,36 +108,79 @@ The setup expects a web server that already handles HTTPS, such as Caddy.
    }
    ```
 
-   Run `caddy validate` before reloading.
-5. Open `/styleomatic/healthz`. It answers `ok`.
+   Use the port from `.env`. Run `caddy validate`, then reload Caddy.
+6. Open `https://your-domain/styleomatic/healthz`. It should say `ok`.
 
-### Update and roll back
+### Update
+
+Set the new `VERSION` in `.env`, then run:
 
 ```sh
-# Set the new VERSION in .env, then:
 docker compose pull && docker compose up -d
 ```
 
-To roll back, set the old version and run the same command. This is safe only if
-the number of steps in `UPGRADES` in `src/storage/db.ts` did not change between
-the two versions: an older app cannot open a newer database.
+People keep the old version until they accept the update message in the app.
 
-Visitors keep the version they have until they accept the update message.
+### Go back to an older version
 
-### Keep it healthy
+Set the old `VERSION` and run the same command. First check that `UPGRADES` in
+`src/storage/db.ts` has the same number of steps in both versions. If the newer
+version has more, do not go back: the old app cannot open the newer data.
 
-- Let an outside service check `/styleomatic/healthz` and the certificate's expiry date.
-- Release again about once a month, so the image gets security updates.
-- Keep a private copy of the folder on the server and of the web server's settings.
+### Keep it running well
 
-## Release
+- Let a monitoring service check the `healthz` address and the HTTPS certificate.
+- Install a new version about once a month to get security updates.
+- Keep a copy of the server folder somewhere else.
 
-Push a tag such as `v1.0.0`. GitHub Actions runs all tests, scans the image and
-publishes it for Intel and ARM as `ghcr.io/ranjithvenkatesh/styleomatic:1.0.0`.
+### Use another path
 
-Saved data must survive updates: `src/storage/db.ts` explains the rule.
+The app expects the path `/styleomatic/`. For another path, build your own image:
+
+```sh
+docker build --build-arg BASE_PATH=/style/ -t styleomatic .
+```
+
+In `compose.yaml`, change the path of the `legal` folder too.
+
+## Change the app
+
+| Path | What is in it |
+| --- | --- |
+| `catalogue/catalogue.json` | Clothes, colours, skin tones, faces and ready-made outfits |
+| `catalogue/drawings/` | One picture for each item, body shape and view |
+| `illustrations/` | Python code that makes the pictures |
+| `src/domain/` | The rules: outfits, shuffle, undo, filters and style notes |
+| `src/own/` | Own drawings: cleaning them and fitting them to each body shape |
+| `src/backup/` | The zip file |
+| `src/storage/` | Saving on the device |
+| `src/text.ts` | All text in the app |
+
+### Add a piece of clothing
+
+You do not need to change the app's code.
+
+1. Add 12 pictures to `catalogue/drawings/`, named `<id>_<shape>_<view>.svg`. The
+   shapes are `a` to `f`, and the views are `front` and `back`. Each picture is
+   400 × 860. Hair can also have a part behind the body, named
+   `<id>-under_<shape>_front.svg`.
+2. Write colours as variables with a default, such as `var(--main,#e8705a)`.
+3. Add the item to `catalogue/catalogue.json`. If something is missing, the build
+   tells you what.
+
+You can also draw the item once in `illustrations/items.py` and run
+`npm run drawings`. This makes the pictures for all six body shapes.
+
+### Make a release
+
+Push a tag such as `v1.0.0`. GitHub runs all tests, checks the image for known
+security problems, and publishes it as
+`ghcr.io/ranjithvenkatesh/styleomatic:1.0.0`.
+
+Never change or remove an old step in `UPGRADES` in `src/storage/db.ts`. People
+would lose their saved outfits.
 
 ## Licence
 
-The code is under the [MIT licence](LICENSE). The drawings are
+The code is under the [MIT licence](LICENSE). You may not reuse the drawings:
 [all rights reserved](LICENSE-DRAWINGS.md).
