@@ -67,3 +67,11 @@ jobs:
         with: { persist-credentials: false }
       - run: docker build -t styleomatic:test .
       - run: docker/smoke-test.sh styleomatic:test
+      - name: Scan for known security holes that have a fix
+        uses: anchore/scan-action@11983a512817154c80a9db660c1a184be7513ed6 # v7.4.3
+        with:
+          image: styleomatic:test
+          severity-cutoff: high
+          only-fixed: true
+          fail-build: true
+          output-format: table
