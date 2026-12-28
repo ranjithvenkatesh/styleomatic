@@ -103,6 +103,6 @@ test('compares two saved looks side by side, front and back', async ({ page }) =
   await page.getByRole('button', { name: 'Beide umdrehen' }).click()
   for (const side of [left, right]) await expect(side.getByRole('img', { name: 'Dein Avatar von hinten' })).toBeVisible()
 
-  await page.getByRole('button', { name: '„Heiß“ nehmen' }).click()
+  await page.getByRole('button', { name: 'Diesen nehmen: „Heiß“' }).click()
   await expect.poll(() => worn(page)).toContain('top-polo')
 })

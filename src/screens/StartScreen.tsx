@@ -1,6 +1,8 @@
 import { Avatar } from '../components/Avatar.tsx'
-import { Icon } from '../components/Icon.tsx'
+import { Icon, IconButton } from '../components/Icon.tsx'
+import { LegalLinks } from '../components/LegalLinks.tsx'
 import { blankOutfit, wornIn } from '../domain/outfit.ts'
+import { backupDue } from '../domain/reminder.ts'
 import { shuffle } from '../domain/shuffle.ts'
 import type { AvatarChoice, Catalogue, Outfit } from '../domain/types.ts'
 import { go } from '../route.ts'
@@ -21,7 +23,21 @@ export function StartScreen({ catalogue, studio, avatar }: { catalogue: Catalogu
           <Icon name="person" />
           {text.avatar.change}
         </button>
+        <IconButton name="settings" label={text.settings.title} onClick={() => go('settings')} />
       </header>
+      {backupDue({ ...studio, hintAfter: studio.backupHintAfter }, new Date()) && (
+        <aside className="reminder" aria-label={text.settings.backup}>
+          <p>{text.settings.remind}</p>
+          <div className="row">
+            <button type="button" onClick={() => go('settings')}>
+              {text.settings.remindGo}
+            </button>
+            <button type="button" className="quiet" onClick={studio.remindLater}>
+              {text.settings.remindLater}
+            </button>
+          </div>
+        </aside>
+      )}
       <div className="tiles">
         {studio.hasDraft && (
           <button type="button" className="tile" onClick={() => go('edit')}>
@@ -58,6 +74,7 @@ export function StartScreen({ catalogue, studio, avatar }: { catalogue: Catalogu
           </button>
         ))}
       </div>
+      <LegalLinks />
     </main>
   )
 }

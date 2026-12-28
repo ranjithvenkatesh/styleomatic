@@ -39,6 +39,8 @@ export interface Item {
   /** Part of the canvas shown on the item's button: x, y, width, height. */
   thumb: [number, number, number, number]
   thumbView?: View
+  /** Set for a teen's own drawing. */
+  own?: { back: boolean }
   colours: Colour[]
 }
 
@@ -83,6 +85,19 @@ export interface SavedLook {
   outfit: Worn[]
   createdAt: string
   updatedAt: string
+}
+
+/** A teen's own drawing, already cleaned: 800 x 1720 pixels, for body shape a, from the front. */
+export interface Drawing {
+  id: string
+  slot: Slot
+  name: string
+  image: Blob
+  /** The drawing's main colour, such as #1a2b3c. */
+  colour: string
+  /** False for things like glasses, which cannot be seen from behind. */
+  back: boolean
+  createdAt: string
 }
 
 /** SVG code by drawing name, for example "a-front". */

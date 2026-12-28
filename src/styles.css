@@ -136,11 +136,28 @@ legend { padding: 0 0 0.35rem; font-weight: 600; font-size: 0.95rem; }
 .pair .stage { width: 100%; background: var(--stage); border-radius: 22px; padding: 2rem 0 0.6rem; }
 .pair h2 { overflow-wrap: anywhere; }
 
+/* ---- settings and small notes ---- */
+.settings-screen section { display: grid; justify-items: start; gap: 0.6rem; padding: 1.1rem; border: 1.5px solid var(--edge); border-radius: 22px; background: var(--card); }
+.settings-screen p:empty { display: none; }
+[role='alert'] { color: #a32a17; font-weight: 600; }
+.legal { display: flex; flex-wrap: wrap; gap: 0.25rem 1.5rem; }
+.legal a { display: inline-flex; align-items: center; min-height: 44px; color: inherit; }
+.reminder { display: grid; gap: 0.5rem; padding: 0.9rem 1.1rem; border-radius: 22px; background: var(--accent-soft); }
+.update { position: fixed; z-index: 4; inset: auto 0.75rem calc(0.75rem + env(safe-area-inset-bottom)); display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0.6rem 1rem; max-width: 34rem; margin-inline: auto; padding: 0.8rem 1.1rem; border-radius: 20px; background: var(--ink); color: #fff; }
+.file-button { position: relative; display: inline-flex; }
+.file-button input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+.file-button .face { display: grid; place-items: center; width: 100%; min-height: 44px; padding: 0 0.95rem; border: 1.5px solid var(--edge); border-radius: 999px; background: var(--card); font-weight: 600; }
+.file-button input:disabled + .face { opacity: 0.45; }
+.drawing-preview { display: block; width: 100%; height: 220px; border-radius: 16px; background: var(--stage); }
+
 /* ---- dialog and message ---- */
 dialog { border: 0; padding: 0; border-radius: 24px; color: inherit; background: var(--card); width: min(26rem, calc(100vw - 1.5rem)); max-height: calc(100dvh - 2rem); }
 dialog::backdrop { background: rgb(40 30 45 / 0.45); }
 .dialog-body { padding: 1.2rem; display: grid; gap: 1rem; }
 .form { display: grid; gap: 0.8rem; }
+.form p:empty { display: none; }
+.form h3 { font-size: 1rem; margin: 0 0 0.3rem; }
+.form ol { margin: 0; padding-left: 1.3rem; display: grid; gap: 0.3rem; }
 .field { display: grid; gap: 0.3rem; font-weight: 600; }
 .field input { font: inherit; font-weight: 400; min-height: 46px; padding: 0 0.8rem; border: 1.5px solid #8a7f8f; border-radius: 12px; background: var(--card); color: inherit; }
 .toast { position: fixed; z-index: 5; left: 50%; top: calc(4.2rem + env(safe-area-inset-top)); translate: -50% 0; max-width: calc(100vw - 2rem); padding: 0.7rem 1.1rem; border-radius: 16px; background: var(--ink); color: #fff; text-align: center; }

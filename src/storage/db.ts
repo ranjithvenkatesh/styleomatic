@@ -1,5 +1,5 @@
 import { deleteDB, openDB, type DBSchema, type IDBPDatabase, type IDBPTransaction } from 'idb'
-import type { AvatarChoice, SavedLook, Slot, Worn } from '../domain/types.ts'
+import type { AvatarChoice, Drawing, SavedLook, Worn } from '../domain/types.ts'
 
 /** Other apps can share this browser storage, so the name must stay unique. */
 export const DB_NAME = 'styleomatic'
@@ -10,15 +10,9 @@ export interface Settings {
   /** The look being edited, so closing the app does not lose it. */
   draft: { outfit: Worn[]; lookId?: string }
   lastBackup: string
-}
-
-export interface Drawing {
-  id: string
-  slot: Slot
-  name: string
-  image: Blob
-  colour: string
-  createdAt: string
+  installHintSeen: boolean
+  /** No backup reminder before this date. */
+  backupHintAfter: string
 }
 
 interface Schema extends DBSchema {
@@ -68,6 +62,37 @@ export async function openStorage(upgrades: readonly Upgrade[] = UPGRADES) {
     },
     async putLook(look: SavedLook): Promise<void> {
       await db.put('looks', look)
+    },
+    async drawings(): Promise<Drawing[]> {
+      return (await db.getAll('drawings')).sort((a, b) => a.createdAt.localeCompare(b.createdAt))
+    },
+    async putDrawing(drawing: Drawing): Promise<void> {
+      await db.put('drawings', drawing)
+    },
+    async deleteDrawing(id: string): Promise<void> {
+      await db.delete('drawings', id)
+    },
+    /** Replace all data in one step: either everything is written or nothing. */
+    async replaceAll(data: { settings: Partial<Settings>; looks: SavedLook[]; drawings: Drawing[] }): Promise<void> {
+      const tx = db.transaction(['settings', 'looks', 'drawings'], 'readwrite')
+      const writes: Promise<unknown>[] = []
+      try {
+        const [settings, looks, drawings] = [tx.objectStore('settings'), tx.objectStore('looks'), tx.objectStore('drawings')]
+        writes.push(settings.clear(), looks.clear(), drawings.clear())
+        for (const [key, value] of Object.entries(data.settings)) if (value !== undefined) writes.push(settings.put(value, key as keyof Settings))
+        for (const look of data.looks) writes.push(looks.put(look))
+        for (const drawing of data.drawings) writes.push(drawings.put(drawing))
+        await Promise.all([...writes, tx.done])
+      } catch (error) {
+        // Each write reports the cancelled step too. The first error says it all.
+        for (const write of [...writes, tx.done]) write.catch(() => {})
+        try {
+          tx.abort()
+        } catch {
+          // The browser has already cancelled the whole step.
+        }
+        throw error
+      }
     },
     async deleteLook(id: string): Promise<void> {
       await db.delete('looks', id)

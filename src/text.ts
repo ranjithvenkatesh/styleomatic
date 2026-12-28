@@ -1,5 +1,7 @@
+import type { BackupProblem } from './backup/backup.ts'
 import type { StyleNote } from './domain/note.ts'
 import type { Family, Occasion, Season, Slot } from './domain/types.ts'
+import type { DrawingProblem } from './own/canvas.ts'
 
 /**
  * All interface text. Item, colour and background names are in
@@ -7,6 +9,11 @@ import type { Family, Occasion, Season, Slot } from './domain/types.ts'
  */
 
 const list = (names: string[]) => (names.length < 2 ? names.join() : `${names.slice(0, -1).join(', ')} und ${names.at(-1)}`)
+
+const day = (at: Date) => at.toLocaleDateString('de-DE', { day: 'numeric', month: 'long', year: 'numeric' })
+
+const counted = (looks: number, drawings: number) =>
+  `${looks} ${looks === 1 ? 'Look' : 'Looks'} und ${drawings} ${drawings === 1 ? 'Zeichnung' : 'Zeichnungen'}`
 
 const families: Record<Family, string> = {
   red: 'Rot', orange: 'Orange', yellow: 'Gelb', green: 'Grün', blue: 'Blau', purple: 'Lila',
@@ -42,6 +49,7 @@ export const text = {
     face: 'Gesicht',
     done: 'Weiter',
     change: 'Avatar ändern',
+    restore: 'Ich habe schon eine Sicherung',
     label: (view: 'front' | 'back') => (view === 'front' ? 'Dein Avatar von vorn' : 'Dein Avatar von hinten'),
   },
 
@@ -130,7 +138,97 @@ export const text = {
     title: 'Vergleichen',
     turn: 'Beide umdrehen',
     wear: 'Diesen nehmen',
-    wearLabel: (name: string) => `„${name}“ nehmen`,
+    wearLabel: (name: string) => `Diesen nehmen: „${name}“`,
+  },
+
+  drawings: {
+    own: 'Selbst zeichnen',
+    title: (slot: string) => `Eigene Zeichnung: ${slot}`,
+    stepTemplate: '1. Lade die Vorlage herunter und male in deiner Zeichen-App darauf. Bleib innerhalb der gestrichelten Linie.',
+    template: 'Vorlage herunterladen',
+    templateFile: (slot: string) => `Styleomatic-Vorlage-${slot.replace(/[^\p{L}]+/gu, '-')}.png`,
+    stepPick: '2. Speichere dein Bild als PNG oder JPEG und wähle es hier aus. Weiß am Rand wird durchsichtig.',
+    pick: 'Bild auswählen',
+    pickOther: 'Anderes Bild auswählen',
+    working: 'Einen Moment …',
+    private: 'Deine Zeichnung bleibt auf diesem Gerät. Niemand sonst sieht sie.',
+    preview: 'So sieht deine Zeichnung aus',
+    defaultName: 'Meine Zeichnung',
+    fromBehind: 'Auch von hinten zu sehen',
+    add: 'Anziehen',
+    added: (name: string) => `„${name}“ ist gespeichert.`,
+    rename: 'Zeichnung umbenennen',
+    removeDetail: 'In gespeicherten Looks bleibt der Platz dann leer.',
+    saveFailed: 'Die Zeichnung konnte nicht gespeichert werden.',
+    problems: {
+      type: 'Diese Datei geht hier nicht. Nimm ein Bild als PNG, JPEG oder WebP.',
+      size: 'Dieses Bild ist zu groß. Es darf höchstens 10 MB haben.',
+      broken: 'Dieses Bild lässt sich nicht öffnen. Speichere es noch einmal und versuche es wieder.',
+      empty: 'Innerhalb der gestrichelten Linie ist nichts zu sehen. Male auf der Vorlage und lass das Bild gleich groß.',
+    } satisfies Record<DrawingProblem, string>,
+  },
+
+  install: {
+    title: 'Erst die App installieren?',
+    why: 'Auf dem Startbildschirm ist Styleomatic schneller da, geht auch ohne Internet und deine Looks bleiben sicherer erhalten.',
+    now: 'App installieren',
+    android: 'Android (Chrome)',
+    androidSteps: ['Tippe oben rechts auf die drei Punkte.', 'Tippe auf „Zum Startbildschirm hinzufügen“ oder „App installieren“.'],
+    iphone: 'iPhone (Safari)',
+    iphoneSteps: [
+      'Tippe auf das Teilen-Symbol, das Quadrat mit dem Pfeil. Auf manchen iPhones findest du es hinter den drei Punkten.',
+      'Tippe auf „Zum Home-Bildschirm“.',
+      'Öffne Styleomatic über das neue Symbol.',
+    ],
+    iphoneEmpty:
+      'Die installierte App fängt auf dem iPhone leer an. Installiere sie am besten, bevor du Looks speicherst. Schon gespeicherte Looks nimmst du mit einer Sicherung mit.',
+    later: 'Später, erst speichern',
+  },
+
+  update: {
+    title: 'Neue Version',
+    message: 'Es gibt eine neue Version. Dein Look bleibt erhalten.',
+    action: 'Jetzt aktualisieren',
+  },
+
+  settings: {
+    title: 'Einstellungen',
+    backup: 'Sicherung',
+    backupWhy: 'Eine Datei mit deinen Looks, Zeichnungen und deinem Avatar. Damit nimmst du alles auf ein neues Handy mit.',
+    backupFile: (at: Date) => `Styleomatic-Sicherung-${at.toISOString().slice(0, 10)}.zip`,
+    lastBackup: (at: Date) => `Letzte Sicherung: ${day(at)}`,
+    noBackup: 'Noch keine Sicherung.',
+    export: 'Sicherung herunterladen',
+    import: 'Sicherung laden',
+    importAsk: 'Alles durch die Sicherung ersetzen?',
+    importDetail: (at: Date, looks: number, drawings: number) =>
+      `Die Sicherung ist vom ${day(at)} und enthält ${counted(looks, drawings)}. Was jetzt in der App ist, wird gelöscht.`,
+    importAction: 'Ersetzen',
+    imported: 'Deine Sicherung ist geladen.',
+    importFailed: 'Das hat nicht geklappt. Es wurde nichts geändert.',
+    remind: 'Magst du deine Looks mal wieder sichern? Dann sind sie auch nach einem Handywechsel noch da.',
+    remindGo: 'Zur Sicherung',
+    remindLater: 'Später',
+    install: 'App installieren',
+    installWhy: 'So startest du Styleomatic vom Startbildschirm, auch ohne Internet.',
+    installHow: 'So geht es',
+    data: 'Deine Daten',
+    dataWhere: (looks: number, drawings: number) => `Alles liegt nur auf diesem Gerät: ${counted(looks, drawings)}.`,
+    deleteAll: 'Alles löschen',
+    deleteAsk: 'Wirklich alles löschen?',
+    deleteDetail: 'Looks, Zeichnungen und dein Avatar werden gelöscht. Das lässt sich nicht rückgängig machen.',
+    deleteAction: 'Ja, alles löschen',
+    deleted: 'Alles ist gelöscht.',
+    deleteFailed: 'Das Löschen hat nicht geklappt. Schließe andere Fenster von Styleomatic und versuche es noch einmal.',
+    legal: 'Rechtliches',
+    impressum: 'Impressum',
+    privacy: 'Datenschutz',
+    problems: {
+      broken: 'Diese Sicherung ist beschädigt. Es wurde nichts geändert.',
+      foreign: 'Das ist keine Sicherung von Styleomatic. Es wurde nichts geändert.',
+      newer: 'Diese Sicherung stammt aus einer neueren Version. Aktualisiere erst die App. Es wurde nichts geändert.',
+      size: 'Diese Datei ist zu groß. Es wurde nichts geändert.',
+    } satisfies Record<BackupProblem, string>,
   },
 
   note(note: StyleNote): string {
