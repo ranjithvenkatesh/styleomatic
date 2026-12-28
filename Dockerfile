@@ -10,7 +10,7 @@ RUN BASE_PATH="$BASE_PATH" npm run build \
  && cp -r dist/. "/out/www$BASE_PATH" \
  && sed "s|__BASE__|$BASE_PATH|g" docker/nginx.conf > /out/nginx.conf
 
-FROM nginxinc/nginx-unprivileged:1.30-alpine
+FROM nginxinc/nginx-unprivileged:1.31-alpine
 ARG VERSION=dev
 ARG BASE_PATH=/styleomatic/
 ENV HEALTH_URL=http://127.0.0.1:8080${BASE_PATH}healthz
