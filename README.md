@@ -87,8 +87,8 @@ cannot install the app or use it offline.
 
    Is there no release yet, or did you change the code? Then build the image on
    the server with
-   `docker build -t ghcr.io/ranjithvenkatesh/styleomatic:0.1.0 .` and set
-   `VERSION=0.1.0`.
+   `docker build -t ghcr.io/ranjithvenkatesh/styleomatic:0.1.1 .` and set
+   `VERSION=0.1.1`.
 3. Make a folder named `legal` next to it, with your own `impressum.html` and
    `datenschutz.html`. The app links to these two pages. Put styles in a separate
    CSS file, because the app's security rules block styles inside a page.
