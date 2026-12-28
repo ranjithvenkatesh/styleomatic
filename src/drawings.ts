@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { parseCatalogue } from './domain/catalogue.ts'
+import { fitOwn } from './own/registry.ts'
 import type { Bundle, Catalogue } from './domain/types.ts'
 
 const url = (path: string) => `${import.meta.env.BASE_URL}catalogue/${path}`
@@ -22,12 +23,22 @@ export function loadBundle(id: string): Promise<void> {
   if (ready.has(id)) return Promise.resolve()
   let promise = loading.get(id)
   if (!promise) {
-    promise = getJson(id === 'avatar' ? 'avatar.json' : `items/${id}.json`)
+    promise = (id.startsWith('own/') ? fitOwn(id) : getJson(id === 'avatar' || id === 'masks' ? `${id}.json` : `items/${id}.json`))
       .then((bundle) => void ready.set(id, bundle as Bundle))
       .finally(() => loading.delete(id))
     loading.set(id, promise)
   }
   return promise
+}
+
+/** Forget everything drawn for an own drawing that was deleted or replaced. */
+export function dropOwn(id?: string) {
+  for (const [key, bundle] of ready) {
+    if (!key.startsWith(id ? `own/${id}/` : 'own/')) continue
+    const url = /href="(blob:[^"]+)"/.exec(bundle.image ?? '')?.[1]
+    if (url) URL.revokeObjectURL(url)
+    ready.delete(key)
+  }
 }
 
 export const drawing = (bundle: string, name: string): string | undefined => ready.get(bundle)?.[name]

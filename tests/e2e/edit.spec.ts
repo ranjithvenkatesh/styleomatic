@@ -127,7 +127,7 @@ test('filters items, shows them in the wanted colour and clears an empty result'
   await pick('Lila', 'Familie')
   await expect(page.getByText('Dazu gibt es hier nichts.')).toBeVisible()
   await page.getByRole('button', { name: 'Filter löschen' }).click()
-  await expect(page.getByRole('list', { name: /Auswahl/ }).getByRole('button')).toHaveCount(7)
+  await expect(page.getByRole('list', { name: /Auswahl/ }).getByRole('button')).toHaveCount(8)
 })
 
 test('starts from a ready-made look or a shuffled one', async ({ page }) => {

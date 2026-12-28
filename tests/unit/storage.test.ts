@@ -2,7 +2,7 @@ import 'fake-indexeddb/auto'
 import { openDB } from 'idb'
 import { afterEach, describe, expect, it } from 'vitest'
 import { DB_NAME, deleteStorage, openStorage, UPGRADES } from '../../src/storage/db.ts'
-import type { SavedLook } from '../../src/domain/types.ts'
+import type { Drawing, SavedLook } from '../../src/domain/types.ts'
 import { wear } from './helpers.ts'
 
 const look = (id: string, updatedAt: string): SavedLook => ({
@@ -68,5 +68,44 @@ describe('storage on the device', () => {
     expect(later.db.version).toBe(UPGRADES.length + 1)
     expect(await later.looks()).toHaveLength(1)
     later.close()
+  })
+
+  const drawing: Drawing = {
+    id: 'd', slot: 'top', name: 'Blitz', image: new Blob(['x']), colour: '#112233', back: true, createdAt: '2026-01-01T00:00:00.000Z',
+  }
+
+  it('keeps, changes and deletes own drawings', async () => {
+    const s = await openStorage()
+    await s.putDrawing(drawing)
+    await s.putDrawing({ ...drawing, name: 'Donner' })
+    const [kept] = await s.drawings()
+    expect(kept).toMatchObject({ name: 'Donner', colour: '#112233' })
+    expect(kept!.image.type).toBe('image/png')
+    expect(await kept!.image.text()).toBe('x')
+    // Plain bytes, not a blob: iPhones refuse blobs in private browsing.
+    expect((await s.db.getAll('drawings'))[0]!.image).not.toBeInstanceOf(Blob)
+    await s.deleteDrawing('d')
+    expect(await s.drawings()).toEqual([])
+    s.close()
+  })
+
+  it('replaces everything at once, or nothing if one part fails', async () => {
+    const s = await openStorage()
+    await s.set('avatar', { shape: 'a', skin: 'skin-1', face: 'face-calm' })
+    await s.putLook(look('old', '2026-01-01'))
+
+    // A look without an id cannot be stored. It comes after the old data was cleared.
+    const broken = { ...look('x', '2026-01-02'), id: undefined } as unknown as SavedLook
+    await expect(s.replaceAll({ settings: {}, looks: [look('new', '2026-01-02'), broken], drawings: [drawing] })).rejects.toThrow()
+    expect((await s.looks()).map((l) => l.id)).toEqual(['old'])
+    expect((await s.get('avatar'))?.shape).toBe('a')
+    expect(await s.drawings()).toEqual([])
+
+    await s.replaceAll({ settings: { styleNotes: false }, looks: [look('new', '2026-01-02')], drawings: [drawing] })
+    expect((await s.looks()).map((l) => l.id)).toEqual(['new'])
+    expect(await s.get('avatar')).toBeUndefined()
+    expect(await s.get('styleNotes')).toBe(false)
+    expect(await s.drawings()).toHaveLength(1)
+    s.close()
   })
 })

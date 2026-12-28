@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs'
 import { expect, test as base, type Page } from '@playwright/test'
 
 /** Every test fails if the app contacts another server, sends anything, or logs an error. */
@@ -14,7 +15,10 @@ export const test = base.extend<{ watched: void }>({
       })
       page.on('pageerror', (e) => problems.push(`Error: ${e.message}`))
       page.on('console', (m) => {
-        if (m.type() === 'error' && !m.text().includes('ERR_INTERNET_DISCONNECTED')) problems.push(`Console: ${m.text()}`)
+        if (m.type() !== 'error' || m.text().includes('ERR_INTERNET_DISCONNECTED')) return
+        // Playwright's trace recorder tries to read pictures again and is blocked. A blob: address never leaves the browser.
+        if (m.text().startsWith("Connecting to 'blob:")) return
+        problems.push(`Console: ${m.text()}`)
       })
       await use()
       expect(problems).toEqual([])
@@ -52,13 +56,79 @@ export async function worn(page: Page) {
   return [...new Set(all.filter((id) => id !== 'avatar'))]
 }
 
-export async function saveAs(page: Page, name: string, occasion: string) {
+/** Before the very first save the app suggests installing. */
+export async function openSave(page: Page) {
   await page.getByRole('button', { name: 'Speichern' }).click()
+  const later = page.getByRole('button', { name: 'Später, erst speichern' })
+  await expect(later.or(page.getByRole('dialog', { name: 'Look speichern' }))).toBeVisible()
+  if (await later.isVisible()) await later.click()
+}
+
+export async function saveAs(page: Page, name: string, occasion: string) {
+  await openSave(page)
   const dialog = page.getByRole('dialog', { name: 'Look speichern' })
   await dialog.getByLabel('Name').fill(name)
   await dialog.getByRole('radio', { name: occasion }).check()
   await dialog.getByRole('button', { name: 'Speichern', exact: true }).click()
   await expect(page.getByRole('status')).toHaveText(`„${name}“ ist gespeichert.`)
+}
+
+/** Reload once everything is stored. A write that is still running would be lost, which no person is quick enough to cause. */
+export async function reload(page: Page) {
+  await page.evaluate(
+    () =>
+      new Promise<void>((resolve, reject) => {
+        const open = indexedDB.open('styleomatic')
+        open.onerror = reject
+        open.onsuccess = () => {
+          // The browser runs this only after all earlier writes.
+          const tx = open.result.transaction([...open.result.objectStoreNames], 'readwrite')
+          tx.objectStore('settings').count()
+          tx.oncomplete = () => {
+            open.result.close()
+            resolve()
+          }
+        }
+      }),
+  )
+  await page.reload()
+}
+
+/** A picture made with canvas commands, optionally painted on top of another one. */
+export async function paint(page: Page, commands: string, on?: Buffer, type = 'image/png'): Promise<Buffer> {
+  const url = await page.evaluate(
+    async ([code, under, mime]) => {
+      const canvas = Object.assign(document.createElement('canvas'), { width: 800, height: 1720 })
+      const ctx = canvas.getContext('2d')!
+      if (under) {
+        const image = new Image()
+        image.src = under
+        await image.decode()
+        ctx.drawImage(image, 0, 0)
+      }
+      for (const line of code!.split(';')) {
+        const [name, ...args] = line.trim().split(' ')
+        if (name === 'colour') ctx.fillStyle = args[0]!
+        if (name === 'rect') ctx.fillRect(...(args.map(Number) as [number, number, number, number]))
+      }
+      return canvas.toDataURL(mime)
+    },
+    [commands, on && `data:image/png;base64,${on.toString('base64')}`, type],
+  )
+  return Buffer.from(url.split(',')[1]!, 'base64')
+}
+
+export async function downloaded(page: Page, button: string): Promise<{ name: string; data: Buffer }> {
+  const [download] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: button }).click()])
+  return { name: download.suggestedFilename(), data: readFileSync(await download.path()) }
+}
+
+export async function addDrawing(page: Page, data: Buffer, name: string, mimeType = 'image/png') {
+  await page.getByRole('button', { name: 'Selbst zeichnen' }).click()
+  await page.getByLabel('Bild auswählen').setInputFiles({ name: 'bild.png', mimeType, buffer: data })
+  await page.getByLabel('Name').fill(name)
+  await page.getByRole('button', { name: 'Anziehen' }).click()
+  await expect(item(page, name)).toHaveAttribute('aria-pressed', 'true')
 }
 
 /** The editor fetches the remaining items quietly. Wait for that to finish. */

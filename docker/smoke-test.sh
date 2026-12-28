@@ -26,7 +26,19 @@ expect "script" "$(status "$script")" 200
 expect "script is cached" "$(header "$script" cache-control)" immutable
 expect "page is checked on each visit" "$(header "$base" cache-control)" no-cache
 expect "security policy" "$(header "$base" content-security-policy)" "default-src 'none'"
+expect "service worker" "$(status "${base}sw.js")" 200
+expect "service worker is checked on each visit" "$(header "${base}sw.js" cache-control)" no-cache
+expect "manifest" "$(header "${base}manifest.webmanifest" content-type)" application/manifest+json
 expect "catalogue" "$(status "${base}catalogue/catalogue.json")" 200
 expect "missing item" "$(status "${base}catalogue/items/none.json")" 404
 expect "missing legal page" "$(status "${base}legal/impressum")" 404
 [ "$base" = / ] || expect "outside the app" "$(status /)" 40
+
+# The log must not say who visited.
+log=$(docker logs "$id" 2>/dev/null)
+expect "log is written" "$log" "GET ${base}index.html 200"
+if echo "$log" | grep -Eq '([0-9]{1,3}\.){3}[0-9]{1,3}|curl'; then
+  echo "FAIL the log holds an address or browser details"
+  exit 1
+fi
+echo "ok   log holds no address or browser details"

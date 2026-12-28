@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Avatar } from '../components/Avatar.tsx'
-import { Dialog } from '../components/Dialog.tsx'
+import { ConfirmDialog } from '../components/ConfirmDialog.tsx'
 import { IconButton } from '../components/Icon.tsx'
 import { SaveDialog } from '../components/SaveDialog.tsx'
 import { restore } from '../domain/outfit.ts'
@@ -83,24 +83,15 @@ export function LooksScreen({ catalogue, studio, avatar }: { catalogue: Catalogu
         />
       )}
       {removing && (
-        <Dialog title={text.looks.removeAsk(removing.name)} onClose={() => setRemoving(undefined)}>
-          <div className="form">
-            <button
-              type="button"
-              className="primary"
-              onClick={() => {
-                void studio.deleteLook(removing)
-                setPicked((old) => old.filter((id) => id !== removing.id))
-                setRemoving(undefined)
-              }}
-            >
-              {text.looks.remove}
-            </button>
-            <button type="button" className="quiet" onClick={() => setRemoving(undefined)}>
-              {text.cancel}
-            </button>
-          </div>
-        </Dialog>
+        <ConfirmDialog
+          title={text.looks.removeAsk(removing.name)}
+          action={text.looks.remove}
+          onConfirm={() => {
+            void studio.deleteLook(removing)
+            setPicked((old) => old.filter((id) => id !== removing.id))
+          }}
+          onClose={() => setRemoving(undefined)}
+        />
       )}
     </main>
   )
