@@ -1,7 +1,9 @@
 import { useEffect, useRef, useState, type PointerEvent } from 'react'
 import { Avatar } from '../components/Avatar.tsx'
 import { Choice } from '../components/Choice.tsx'
+import { ConfirmDialog } from '../components/ConfirmDialog.tsx'
 import { Dialog } from '../components/Dialog.tsx'
+import { AddDrawingDialog, EditDrawingDialog } from '../components/DrawingDialog.tsx'
 import { Icon, IconButton } from '../components/Icon.tsx'
 import { ItemThumb } from '../components/ItemThumb.tsx'
 import { SaveButton } from '../components/SaveButton.tsx'
@@ -13,6 +15,7 @@ import { shuffle } from '../domain/shuffle.ts'
 import {
   FAMILIES, OCCASIONS, SEASONS, SLOTS, type AvatarChoice, type Catalogue, type Item, type Slot, type View,
 } from '../domain/types.ts'
+import { itemIdOf } from '../own/registry.ts'
 import { go } from '../route.ts'
 import type { Studio } from '../studio.ts'
 import { text } from '../text.ts'
@@ -26,12 +29,13 @@ export function EditScreen({ catalogue, studio, avatar }: { catalogue: Catalogue
   const [view, setView] = useState<View>('front')
   const [filter, setFilter] = useState<Filter>({})
   const [filterOpen, setFilterOpen] = useState(false)
+  const [dialog, setDialog] = useState<'add' | 'rename' | 'delete'>()
   const swipeStart = useRef<number | undefined>(undefined)
 
   useEffect(() => {
     // Fetch the rest quietly, so later swaps need no network.
     const timer = setTimeout(() => {
-      for (const item of catalogue.items) loadBundle(item.id).catch(() => {})
+      for (const item of catalogue.items) if (!item.own) loadBundle(item.id).catch(() => {})
     }, 800)
     return () => clearTimeout(timer)
   }, [catalogue])
@@ -42,6 +46,7 @@ export function EditScreen({ catalogue, studio, avatar }: { catalogue: Catalogue
   // Colours are shown for the piece tapped last, or for the one put on last.
   const active = worn.find((w) => w.item === chosen) ?? worn.at(-1)
   const activeItem = active && findItem(catalogue, active.item)
+  const activeDrawing = activeItem?.own && studio.drawings.find((d) => itemIdOf(d) === activeItem.id)
 
   const tap = (item: Item) => {
     const current = worn.find((w) => w.item === item.id)
@@ -55,6 +60,15 @@ export function EditScreen({ catalogue, studio, avatar }: { catalogue: Catalogue
     setChosen(item.id)
     studio.wear((o) => putOn(catalogue, o, item, filteredColour(item, filter)?.id))
   }
+
+  // A new drawing is put on as soon as it is part of the catalogue.
+  const [fresh, setFresh] = useState<string>()
+  useEffect(() => {
+    const item = fresh && findItem(catalogue, fresh)
+    if (!item) return
+    setFresh(undefined)
+    studio.wear((o) => putOn(catalogue, o, item))
+  }, [fresh, catalogue, studio])
 
   const release = (e: PointerEvent) => {
     const from = swipeStart.current
@@ -166,10 +180,29 @@ export function EditScreen({ catalogue, studio, avatar }: { catalogue: Catalogue
                 </li>
               )
             })}
+            {!isActive(filter) && (
+              <li>
+                <button type="button" className="item" aria-haspopup="dialog" onClick={() => setDialog('add')}>
+                  <Icon name="pencil" />
+                  <span>{text.drawings.own}</span>
+                </button>
+              </li>
+            )}
           </ul>
         )}
 
-        {active && activeItem && (
+        {activeDrawing && (
+          <div className="row" role="group" aria-label={activeDrawing.name}>
+            <strong>{activeDrawing.name}</strong>
+            <button type="button" onClick={() => setDialog('rename')}>
+              {text.looks.rename}
+            </button>
+            <button type="button" onClick={() => setDialog('delete')}>
+              {text.looks.remove}
+            </button>
+          </div>
+        )}
+        {active && activeItem && !activeItem.own && (
           <Choice
             name="colour"
             className="chips colours"
@@ -181,6 +214,39 @@ export function EditScreen({ catalogue, studio, avatar }: { catalogue: Catalogue
         )}
       </div>
 
+      {dialog === 'add' && (
+        <AddDrawingDialog
+          slot={slot}
+          onClose={() => setDialog(undefined)}
+          onAdd={async (details) => {
+            setDialog(undefined)
+            const added = await studio.addDrawing({ slot, ...details })
+            if (!added) return
+            setChosen(itemIdOf(added))
+            studio.setMessage(text.drawings.added(added.name))
+            setFresh(itemIdOf(added))
+          }}
+        />
+      )}
+      {dialog === 'rename' && activeDrawing && (
+        <EditDrawingDialog
+          drawing={activeDrawing}
+          onClose={() => setDialog(undefined)}
+          onSave={(details) => {
+            setDialog(undefined)
+            void studio.updateDrawing(activeDrawing, details)
+          }}
+        />
+      )}
+      {dialog === 'delete' && activeDrawing && (
+        <ConfirmDialog
+          title={text.looks.removeAsk(activeDrawing.name)}
+          detail={text.drawings.removeDetail}
+          action={text.looks.remove}
+          onConfirm={() => void studio.deleteDrawing(activeDrawing)}
+          onClose={() => setDialog(undefined)}
+        />
+      )}
       {filterOpen && <FilterDialog filter={filter} onChange={setFilter} onClose={() => setFilterOpen(false)} />}
     </main>
   )

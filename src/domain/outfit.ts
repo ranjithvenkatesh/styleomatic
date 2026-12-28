@@ -1,5 +1,5 @@
 import { findItem, itemsIn } from './catalogue.ts'
-import type { AvatarChoice, Catalogue, Item, Outfit, Slot, View, Worn } from './types.ts'
+import type { AvatarChoice, Catalogue, Item, Outfit, Shape, Slot, View, Worn } from './types.ts'
 
 export const MAX_ACCESSORIES = 4
 
@@ -98,6 +98,12 @@ export interface Layer {
   below?: number
 }
 
+/** Built-in items share one bundle per item. Own drawings are fitted one view at a time. */
+export function itemLayer(item: Item, roles: Record<string, string>, shape: Shape, view: View): Layer {
+  if (item.own) return { bundle: `own/${item.id}/${shape}-${view}`, drawing: 'image', roles: {} }
+  return { bundle: item.id, drawing: `${shape}-${view}`, roles }
+}
+
 /** The drawings that make up the avatar, bottom to top. */
 export function layersOf(catalogue: Catalogue, outfit: Outfit, avatar: AvatarChoice, view: View): Layer[] {
   const { shape } = avatar
@@ -126,9 +132,10 @@ export function layersOf(catalogue: Catalogue, outfit: Outfit, avatar: AvatarCho
   }
   for (const { item, roles } of worn) {
     if (hidden.has(item.slot)) continue
+    if (item.own && view === 'back' && !item.own.back) continue
     const tuck = item.slot === 'hair' && below !== undefined ? { below } : {}
-    ;(byLayer[item.layer] ??= []).push({ bundle: item.id, drawing: `${shape}-${view}`, roles, ...tuck })
-    if (item.slot === 'hair' && view === 'front')
+    ;(byLayer[item.layer] ??= []).push({ ...itemLayer(item, roles, shape, view), ...tuck })
+    if (item.slot === 'hair' && view === 'front' && !item.own)
       (byLayer['hair-under'] ??= []).push({ bundle: item.id, drawing: `under-${shape}-front`, roles, ...tuck })
   }
   return catalogue.order.flatMap((name) => byLayer[name] ?? [])

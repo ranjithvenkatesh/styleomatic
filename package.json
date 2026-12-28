@@ -16,11 +16,14 @@
     "drawings": "python3 illustrations/generate.py"
   },
   "dependencies": {
+    "fflate": "^0.8.4",
     "idb": "^8.0.4",
     "react": "^19.3.1",
-    "react-dom": "^19.3.1"
+    "react-dom": "^19.3.1",
+    "workbox-window": "^7.4.1"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
     "@playwright/test": "^1.66.1",
     "@testing-library/react": "^16.3.3",
     "@types/node": "^26.6.12",
@@ -31,6 +34,7 @@
     "jsdom": "^31.3.0",
     "typescript": "^7.1.2",
     "vite": "^8.4.6",
+    "vite-plugin-pwa": "^2.0.0",
     "vitest": "^5.1.2"
   }
 }

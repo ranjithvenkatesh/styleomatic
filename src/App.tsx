@@ -7,9 +7,11 @@ import { CompareScreen } from './screens/CompareScreen.tsx'
 import { EditScreen } from './screens/EditScreen.tsx'
 import { LooksScreen } from './screens/LooksScreen.tsx'
 import { PreviewScreen } from './screens/PreviewScreen.tsx'
+import { SettingsScreen } from './screens/SettingsScreen.tsx'
 import { StartScreen } from './screens/StartScreen.tsx'
 import { useStudio } from './studio.ts'
 import { text } from './text.ts'
+import { useUpdate } from './update.ts'
 
 export function App() {
   const [catalogue, setCatalogue] = useState<Catalogue>()
@@ -24,7 +26,7 @@ export function App() {
   }, [])
   useEffect(load, [load])
 
-  if (catalogue) return <Studio catalogue={catalogue} />
+  if (catalogue) return <Studio builtIn={catalogue} />
   return (
     <main className="screen centre">
       <p role="status">{failed ? text.loadFailed : text.loading}</p>
@@ -37,8 +39,10 @@ export function App() {
   )
 }
 
-function Studio({ catalogue }: { catalogue: Catalogue }) {
-  const studio = useStudio(catalogue)
+function Studio({ builtIn }: { builtIn: Catalogue }) {
+  const studio = useStudio(builtIn)
+  const { catalogue } = studio
+  const update = useUpdate()
   const route = useRoute()
   const { message, setMessage, avatar } = studio
 
@@ -55,7 +59,11 @@ function Studio({ catalogue }: { catalogue: Catalogue }) {
       </main>
     )
 
+  // Never interrupt a look: the message waits until the teen leaves the editor.
+  const busy = avatar && ['edit', 'preview', 'compare'].includes(route.screen)
+
   const screen = () => {
+    if (route.screen === 'settings') return <SettingsScreen studio={studio} />
     // Nothing else makes sense before there is an avatar.
     if (!avatar || route.screen === 'avatar') return <AvatarScreen catalogue={catalogue} studio={studio} />
     const props = { catalogue, studio, avatar }
@@ -72,6 +80,14 @@ function Studio({ catalogue }: { catalogue: Catalogue }) {
   return (
     <>
       {screen()}
+      {update && !busy && (
+        <aside className="update" aria-label={text.update.title}>
+          <p>{text.update.message}</p>
+          <button type="button" className="primary" onClick={update}>
+            {text.update.action}
+          </button>
+        </aside>
+      )}
       <div className="toast" role="status">
         {message}
       </div>

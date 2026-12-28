@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Avatar } from '../components/Avatar.tsx'
 import { Choice } from '../components/Choice.tsx'
 import { LayerDrawing } from '../components/Layers.tsx'
+import { LegalLinks } from '../components/LegalLinks.tsx'
 import { useBundles } from '../drawings.ts'
 import { layersOf, wornIn } from '../domain/outfit.ts'
 import type { AvatarChoice, Catalogue, Outfit } from '../domain/types.ts'
@@ -65,6 +66,12 @@ export function AvatarScreen({ catalogue, studio }: { catalogue: Catalogue; stud
         >
           {text.avatar.done}
         </button>
+        {!studio.avatar && (
+          <button type="button" className="quiet" onClick={() => go('settings')}>
+            {text.avatar.restore}
+          </button>
+        )}
+        <LegalLinks />
       </div>
     </main>
   )
