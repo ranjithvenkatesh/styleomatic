@@ -18,8 +18,14 @@ export interface Settings {
 interface Schema extends DBSchema {
   settings: { key: keyof Settings; value: Settings[keyof Settings] }
   looks: { key: string; value: SavedLook }
-  drawings: { key: string; value: Drawing }
+  drawings: { key: string; value: StoredDrawing }
 }
+
+/** The picture is kept as plain bytes, because iPhones refuse blobs in private browsing. */
+type StoredDrawing = Omit<Drawing, 'image'> & { image: ArrayBuffer }
+
+const pack = async (d: Drawing): Promise<StoredDrawing> => ({ ...d, image: await d.image.arrayBuffer() })
+const unpack = (d: StoredDrawing): Drawing => ({ ...d, image: new Blob([d.image], { type: 'image/png' }) })
 
 type Upgrade = (db: IDBPDatabase<Schema>, tx: IDBPTransaction<Schema, any, 'versionchange'>) => void
 
@@ -64,16 +70,18 @@ export async function openStorage(upgrades: readonly Upgrade[] = UPGRADES) {
       await db.put('looks', look)
     },
     async drawings(): Promise<Drawing[]> {
-      return (await db.getAll('drawings')).sort((a, b) => a.createdAt.localeCompare(b.createdAt))
+      return (await db.getAll('drawings')).map(unpack).sort((a, b) => a.createdAt.localeCompare(b.createdAt))
     },
     async putDrawing(drawing: Drawing): Promise<void> {
-      await db.put('drawings', drawing)
+      await db.put('drawings', await pack(drawing))
     },
     async deleteDrawing(id: string): Promise<void> {
       await db.delete('drawings', id)
     },
     /** Replace all data in one step: either everything is written or nothing. */
     async replaceAll(data: { settings: Partial<Settings>; looks: SavedLook[]; drawings: Drawing[] }): Promise<void> {
+      // Done first: a transaction ends as soon as it has to wait for something else.
+      const packed = await Promise.all(data.drawings.map(pack))
       const tx = db.transaction(['settings', 'looks', 'drawings'], 'readwrite')
       const writes: Promise<unknown>[] = []
       try {
@@ -81,7 +89,7 @@ export async function openStorage(upgrades: readonly Upgrade[] = UPGRADES) {
         writes.push(settings.clear(), looks.clear(), drawings.clear())
         for (const [key, value] of Object.entries(data.settings)) if (value !== undefined) writes.push(settings.put(value, key as keyof Settings))
         for (const look of data.looks) writes.push(looks.put(look))
-        for (const drawing of data.drawings) writes.push(drawings.put(drawing))
+        for (const drawing of packed) writes.push(drawings.put(drawing))
         await Promise.all([...writes, tx.done])
       } catch (error) {
         // Each write reports the cancelled step too. The first error says it all.

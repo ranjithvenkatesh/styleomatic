@@ -78,7 +78,12 @@ describe('storage on the device', () => {
     const s = await openStorage()
     await s.putDrawing(drawing)
     await s.putDrawing({ ...drawing, name: 'Donner' })
-    expect((await s.drawings()).map((d) => d.name)).toEqual(['Donner'])
+    const [kept] = await s.drawings()
+    expect(kept).toMatchObject({ name: 'Donner', colour: '#112233' })
+    expect(kept!.image.type).toBe('image/png')
+    expect(await kept!.image.text()).toBe('x')
+    // Plain bytes, not a blob: iPhones refuse blobs in private browsing.
+    expect((await s.db.getAll('drawings'))[0]!.image).not.toBeInstanceOf(Blob)
     await s.deleteDrawing('d')
     expect(await s.drawings()).toEqual([])
     s.close()
