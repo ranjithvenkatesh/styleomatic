@@ -9,7 +9,7 @@ x-email: &email
   MAIL_FROM:
   MAIL_KEY:
 
-# The encrypted password of the mailbox. The README says how to make it.
+# The encrypted password of the mailbox. The README says how to make the .enc files.
 x-mail-password: &mail-password
   type: bind
   source: ./mail-password.enc
@@ -42,8 +42,11 @@ services:
     environment:
       <<: *email
       GITHUB_REPO:
-      GITHUB_TOKEN:
-    volumes: [*mail-password]
+    volumes:
+      - *mail-password
+      - <<: *mail-password
+        source: ./github-token.enc
+        target: /run/github-token.enc
     read_only: true
     cap_drop: [ALL]
     security_opt: ["no-new-privileges:true"]

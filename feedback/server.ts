@@ -1,10 +1,10 @@
 import { createIssue } from './github.ts'
 import { createHandler } from './handler.ts'
 import { mailFor } from './mail.ts'
-import { finish, log, mailer, serve, setting } from './setup.ts'
+import { finish, log, mailer, secret, serve, setting } from './setup.ts'
 
 const repo = setting('GITHUB_REPO')
-const token = setting('GITHUB_TOKEN')
+const token = secret('github-token.enc')
 const sendMail = mailer()
 finish()
 

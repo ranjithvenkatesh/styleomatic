@@ -13,10 +13,10 @@ docker compose pull && docker compose up -d
 
 People keep the old version until they accept the update message in the app.
 
-## Change the mail password
+## Change the mail password or the GitHub token
 
-Run the second command from [Set up email](../README.md#host-it-yourself-with-docker)
-again, then `docker compose restart`.
+Paste the helper from [Encrypt the passwords](../README.md#host-it-yourself-with-docker)
+and run its `encrypt` command for that file again. Then run `docker compose restart`.
 
 ## Go back to an older version
 
@@ -28,8 +28,8 @@ version has more, do not go back: the old app cannot open the newer data.
 
 - Let a monitoring service check the `healthz` address and the HTTPS certificate.
 - Install a new version about once a month to get security updates.
-- Keep a copy of the server folder somewhere else, but keep `.env` and
-  `mail-password.enc` apart. Together they give away the password of the mailbox.
+- Keep a copy of the server folder somewhere else, but keep `.env` apart
+  from the `.enc` files. Together they give away your passwords.
 
 ## Use another path
 

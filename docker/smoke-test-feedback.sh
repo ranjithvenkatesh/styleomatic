@@ -24,10 +24,10 @@ sleep 2
 expect "app runs without the service" "$(curl -s -o /dev/null -w '%{http_code}' "${url%feedback}healthz")" 200
 expect "no form without the service" "$(curl -s -o /dev/null -w '%{http_code}' "$url")" 502
 
-expect "missing settings are named" "$(docker run --rm "$2" 2>&1 || true)" GITHUB_TOKEN
-expect "a missing password file is named" "$(docker run --rm -e MAIL_KEY=smoke "$2" 2>&1 || true)" mail-password.enc
+expect "missing settings are named" "$(docker run --rm "$2" 2>&1 || true)" MAIL_KEY
+expect "a missing token file is named" "$(docker run --rm -e MAIL_KEY=smoke "$2" 2>&1 || true)" github-token.enc
 feedback=$(docker run -d --rm --network "$network" --network-alias feedback --read-only --cap-drop ALL \
-  --security-opt no-new-privileges:true --memory 128m -e GITHUB_REPO=example/none -e GITHUB_TOKEN=none \
+  --security-opt no-new-privileges:true --memory 128m -e GITHUB_REPO=example/none -v "$secret:/run/github-token.enc:ro" \
   -e SMTP_HOST=smtp.invalid -e SMTP_USER=none -e MAIL_KEY=smoke -v "$secret:/run/mail-password.enc:ro" -e MAIL_FROM=none@example.com "$2")
 ready=''
 for _ in 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40; do

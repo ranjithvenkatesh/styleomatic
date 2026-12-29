@@ -5,7 +5,7 @@ import { readFileSync } from 'node:fs'
  * Reads a file made with: openssl enc -aes-256-cbc -pbkdf2 -a -pass env:MAIL_KEY
  * Throws when there is no such file, or when the key does not fit.
  */
-export function readPassword(file: string, key: string): string {
+export function readSecret(file: string, key: string): string {
   const data = Buffer.from(readFileSync(file, 'utf8'), 'base64')
   if (data.subarray(0, 8).toString('latin1') !== 'Salted__') throw new Error('not a file made by openssl enc')
   // OpenSSL uses 10,000 rounds.

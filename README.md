@@ -101,44 +101,59 @@ email provider tells you the values:
 | `SMTP_USER` | The user name of the mailbox, often its email address |
 | `MAIL_FROM` | The sender people see, such as `'Styleomatic <hello@example.com>'` |
 
-The password of the mailbox is not kept in readable form. You store it in an
-encrypted file. Run both commands in Bash, in the same folder:
-
-1. Make a random key. This writes it into `.env` as `MAIL_KEY`:
-
-   ```sh
-   sed -i "s/^MAIL_KEY=.*/MAIL_KEY=$(openssl rand -hex 32)/" .env
-   ```
-
-2. Type the password of the mailbox. The screen does not show it. This makes the
-   file `mail-password.enc`:
-
-   ```sh
-   (
-     export MAIL_KEY=$(sed -n 's/^MAIL_KEY=//p' .env)
-     IFS= read -rsp 'Mailbox password: ' PW; echo
-     printf %s "$PW" | openssl enc -aes-256-cbc -pbkdf2 -a -pass env:MAIL_KEY -out mail-password.enc
-     chmod 644 mail-password.enc
-   )
-   ```
-
-Anyone who has both files can read the password, so never share them together.
-
 Then fill in what your extras need:
 
 | Setting | For | What it is |
 | --- | --- | --- |
 | `PUBLIC_URL` | Accounts | The full address of the app, such as `https://example.com/styleomatic/`. The links in the emails start with it |
 | `GITHUB_REPO` | Feedback | The repository that gets the feedback |
-| `GITHUB_TOKEN` | Feedback | A [fine-grained token](https://github.com/settings/personal-access-tokens/new) for only that repository, with only the permission **Issues: Read and write** |
 
-**4. Start it**
+**4. Encrypt the passwords**
+
+Skip this step too if you turned on neither extra. The password of the mailbox and
+the GitHub token are not kept in readable form, but in encrypted files. Run the
+commands in Bash, in the same folder.
+
+Make a random key. This writes it into `.env` as `MAIL_KEY`. Do this only once:
+
+```sh
+sed -i "s/^MAIL_KEY=.*/MAIL_KEY=$(openssl rand -hex 32)/" .env
+```
+
+Paste this helper. It does nothing yet:
+
+```sh
+encrypt() (
+  export MAIL_KEY=$(sed -n 's/^MAIL_KEY=//p' .env)
+  IFS= read -rsp "$1: " SECRET; echo
+  printf %s "$SECRET" | openssl enc -aes-256-cbc -pbkdf2 -a -pass env:MAIL_KEY -out "$2"
+  chmod 644 "$2"
+)
+```
+
+Encrypt the password of the mailbox. Type it when asked. The screen does not show it:
+
+```sh
+encrypt 'Mailbox password' mail-password.enc
+```
+
+Only for feedback, encrypt a GitHub token too. Make a
+[fine-grained token](https://github.com/settings/personal-access-tokens/new) for only
+the repository in `GITHUB_REPO`, with only the permission **Issues: Read and write**:
+
+```sh
+encrypt 'GitHub token' github-token.enc
+```
+
+Anyone who has `.env` and these files can read them, so never share them together.
+
+**5. Start it**
 
 ```sh
 docker compose up -d
 ```
 
-**5. Connect Caddy**
+**6. Connect Caddy**
 
 Add this to the block of your domain in the Caddyfile. Use the port from `.env`:
 
@@ -154,7 +169,7 @@ example.com {
 Reload Caddy, for example with `sudo systemctl reload caddy`. It takes care of
 HTTPS.
 
-**6. Check it**
+**7. Check it**
 
 Open `https://example.com/styleomatic/`. If you turned on accounts, create one in
 the settings. If no email arrives, run `docker compose logs accounts`.
