@@ -42,11 +42,13 @@ You can also draw the item once in `illustrations/items.py` and run
 
 ## Make a release
 
-Push a tag such as `v1.0.0`. GitHub runs all tests, checks the image for known
-security problems, and publishes it as
-`ghcr.io/ranjithvenkatesh/styleomatic:1.0.0`, and the two services as
-`ghcr.io/ranjithvenkatesh/styleomatic-feedback:1.0.0` and
-`ghcr.io/ranjithvenkatesh/styleomatic-accounts:1.0.0`.
+Set the version in `package.json`, then publish a release on GitHub with a new tag
+such as `v1.0.0`. GitHub runs all tests, checks the images for known security
+problems, and updates all three packages. Each gets the tags `1.0.0` and `latest`:
+
+- `ghcr.io/ranjithvenkatesh/styleomatic`
+- `ghcr.io/ranjithvenkatesh/styleomatic-accounts`
+- `ghcr.io/ranjithvenkatesh/styleomatic-feedback`
 
 Never change or remove an old step in `UPGRADES` in `src/storage/db.ts`. People
 would lose their saved outfits. The same goes for `UPGRADES` in
