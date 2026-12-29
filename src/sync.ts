@@ -65,13 +65,13 @@ export async function syncAll(
   for (;;) {
     const account = await storage.get('account')
     if (!account || account.signedOut) return
-    const waiting = await storage.waiting()
-    const { sent, changes } = await batch(storage, waiting)
+    const { sent, changes } = await batch(storage, await storage.waiting())
     const answer = await exchange({ account: account.id, since: account.cursor, changes })
     const received = answer.changes.flatMap(toReceived)
     const { changed, gone } = await storage.settle(account.id, sent, received, answer.cursor, Date.parse(answer.now) - Date.now())
     if (changed) await onNews(gone)
-    if (!answer.more && sent.length === waiting.length) return
+    // Looked up again, because something can change while sending. Signing out relies on this.
+    if (!answer.more && (await storage.waiting()).length === 0) return
   }
 }
 

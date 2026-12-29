@@ -290,7 +290,7 @@ describe('the app and its account', () => {
     s.close()
   })
 
-  it('keeps a change made while sending', async () => {
+  it('also sends a change made while sending', async () => {
     const zoe = await signIn()
     const s = await openStorage()
     await s.startAccount(zoe.account)
@@ -306,8 +306,7 @@ describe('the app and its account', () => {
       return answer
     }
     await syncAll(s, slow, noNews)
-    expect((await s.waiting()).map((w) => w.id)).toEqual(['l1'])
-    await syncAll(s, slow, noNews)
+    expect(await s.waiting()).toEqual([])
     expect((await sync(zoe)).body.changes).toMatchObject([{ value: { name: 'Zwei' } }])
     s.close()
   })

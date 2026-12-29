@@ -166,9 +166,10 @@ export function useStudio(builtIn: Catalogue) {
     }
     try {
       await work(storage)
+      // First, so the app never shows a change and still says that everything is in the account.
+      syncSoon()
       setLooks(await storage.looks())
       setDrawings(await storage.drawings())
-      syncSoon()
       return true
     } catch {
       setMessage(failed)

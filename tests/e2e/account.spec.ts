@@ -117,6 +117,7 @@ test('a new phone gets every look, drawing and the avatar', async ({ page, conte
   // And back: a change on the new phone reaches the first one when it is opened again.
   await next.goto('./#/looks')
   await next.getByRole('button', { name: 'Kopieren' }).click()
+  await expect(next.getByRole('listitem', { name: /Mein Bester/ })).toHaveCount(2)
   await next.goto('./#/settings')
   await expect(next.getByText('Alles ist im Konto gespeichert.')).toBeVisible()
   await page.reload()
