@@ -1,14 +1,14 @@
 import { useState } from 'react'
 import { Avatar } from '../components/Avatar.tsx'
 import { Choice } from '../components/Choice.tsx'
+import { LanguageChoice } from '../components/LanguageChoice.tsx'
 import { LayerDrawing } from '../components/Layers.tsx'
-import { LegalLinks } from '../components/LegalLinks.tsx'
 import { useBundles } from '../drawings.ts'
 import { layersOf, wornIn } from '../domain/outfit.ts'
 import type { AvatarChoice, Catalogue, Outfit } from '../domain/types.ts'
 import { go } from '../route.ts'
 import { randomAvatar, type Studio } from '../studio.ts'
-import { text } from '../text.ts'
+import { nameOf, text } from '../text.ts'
 
 /** The outfit is left out here: this screen is about the avatar. */
 export function AvatarScreen({ catalogue, studio }: { catalogue: Catalogue; studio: Studio }) {
@@ -24,6 +24,8 @@ export function AvatarScreen({ catalogue, studio }: { catalogue: Catalogue; stud
       <div className="panel">
         <h1>{text.avatar.title}</h1>
         <p>{text.avatar.intro}</p>
+        {/* Only on the first visit. Later it is in the settings. */}
+        {!studio.avatar && <LanguageChoice />}
         <Choice
           name="shape"
           className="cards"
@@ -32,7 +34,7 @@ export function AvatarScreen({ catalogue, studio }: { catalogue: Catalogue; stud
           onChange={(shape) => set({ shape })}
           options={catalogue.shapes.map((s) => ({
             value: s.id,
-            label: s.name,
+            label: nameOf(s),
             content: <Avatar catalogue={catalogue} outfit={hair} avatar={{ ...avatar, shape: s.id }} label="" />,
           }))}
         />
@@ -41,7 +43,7 @@ export function AvatarScreen({ catalogue, studio }: { catalogue: Catalogue; stud
           legend={text.avatar.skin}
           value={avatar.skin}
           onChange={(skin) => set({ skin })}
-          options={catalogue.skins.map((s) => ({ value: s.id, label: s.name, swatch: s.value }))}
+          options={catalogue.skins.map((s) => ({ value: s.id, label: nameOf(s), swatch: s.value }))}
         />
         <Choice
           name="face"
@@ -51,7 +53,7 @@ export function AvatarScreen({ catalogue, studio }: { catalogue: Catalogue; stud
           onChange={(face) => set({ face })}
           options={catalogue.faces.map((f) => ({
             value: f.id,
-            label: f.name,
+            label: nameOf(f),
             content: <Face catalogue={catalogue} outfit={hair} avatar={{ ...avatar, face: f.id }} />,
           }))}
         />
@@ -71,7 +73,6 @@ export function AvatarScreen({ catalogue, studio }: { catalogue: Catalogue; stud
             {text.avatar.restore}
           </button>
         )}
-        <LegalLinks />
       </div>
     </main>
   )

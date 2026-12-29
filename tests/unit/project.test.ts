@@ -12,7 +12,7 @@ describe('project rules', () => {
     expect(read('docker/nginx.conf')).toContain(`Content-Security-Policy "${CSP}"`)
   })
 
-  it('keeps all interface text in text.ts', () => {
+  it('keeps all interface text in src/text', () => {
     for (const file of sources.filter((f) => f.endsWith('.tsx'))) {
       const code = read(`src/${file}`)
       expect(code.match(/(?:aria-label|title|alt|placeholder)="[^"]+"/g), file).toBeNull()

@@ -10,7 +10,7 @@ import { askForLastingStorage } from './install.ts'
 import { itemIdOf, withDrawings } from './own/registry.ts'
 import { go } from './route.ts'
 import { deleteStorage, openStorage, type Settings, type Storage } from './storage/db.ts'
-import { text } from './text.ts'
+import { forgetLanguage, text } from './text.ts'
 
 const pick = <T,>(list: readonly T[]): T => list[Math.floor(Math.random() * list.length)]!
 
@@ -233,12 +233,13 @@ export function useStudio(builtIn: Catalogue) {
       setMessage(text.settings.imported)
       go('looks')
     },
-    /** Removes this app's database only. Other apps on the domain keep theirs. */
+    /** Removes only what this app stored. Other apps on the domain keep theirs. */
     async deleteEverything() {
       storage?.close()
       try {
         await deleteStorage()
         dropOwn()
+        forgetLanguage()
         setMessage(text.settings.deleted)
         go('start')
       } catch {

@@ -1,7 +1,7 @@
 # Styleomatic
 
 Styleomatic is a web app for trying out outfits on a drawn avatar. It is made
-for teens from 13 to 17. The app itself is in German.
+for teens from 13 to 17. The app is in German and English.
 
 | Make your avatar | Mix clothes | Look at the result | Draw your own |
 | --- | --- | --- | --- |
@@ -16,6 +16,8 @@ for teens from 13 to 17. The app itself is in German.
 - Draw your own clothes on a template and wear them.
 - Install the app on a phone and use it without internet.
 - Save everything in one zip file and open it on a new phone.
+- Use the app in German or English. It starts in the language of the phone, and
+  you can change it.
 - Send feedback, if the server has that turned on.
 
 ## Privacy
@@ -94,16 +96,13 @@ cannot install the app or use it offline.
    the server with
    `docker build -t ghcr.io/ranjithvenkatesh/styleomatic:0.1.1 .` and set
    `VERSION=0.1.1`.
-3. Make a folder named `legal` next to it, with your own `impressum.html` and
-   `datenschutz.html`. The app links to these two pages. Put styles in a separate
-   CSS file, because the app's security rules block styles inside a page.
-4. Start the app:
+3. Start the app:
 
    ```sh
    docker compose up -d
    ```
 
-5. Send the path `/styleomatic/` from your web server to the app. In Caddy, add
+4. Send the path `/styleomatic/` from your web server to the app. In Caddy, add
    these lines inside the block of your domain:
 
    ```caddyfile
@@ -114,13 +113,13 @@ cannot install the app or use it offline.
    ```
 
    Use the port from `.env`. Run `caddy validate`, then reload Caddy.
-6. Open `https://your-domain/styleomatic/healthz`. It should say `ok`.
+5. Open `https://your-domain/styleomatic/healthz`. It should say `ok`.
 
 ### Turn on the feedback form
 
 Without this step the app works as before and does not show the form. With it,
-"Einstellungen" gets a form that creates a GitHub issue and emails its link to
-the person who wrote it.
+the settings get a form that creates a GitHub issue and emails its link to the
+person who wrote it.
 
 1. On GitHub, [create a fine-grained token](https://github.com/settings/personal-access-tokens/new).
    Give it access to only this repository, and only the permission **Issues: Read
@@ -130,8 +129,7 @@ the person who wrote it.
 2. Copy `feedback.env.example` to the server as `feedback.env`. Fill in the token
    and the mailbox that sends the emails, then run `chmod 600 feedback.env`.
 3. In `.env`, remove the `#` before `COMPOSE_PROFILES=feedback`.
-4. Describe the form in your `datenschutz.html`.
-5. Run `docker compose up -d`, then send yourself some feedback from the app.
+4. Run `docker compose up -d`, then send yourself some feedback from the app.
    If something goes wrong, look at `docker compose logs feedback`.
 
 Each visitor can send a few messages in a row and then two a minute. All visitors
@@ -170,8 +168,6 @@ The app expects the path `/styleomatic/`. For another path, build your own image
 docker build --build-arg BASE_PATH=/style/ -t styleomatic .
 ```
 
-In `compose.yaml`, change the path of the `legal` folder too.
-
 ## Change the app
 
 | Path | What is in it |
@@ -184,7 +180,7 @@ In `compose.yaml`, change the path of the `legal` folder too.
 | `src/backup/` | The zip file |
 | `src/storage/` | Saving on the device |
 | `feedback/` | The small service that turns feedback into GitHub issues |
-| `src/text.ts` | All text in the app |
+| `src/text/` | All text in the app, one file for each language |
 
 ### Add a piece of clothing
 
@@ -195,11 +191,21 @@ You do not need to change the app's code.
    400 × 860. Hair can also have a part behind the body, named
    `<id>-under_<shape>_front.svg`.
 2. Write colours as variables with a default, such as `var(--main,#e8705a)`.
-3. Add the item to `catalogue/catalogue.json`. If something is missing, the build
+3. Add the item to `catalogue/catalogue.json`, with its name in German and English. If something is missing, the build
    tells you what.
 
 You can also draw the item once in `illustrations/items.py` and run
 `npm run drawings`. This makes the pictures for all six body shapes.
+
+### Add a language
+
+1. Add its code to `LANGUAGES` in `src/domain/types.ts`.
+2. Copy `src/text/en.ts`, translate it, and add it to `src/text.ts`.
+3. Add its button in `src/components/LanguageChoice.tsx`, and each name in
+   `catalogue/catalogue.json`.
+4. Add its email in `feedback/mail.ts`, and accept its code in `feedback/check.ts`.
+
+`npm run build` tells you what is still missing.
 
 ### Make a release
 

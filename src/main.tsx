@@ -3,8 +3,10 @@ import { createRoot } from 'react-dom/client'
 import { App } from './App.tsx'
 import { watchInstall } from './install.ts'
 import './styles.css'
+import { startLanguage } from './text.ts'
 
 watchInstall()
+startLanguage()
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

@@ -10,10 +10,11 @@ import { PreviewScreen } from './screens/PreviewScreen.tsx'
 import { SettingsScreen } from './screens/SettingsScreen.tsx'
 import { StartScreen } from './screens/StartScreen.tsx'
 import { useStudio } from './studio.ts'
-import { text } from './text.ts'
+import { text, useLanguage } from './text.ts'
 import { useUpdate } from './update.ts'
 
 export function App() {
+  useLanguage()
   const [catalogue, setCatalogue] = useState<Catalogue>()
   const [failed, setFailed] = useState(false)
 
