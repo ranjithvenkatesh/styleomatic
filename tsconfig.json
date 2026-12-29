@@ -15,5 +15,5 @@
     "noEmit": true,
     "types": ["vite/client", "vite-plugin-pwa/client", "node"]
   },
-  "include": ["src", "build", "tests", "*.ts"]
+  "include": ["src", "build", "feedback", "tests", "*.ts"]
 }

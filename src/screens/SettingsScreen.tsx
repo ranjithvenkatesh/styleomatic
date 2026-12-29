@@ -1,10 +1,12 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { BackupError, readBackup, type Backup } from '../backup/backup.ts'
 import { ConfirmDialog } from '../components/ConfirmDialog.tsx'
+import { FeedbackDialog } from '../components/FeedbackDialog.tsx'
 import { FileButton } from '../components/FileButton.tsx'
 import { IconButton } from '../components/Icon.tsx'
 import { InstallDialog } from '../components/InstallDialog.tsx'
 import { LegalLinks } from '../components/LegalLinks.tsx'
+import { feedbackReady } from '../feedback.ts'
 import { isInstalled } from '../install.ts'
 import { go } from '../route.ts'
 import type { Studio } from '../studio.ts'
@@ -14,8 +16,10 @@ export function SettingsScreen({ studio }: { studio: Studio }) {
   const { looks, drawings, lastBackup } = studio
   const [found, setFound] = useState<Backup>()
   const [problem, setProblem] = useState<string>()
-  const [asking, setAsking] = useState<'install' | 'delete'>()
+  const [asking, setAsking] = useState<'install' | 'delete' | 'feedback'>()
   const [busy, setBusy] = useState(false)
+  const [canSend, setCanSend] = useState(false)
+  useEffect(() => void feedbackReady().then(setCanSend), [])
 
   const work = async (job: () => Promise<void>) => {
     setBusy(true)
@@ -64,6 +68,16 @@ export function SettingsScreen({ studio }: { studio: Studio }) {
         </section>
       )}
 
+      {canSend && (
+        <section>
+          <h2>{text.feedback.title}</h2>
+          <p>{text.feedback.why}</p>
+          <button type="button" onClick={() => setAsking('feedback')}>
+            {text.feedback.open}
+          </button>
+        </section>
+      )}
+
       <section>
         <h2>{text.settings.data}</h2>
         <p>{text.settings.dataWhere(looks.length, drawings.length)}</p>
@@ -95,6 +109,7 @@ export function SettingsScreen({ studio }: { studio: Studio }) {
           onClose={() => setAsking(undefined)}
         />
       )}
+      {asking === 'feedback' && <FeedbackDialog onClose={() => setAsking(undefined)} />}
       {asking === 'install' && <InstallDialog later={text.close} onClose={() => setAsking(undefined)} />}
     </main>
   )

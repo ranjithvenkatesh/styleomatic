@@ -16,11 +16,16 @@ for teens from 13 to 17. The app itself is in German.
 - Draw your own clothes on a template and wear them.
 - Install the app on a phone and use it without internet.
 - Save everything in one zip file and open it on a new phone.
+- Send feedback, if the server has that turned on.
 
 ## Privacy
 
 There are no accounts, no ads and no tracking. Outfits and drawings stay on the
 person's own device. The server only sends the app's files.
+
+The feedback form is the one exception. The message becomes a public GitHub
+issue. The name and the email address are used only for one email with the link
+to that issue. They are not published, stored or logged by the app.
 
 ## Test it on your computer
 
@@ -111,6 +116,30 @@ cannot install the app or use it offline.
    Use the port from `.env`. Run `caddy validate`, then reload Caddy.
 6. Open `https://your-domain/styleomatic/healthz`. It should say `ok`.
 
+### Turn on the feedback form
+
+Without this step the app works as before and does not show the form. With it,
+"Einstellungen" gets a form that creates a GitHub issue and emails its link to
+the person who wrote it.
+
+1. On GitHub, [create a fine-grained token](https://github.com/settings/personal-access-tokens/new).
+   Give it access to only this repository, and only the permission **Issues: Read
+   and write**. GitHub shows the token's owner as the author of each issue, and
+   does not notify people about their own issues. To get notified, use a token
+   from a second account that has access to the repository.
+2. Copy `feedback.env.example` to the server as `feedback.env`. Fill in the token
+   and the mailbox that sends the emails, then run `chmod 600 feedback.env`.
+3. In `.env`, remove the `#` before `COMPOSE_PROFILES=feedback`.
+4. Describe the form in your `datenschutz.html`.
+5. Run `docker compose up -d`, then send yourself some feedback from the app.
+   If something goes wrong, look at `docker compose logs feedback`.
+
+Each visitor can send a few messages in a row and then two a minute. All visitors
+together can send 50 a day. Messages with an email address or a phone number in
+them are refused. Nobody checks a message before it is public, so look at new
+issues regularly. When the token runs out, the form stops working until you put
+in a new one.
+
 ### Update
 
 Set the new `VERSION` in `.env`, then run:
@@ -154,6 +183,7 @@ In `compose.yaml`, change the path of the `legal` folder too.
 | `src/own/` | Own drawings: cleaning them and fitting them to each body shape |
 | `src/backup/` | The zip file |
 | `src/storage/` | Saving on the device |
+| `feedback/` | The small service that turns feedback into GitHub issues |
 | `src/text.ts` | All text in the app |
 
 ### Add a piece of clothing
@@ -175,7 +205,8 @@ You can also draw the item once in `illustrations/items.py` and run
 
 Push a tag such as `v1.0.0`. GitHub runs all tests, checks the image for known
 security problems, and publishes it as
-`ghcr.io/ranjithvenkatesh/styleomatic:1.0.0`.
+`ghcr.io/ranjithvenkatesh/styleomatic:1.0.0`, and the feedback service as
+`ghcr.io/ranjithvenkatesh/styleomatic-feedback:1.0.0`.
 
 Never change or remove an old step in `UPGRADES` in `src/storage/db.ts`. People
 would lose their saved outfits.

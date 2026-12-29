@@ -2,16 +2,18 @@ import { readFileSync } from 'node:fs'
 import { expect, test as base, type Page } from '@playwright/test'
 
 /** Every test fails if the app contacts another server, sends anything, or logs an error. */
-export const test = base.extend<{ watched: void }>({
+export const test = base.extend<{ watched: void; maySend: string[] }>({
+  /** Paths a test may send data to. Only the feedback test needs one. */
+  maySend: [[], { option: true }],
   watched: [
-    async ({ page, baseURL }, use) => {
+    async ({ page, baseURL, maySend }, use) => {
       const problems: string[] = []
       const own = new URL(baseURL!)
       page.on('request', (r) => {
         const url = new URL(r.url())
         if (url.protocol === 'data:' || url.protocol === 'blob:') return
         if (url.origin !== own.origin || !url.pathname.startsWith(own.pathname)) problems.push(`Foreign address: ${r.url()}`)
-        if (r.method() !== 'GET') problems.push(`Sent data: ${r.method()} ${r.url()}`)
+        if (r.method() !== 'GET' && !maySend.includes(url.pathname)) problems.push(`Sent data: ${r.method()} ${r.url()}`)
       })
       page.on('pageerror', (e) => problems.push(`Error: ${e.message}`))
       page.on('console', (m) => {
