@@ -6,7 +6,10 @@ set -eu
 network=styleomatic-smoke-$$
 url=http://127.0.0.1:18081/styleomatic/feedback
 app='' feedback=''
-trap 'docker stop $app $feedback >/dev/null; docker network rm "$network" >/dev/null' EXIT
+secret=$(mktemp)
+printf none | MAIL_KEY=smoke openssl enc -aes-256-cbc -pbkdf2 -a -pass env:MAIL_KEY -out "$secret"
+chmod 644 "$secret"
+trap 'rm -f "$secret"; docker stop $app $feedback >/dev/null; docker network rm "$network" >/dev/null' EXIT
 
 expect() { case "$2" in *"$3"*) echo "ok   $1" ;; *) echo "FAIL $1: got '$2', wanted '$3'"; exit 1 ;; esac; }
 send() {
@@ -21,10 +24,11 @@ sleep 2
 expect "app runs without the service" "$(curl -s -o /dev/null -w '%{http_code}' "${url%feedback}healthz")" 200
 expect "no form without the service" "$(curl -s -o /dev/null -w '%{http_code}' "$url")" 502
 
-expect "missing settings are named" "$(docker run --rm "$2" 2>&1 || true)" GITHUB_TOKEN
+expect "missing settings are named" "$(docker run --rm "$2" 2>&1 || true)" MAIL_KEY
+expect "a missing token file is named" "$(docker run --rm -e MAIL_KEY=smoke "$2" 2>&1 || true)" github-token.enc
 feedback=$(docker run -d --rm --network "$network" --network-alias feedback --read-only --cap-drop ALL \
-  --security-opt no-new-privileges:true --memory 128m -e GITHUB_REPO=example/none -e GITHUB_TOKEN=none \
-  -e SMTP_HOST=smtp.invalid -e SMTP_USER=none -e SMTP_PASSWORD=none -e MAIL_FROM=none@example.com "$2")
+  --security-opt no-new-privileges:true --memory 128m -e GITHUB_REPO=example/none -v "$secret:/run/github-token.enc:ro" \
+  -e SMTP_HOST=smtp.invalid -e SMTP_USER=none -e MAIL_KEY=smoke -v "$secret:/run/mail-password.enc:ro" -e MAIL_FROM=none@example.com "$2")
 ready=''
 for _ in 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40; do
   ready=$(curl -s "$url")

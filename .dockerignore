@@ -5,6 +5,7 @@ dist
 .env
 feedback.env
 accounts.env
+*.enc
 legal
 deploy
 tests

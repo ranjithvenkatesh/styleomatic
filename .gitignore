@@ -6,5 +6,6 @@ __pycache__/
 .env
 feedback.env
 accounts.env
+*.enc
 legal/
 .DS_Store

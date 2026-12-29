@@ -79,7 +79,7 @@ curl -fo .env $from/.env.example
 
 **2. Fill in `.env`**
 
-All settings are in this one file. It will hold passwords, so run
+All settings are in this one file. It will hold secrets, so run
 `chmod 600 .env` and never put it on GitHub.
 
 | Setting | What it is |
@@ -99,7 +99,6 @@ email provider tells you the values:
 | `SMTP_HOST` | The mail server, such as `smtp.example.com` |
 | `SMTP_PORT` | `587` or `465`. The connection is always encrypted |
 | `SMTP_USER` | The user name of the mailbox, often its email address |
-| `SMTP_PASSWORD` | The password of the mailbox. Keep it in single quotes |
 | `MAIL_FROM` | The sender people see, such as `'Styleomatic <hello@example.com>'` |
 
 Then fill in what your extras need:
@@ -108,15 +107,53 @@ Then fill in what your extras need:
 | --- | --- | --- |
 | `PUBLIC_URL` | Accounts | The full address of the app, such as `https://example.com/styleomatic/`. The links in the emails start with it |
 | `GITHUB_REPO` | Feedback | The repository that gets the feedback |
-| `GITHUB_TOKEN` | Feedback | A [fine-grained token](https://github.com/settings/personal-access-tokens/new) for only that repository, with only the permission **Issues: Read and write** |
 
-**4. Start it**
+**4. Encrypt the passwords**
+
+Skip this step too if you turned on neither extra. The password of the mailbox and
+the GitHub token are not kept in readable form, but in encrypted files. Run the
+commands in Bash, in the same folder.
+
+Make a random key. This writes it into `.env` as `MAIL_KEY`. Do this only once:
+
+```sh
+sed -i "s/^MAIL_KEY=.*/MAIL_KEY=$(openssl rand -hex 32)/" .env
+```
+
+Paste this helper. It does nothing yet:
+
+```sh
+encrypt() (
+  export MAIL_KEY=$(sed -n 's/^MAIL_KEY=//p' .env)
+  IFS= read -rsp "$1: " SECRET; echo
+  printf %s "$SECRET" | openssl enc -aes-256-cbc -pbkdf2 -a -pass env:MAIL_KEY -out "$2"
+  chmod 644 "$2"
+)
+```
+
+Encrypt the password of the mailbox. Type it when asked. The screen does not show it:
+
+```sh
+encrypt 'Mailbox password' mail-password.enc
+```
+
+Only for feedback, encrypt a GitHub token too. Make a
+[fine-grained token](https://github.com/settings/personal-access-tokens/new) for only
+the repository in `GITHUB_REPO`, with only the permission **Issues: Read and write**:
+
+```sh
+encrypt 'GitHub token' github-token.enc
+```
+
+Anyone who has `.env` and these files can read them, so never share them together.
+
+**5. Start it**
 
 ```sh
 docker compose up -d
 ```
 
-**5. Connect Caddy**
+**6. Connect Caddy**
 
 Add this to the block of your domain in the Caddyfile. Use the port from `.env`:
 
@@ -132,7 +169,7 @@ example.com {
 Reload Caddy, for example with `sudo systemctl reload caddy`. It takes care of
 HTTPS.
 
-**6. Check it**
+**7. Check it**
 
 Open `https://example.com/styleomatic/`. If you turned on accounts, create one in
 the settings. If no email arrives, run `docker compose logs accounts`.
