@@ -6,7 +6,10 @@ set -eu
 network=styleomatic-smoke-$$
 url=http://127.0.0.1:18082/styleomatic/account/
 app='' accounts=''
-trap 'docker stop $app $accounts >/dev/null; docker volume rm "$network" >/dev/null; docker network rm "$network" >/dev/null' EXIT
+secret=$(mktemp)
+printf none | MAIL_KEY=smoke openssl enc -aes-256-cbc -pbkdf2 -a -pass env:MAIL_KEY -out "$secret"
+chmod 644 "$secret"
+trap 'rm -f "$secret"; docker stop $app $accounts >/dev/null; docker volume rm "$network" >/dev/null; docker network rm "$network" >/dev/null' EXIT
 
 expect() { case "$2" in *"$3"*) echo "ok   $1" ;; *) echo "FAIL $1: got '$2', wanted '$3'"; exit 1 ;; esac; }
 send() {
@@ -17,7 +20,7 @@ send() {
 start() {
   accounts=$(docker run -d --rm --network "$network" --network-alias accounts --read-only --cap-drop ALL \
     --security-opt no-new-privileges:true --memory 384m -v "$network:/data" \
-    -e PUBLIC_URL=https://example.com/styleomatic/ -e SMTP_HOST=smtp.invalid -e SMTP_USER=none -e SMTP_PASSWORD=none -e MAIL_FROM=none@example.com "$1")
+    -e PUBLIC_URL=https://example.com/styleomatic/ -e SMTP_HOST=smtp.invalid -e SMTP_USER=none -e MAIL_KEY=smoke -v "$secret:/run/mail-password.enc:ro" -e MAIL_FROM=none@example.com "$1")
   for _ in $(seq 40); do
     ready=$(curl -s "$url")
     case "$ready" in *ready*) break ;; esac
@@ -34,6 +37,7 @@ sleep 2
 expect "app runs without the service" "$(curl -s -o /dev/null -w '%{http_code}' "${url%account/}healthz")" 200
 expect "no accounts without the service" "$(curl -s -o /dev/null -w '%{http_code}' "$url")" 502
 expect "missing settings are named" "$(docker run --rm "$2" 2>&1 || true)" SMTP_HOST
+expect "a missing password file is named" "$(docker run --rm -e MAIL_KEY=smoke "$2" 2>&1 || true)" mail-password.enc
 
 start "$2"
 expect "a failed email is not a success" "$(send POST email-link -d '{"email":"smoke@example.com"}')" ' 502'

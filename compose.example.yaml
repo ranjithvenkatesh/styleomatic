@@ -6,8 +6,17 @@ x-email: &email
   SMTP_HOST:
   SMTP_PORT:
   SMTP_USER:
-  SMTP_PASSWORD:
   MAIL_FROM:
+  MAIL_KEY:
+
+# The encrypted password of the mailbox. The README says how to make it.
+x-mail-password: &mail-password
+  type: bind
+  source: ./mail-password.enc
+  target: /run/mail-password.enc
+  read_only: true
+  # Say that the file is missing, instead of making an empty folder in its place.
+  bind: { create_host_path: false }
 
 services:
   app:
@@ -34,6 +43,7 @@ services:
       <<: *email
       GITHUB_REPO:
       GITHUB_TOKEN:
+    volumes: [*mail-password]
     read_only: true
     cap_drop: [ALL]
     security_opt: ["no-new-privileges:true"]
@@ -50,7 +60,7 @@ services:
       <<: *email
       PUBLIC_URL:
     # Everything people save is in here. Back it up, and never run "docker compose down -v".
-    volumes: ["accounts:/data"]
+    volumes: ["accounts:/data", *mail-password]
     read_only: true
     cap_drop: [ALL]
     security_opt: ["no-new-privileges:true"]

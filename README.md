@@ -79,7 +79,7 @@ curl -fo .env $from/.env.example
 
 **2. Fill in `.env`**
 
-All settings are in this one file. It will hold passwords, so run
+All settings are in this one file. It will hold secrets, so run
 `chmod 600 .env` and never put it on GitHub.
 
 | Setting | What it is |
@@ -99,8 +99,30 @@ email provider tells you the values:
 | `SMTP_HOST` | The mail server, such as `smtp.example.com` |
 | `SMTP_PORT` | `587` or `465`. The connection is always encrypted |
 | `SMTP_USER` | The user name of the mailbox, often its email address |
-| `SMTP_PASSWORD` | The password of the mailbox. Keep it in single quotes |
 | `MAIL_FROM` | The sender people see, such as `'Styleomatic <hello@example.com>'` |
+
+The password of the mailbox is not kept in readable form. You store it in an
+encrypted file. Run both commands in Bash, in the same folder:
+
+1. Make a random key. This writes it into `.env` as `MAIL_KEY`:
+
+   ```sh
+   sed -i "s/^MAIL_KEY=.*/MAIL_KEY=$(openssl rand -hex 32)/" .env
+   ```
+
+2. Type the password of the mailbox. The screen does not show it. This makes the
+   file `mail-password.enc`:
+
+   ```sh
+   (
+     export MAIL_KEY=$(sed -n 's/^MAIL_KEY=//p' .env)
+     IFS= read -rsp 'Mailbox password: ' PW; echo
+     printf %s "$PW" | openssl enc -aes-256-cbc -pbkdf2 -a -pass env:MAIL_KEY -out mail-password.enc
+     chmod 644 mail-password.enc
+   )
+   ```
+
+Anyone who has both files can read the password, so never share them together.
 
 Then fill in what your extras need:
 
