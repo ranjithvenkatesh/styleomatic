@@ -1,14 +1,11 @@
-import { createHash, randomBytes, randomInt, randomUUID } from 'node:crypto'
+import { createHash, randomBytes, randomUUID, scrypt, timingSafeEqual } from 'node:crypto'
 import { DatabaseSync } from 'node:sqlite'
 import type { Entry } from './check.ts'
-import { CODE_DIGITS, type Change, type Kind, type Session } from './protocol.ts'
+import type { Change, Kind, Link, Session } from './protocol.ts'
 
-const MINUTE = 60_000
-const DAY = 24 * 60 * MINUTE
-export const CODE_MINUTES = 15
-const CODES_PER_HOUR = 5
-const TRIES = 5
-export const SESSION_DAYS = 180
+const DAY = 24 * 60 * 60 * 1000
+export const LINK_DAYS = 7
+export const SESSION_DAYS = 60
 /** Room for looks and drawings in one account. */
 const MAX_BYTES = 100 * 1024 * 1024
 /** Roughly what one entry needs besides its contents. */
@@ -17,19 +14,35 @@ const ANSWER_BYTES = 3_000_000
 
 /** One step per version. Never change or remove a released step. */
 const UPGRADES = [
-  `CREATE TABLE accounts (id TEXT PRIMARY KEY, email TEXT NOT NULL UNIQUE, created INTEGER NOT NULL, cursor INTEGER NOT NULL DEFAULT 0);
+  `CREATE TABLE accounts (id TEXT PRIMARY KEY, email TEXT NOT NULL UNIQUE, password TEXT NOT NULL, created INTEGER NOT NULL, cursor INTEGER NOT NULL DEFAULT 0);
    CREATE TABLE sessions (token TEXT PRIMARY KEY, account TEXT NOT NULL REFERENCES accounts ON DELETE CASCADE, expires INTEGER NOT NULL);
    CREATE INDEX sessions_account ON sessions (account);
-   CREATE TABLE codes (request TEXT PRIMARY KEY, email TEXT NOT NULL, code TEXT NOT NULL, register INTEGER NOT NULL,
-     tries INTEGER NOT NULL DEFAULT 0, created INTEGER NOT NULL);
+   CREATE TABLE links (token TEXT PRIMARY KEY, email TEXT NOT NULL UNIQUE, reset INTEGER NOT NULL, expires INTEGER NOT NULL);
    CREATE TABLE entries (account TEXT NOT NULL REFERENCES accounts ON DELETE CASCADE, kind TEXT NOT NULL, id TEXT NOT NULL,
      cursor INTEGER NOT NULL, at TEXT NOT NULL, body TEXT, image BLOB, size INTEGER NOT NULL, PRIMARY KEY (account, kind, id));
    CREATE INDEX entries_cursor ON entries (account, cursor);`,
 ]
 
 /** Only this is stored, so a stolen database signs nobody in. */
-const hash = (...parts: string[]) => createHash('sha256').update(parts.join(':')).digest('hex')
+const hash = (token: string) => createHash('sha256').update(token).digest('hex')
 const secret = () => randomBytes(32).toString('base64url')
+
+function derive(password: string, salt: Buffer): Promise<Buffer> {
+  return new Promise((resolve, reject) => {
+    scrypt(password.normalize('NFKC'), salt, 32, { N: 2 ** 15, r: 8, p: 1, maxmem: 64 * 1024 * 1024 }, (error, key) =>
+      error ? reject(error) : resolve(key),
+    )
+  })
+}
+async function lock(password: string): Promise<string> {
+  const salt = randomBytes(16)
+  return `${salt.toString('base64')}:${(await derive(password, salt)).toString('base64')}`
+}
+async function fits(password: string, stored: string): Promise<boolean> {
+  const [salt, key] = stored.split(':').map((part) => Buffer.from(part, 'base64'))
+  return timingSafeEqual(await derive(password, salt!), key!)
+}
+const NOBODY = `${Buffer.alloc(16).toString('base64')}:${Buffer.alloc(32).toString('base64')}`
 
 interface Row {
   kind: Kind
@@ -45,6 +58,8 @@ const toChange = ({ kind, id, at, body, image }: Row): Change => ({
   value: body === null ? null : JSON.parse(body),
   ...(image && { image: Buffer.from(image).toString('base64') }),
 })
+
+export type SignedIn = Session & { token: string }
 
 export type Store = ReturnType<typeof openStore>
 
@@ -70,53 +85,68 @@ export function openStore(path: string) {
   UPGRADES.slice(version).forEach((step, i) => together(() => db.exec(`${step} PRAGMA user_version = ${version + i + 1}`)))
 
   const accountOf = (email: string) => db.prepare('SELECT id, email FROM accounts WHERE email = ?').get(email) as Session | undefined
-  /** Addresses of people who never finished signing up are gone after an hour. */
+  /** Addresses of people who never finished signing up are gone after a week. */
   const tidy = () => {
-    db.prepare('DELETE FROM codes WHERE created < ?').run(Date.now() - 60 * MINUTE)
+    db.prepare('DELETE FROM links WHERE expires < ?').run(Date.now())
     db.prepare('DELETE FROM sessions WHERE expires < ?').run(Date.now())
+  }
+
+  const findLink = (token: string): Link | undefined => {
+    const row = db.prepare('SELECT email, reset FROM links WHERE token = ? AND expires > ?').get(hash(token), Date.now()) as
+      | { email: string; reset: number }
+      | undefined
+    return row && { email: row.email, reset: row.reset === 1 }
+  }
+  const startSession = (account: Session): SignedIn => {
+    const token = secret()
+    db.prepare('INSERT INTO sessions VALUES (?, ?, ?)').run(hash(token), account.id, Date.now() + SESSION_DAYS * DAY)
+    return { ...account, token }
   }
 
   return {
     close: () => db.close(),
     tidy,
     hasAccount: (email: string) => accountOf(email) !== undefined,
+    findLink,
 
-    /** A code to send by email, or nothing if this address got too many already. */
-    newCode(email: string, register: boolean): { request: string; code: string } | undefined {
-      tidy()
-      const { n } = db.prepare('SELECT count(*) AS n FROM codes WHERE email = ?').get(email) as { n: number }
-      if (n >= CODES_PER_HOUR) return undefined
-      const request = secret()
-      const code = String(randomInt(10 ** CODE_DIGITS)).padStart(CODE_DIGITS, '0')
-      db.prepare('INSERT INTO codes (request, email, code, register, created) VALUES (?, ?, ?, ?, ?)').run(
-        hash(request), email, hash(request, code), Number(register), Date.now(),
+    /** A link to create an account, or to choose a new password if there is one. It replaces the one before. */
+    newLink(email: string): { token: string; reset: boolean } {
+      const token = secret()
+      const reset = accountOf(email) !== undefined
+      db.prepare('INSERT OR REPLACE INTO links (token, email, reset, expires) VALUES (?, ?, ?, ?)').run(
+        hash(token), email, Number(reset), Date.now() + LINK_DAYS * DAY,
       )
-      return { request, code }
+      return { token, reset }
     },
 
-    /** Swap a code for a session. This also creates the account if the code was for that. */
-    useCode(request: string, code: string): (Session & { token: string }) | 'code' | 'expired' {
+    /** Set the password and sign in. This uses up the link, and creates the account if there is none. */
+    async useLink(token: string, password: string): Promise<SignedIn | undefined> {
+      const locked = await lock(password)
       return together(() => {
-        const key = hash(request)
-        const row = db.prepare('SELECT * FROM codes WHERE request = ?').get(key) as
-          | { email: string; code: string; register: number; tries: number; created: number }
-          | undefined
-        if (!row || row.tries >= TRIES || row.created < Date.now() - CODE_MINUTES * MINUTE) return 'expired'
-        const right = row.code === hash(request, code)
-        // A used code stays until it is an hour old, because it counts towards the limit.
-        db.prepare('UPDATE codes SET tries = ? WHERE request = ?').run(right ? TRIES : row.tries + 1, key)
-        if (!right) return 'code'
-        let account = accountOf(row.email)
-        if (!account) {
-          // Nobody signs up without the page that has the note about parents.
-          if (!row.register) return 'code'
-          account = { id: randomUUID(), email: row.email }
-          db.prepare('INSERT INTO accounts (id, email, created) VALUES (?, ?, ?)').run(account.id, account.email, Date.now())
+        const link = findLink(token)
+        if (!link) return undefined
+        db.prepare('DELETE FROM links WHERE token = ?').run(hash(token))
+        let account = accountOf(link.email)
+        if (link.reset !== Boolean(account)) return undefined
+        if (account) {
+          db.prepare('UPDATE accounts SET password = ? WHERE id = ?').run(locked, account.id)
+          // Whoever knew the old password is out.
+          db.prepare('DELETE FROM sessions WHERE account = ?').run(account.id)
+        } else {
+          account = { id: randomUUID(), email: link.email }
+          db.prepare('INSERT INTO accounts (id, email, password, created) VALUES (?, ?, ?, ?)').run(account.id, account.email, locked, Date.now())
         }
-        const token = secret()
-        db.prepare('INSERT INTO sessions VALUES (?, ?, ?)').run(hash(token), account.id, Date.now() + SESSION_DAYS * DAY)
-        return { id: account.id, email: account.email, token }
+        return startSession(account)
       })
+    },
+
+    async signIn(email: string, password: string): Promise<SignedIn | undefined> {
+      const row = db.prepare('SELECT id, email, password FROM accounts WHERE email = ?').get(email) as (Session & { password: string }) | undefined
+      // An unknown address takes as long as a wrong password, so timing does not tell who has an account.
+      const right = await fits(password, row?.password ?? NOBODY)
+      // The account can be deleted or get a new password in the meantime.
+      const now = db.prepare('SELECT password FROM accounts WHERE email = ?').get(email) as { password: string } | undefined
+      return right && row && now?.password === row.password ? startSession({ id: row.id, email: row.email }) : undefined
     },
 
     /** The account of a session. `renewed` is true about once a day, when the session was made longer. */
@@ -131,10 +161,10 @@ export function openStore(path: string) {
     },
     endSession: (token: string) => void db.prepare('DELETE FROM sessions WHERE token = ?').run(hash(token)),
 
-    /** Looks, drawings, sessions and codes go with it. */
+    /** Looks, drawings, sessions and links go with it. */
     deleteAccount(account: string) {
       together(() => {
-        db.prepare('DELETE FROM codes WHERE email = (SELECT email FROM accounts WHERE id = ?)').run(account)
+        db.prepare('DELETE FROM links WHERE email = (SELECT email FROM accounts WHERE id = ?)').run(account)
         db.prepare('DELETE FROM accounts WHERE id = ?').run(account)
       })
       // Until now the old data is also in the log file next to the database.

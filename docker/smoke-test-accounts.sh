@@ -1,6 +1,6 @@
 #!/bin/sh
 # Start both images together and check that the app's server reaches the account service.
-# It sends no email. The test account is written straight into the database.
+# It sends no email. The link from the email is written straight into the database.
 # Usage: docker/smoke-test-accounts.sh APP_IMAGE ACCOUNTS_IMAGE
 set -eu
 network=styleomatic-smoke-$$
@@ -16,8 +16,8 @@ send() {
 }
 start() {
   accounts=$(docker run -d --rm --network "$network" --network-alias accounts --read-only --cap-drop ALL \
-    --security-opt no-new-privileges:true --memory 256m -v "$network:/data" \
-    -e SMTP_HOST=smtp.invalid -e SMTP_USER=none -e SMTP_PASSWORD=none -e MAIL_FROM=none@example.com "$1")
+    --security-opt no-new-privileges:true --memory 384m -v "$network:/data" \
+    -e PUBLIC_URL=https://example.com/styleomatic/ -e SMTP_HOST=smtp.invalid -e SMTP_USER=none -e SMTP_PASSWORD=none -e MAIL_FROM=none@example.com "$1")
   for _ in $(seq 40); do
     ready=$(curl -s "$url")
     case "$ready" in *ready*) break ;; esac
@@ -36,27 +36,33 @@ expect "no accounts without the service" "$(curl -s -o /dev/null -w '%{http_code
 expect "missing settings are named" "$(docker run --rm "$2" 2>&1 || true)" SMTP_HOST
 
 start "$2"
-expect "a failed email is not a success" "$(send POST code -d '{"email":"smoke@example.com","register":true}')" ' 502'
+expect "a failed email is not a success" "$(send POST email-link -d '{"email":"smoke@example.com"}')" ' 502'
 expect "nothing without signing in" "$(send POST sync -d '{"since":0,"changes":[]}')" ' 401'
 
 docker exec "$accounts" node -e "
   const { createHash } = require('node:crypto')
   const db = new (require('node:sqlite').DatabaseSync)('/data/accounts.db')
-  const hash = createHash('sha256').update('secret').digest('hex')
-  db.exec(\"INSERT INTO accounts (id, email, created) VALUES ('1', 'smoke@example.com', 0)\")
-  db.prepare('INSERT INTO sessions VALUES (?, ?, ?)').run(hash, '1', Date.now() + 1e9)"
+  const hash = (token) => createHash('sha256').update(token).digest('hex')
+  db.prepare('INSERT OR REPLACE INTO links VALUES (?, ?, 0, ?)').run(hash('link'), 'smoke@example.com', Date.now() + 1e9)"
+opened=$(send POST link/use -d '{"token":"link","password":"smoke test password"}')
+expect "a link creates an account" "$opened" ' 201'
+expect "the cookie is only for this app" "$opened" 'Path=/styleomatic/;'
+signed_in=$(send POST session -d '{"email":"smoke@example.com","password":"smoke test password"}')
+expect "the password signs in" "$signed_in" ' 201'
+cookie="Cookie: $(echo "$signed_in" | grep -o 'styleomatic_account=[^;]*')"
+id=$(echo "$signed_in" | grep -o '"id":"[^"]*"' | cut -d '"' -f 4)
+nothing="{\"account\":\"$id\",\"since\":0,\"changes\":[]}"
 change='{"kind":"avatar","id":"avatar","at":"2026-01-01T00:00:00Z","value":{"shape":"e","skin":"skin-2","face":"face-grin"}}'
-saved=$(send POST sync -H 'Cookie: styleomatic_account=secret' -d "{\"since\":0,\"changes\":[$change]}")
+saved=$(send POST sync -H "$cookie" -d "{\"account\":\"$id\",\"since\":0,\"changes\":[$change]}")
 expect "changes are stored" "$saved" ' 200'
-expect "the cookie is only for this app" "$saved" 'Path=/styleomatic/;'
 
 docker stop "$accounts" >/dev/null
 start "$2"
-expect "data survives a restart" "$(send POST sync -H 'Cookie: styleomatic_account=secret' -d '{"since":0,"changes":[]}')" '"shape":"e"'
-expect "the account can be deleted" "$(send DELETE '' -H 'Cookie: styleomatic_account=secret')" ' 200'
-expect "and is gone" "$(send POST sync -H 'Cookie: styleomatic_account=secret' -d '{"since":0,"changes":[]}')" ' 401'
-for _ in $(seq 20); do last=$(send POST session -d '{"request":"x","code":"1"}'); done
-expect "guessing codes is stopped" "$last" ' 429'
+expect "data survives a restart" "$(send POST sync -H "$cookie" -d "$nothing")" '"shape":"e"'
+expect "the account can be deleted" "$(send DELETE '' -H "$cookie")" ' 200'
+expect "and is gone" "$(send POST sync -H "$cookie" -d "$nothing")" ' 401'
+for _ in $(seq 12); do last=$(send POST session -d '{"email":"smoke@example.com","password":"x"}'); done
+expect "guessing passwords is stopped" "$last" ' 429'
 
 if docker logs "$app" 2>&1 | grep -E 'smoke@|192\.0\.2\.7' || docker logs "$accounts" 2>&1 | grep -E 'smoke@|192\.0\.2\.7'; then
   echo "FAIL the log holds something about the person"

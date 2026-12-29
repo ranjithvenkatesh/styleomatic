@@ -16,11 +16,16 @@ export interface Change {
   image?: string
 }
 
-export interface CodeRequest {
+export interface LinkRequest {
   email: string
   language: Language
-  /** True to create an account, false to sign in to one. */
-  register: boolean
+}
+
+/** What a link from an email is for. */
+export interface Link {
+  email: string
+  /** True to choose a new password, false to create an account. */
+  reset: boolean
 }
 
 export interface Session {
@@ -29,6 +34,8 @@ export interface Session {
 }
 
 export interface SyncRequest {
+  /** The account the app thinks it is signed in to. Another window may have changed that. */
+  account: string
   /** The app has seen every change up to this number. */
   since: number
   changes: Change[]
@@ -43,9 +50,9 @@ export interface SyncAnswer {
 }
 
 /** Why something was refused. The app has a text for each. */
-export type AccountProblem = 'email' | 'code' | 'expired' | 'busy' | 'full' | 'signedOut' | 'failed'
+export type AccountProblem = 'email' | 'password' | 'wrong' | 'link' | 'busy' | 'full' | 'signedOut' | 'failed'
 
-export const CODE_DIGITS = 8
+export const PASSWORD = { min: 10, max: 200 }
 export const MAX_CHANGES = 500
 /** The largest PNG a canvas of 800 x 1720 can become is 5.5 MB. */
 export const MAX_IMAGE = 6_000_000

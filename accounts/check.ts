@@ -1,7 +1,7 @@
 import { Buffer } from 'node:buffer'
 import { EMAIL, LIMITS } from '../feedback/check.ts'
 import { isDate, isDrawingImage, isId, isObject, need, readAvatar, readDrawing, readLook } from '../src/domain/read.ts'
-import { MAX_CHANGES, MAX_IMAGE, type CodeRequest, type Kind } from './protocol.ts'
+import { MAX_CHANGES, MAX_IMAGE, type Kind, type LinkRequest } from './protocol.ts'
 
 /** A checked change, ready to be stored. */
 export interface Entry {
@@ -12,11 +12,11 @@ export interface Entry {
   image: Buffer | null
 }
 
-export function readCodeRequest(input: unknown): CodeRequest | undefined {
+export function readLinkRequest(input: unknown): LinkRequest | undefined {
   if (!isObject(input) || typeof input.email !== 'string') return undefined
   const email = input.email.trim().toLowerCase()
   if (email.length > LIMITS.email || !EMAIL.test(email)) return undefined
-  return { email, language: input.language === 'en' ? 'en' : 'de', register: input.register === true }
+  return { email, language: input.language === 'en' ? 'en' : 'de' }
 }
 
 const READ = { look: readLook, drawing: readDrawing, avatar: readAvatar }
@@ -40,10 +40,11 @@ function readChange(v: unknown): Entry {
 }
 
 /** Throws if anything is wrong, so half a request is never stored. */
-export function readSync(input: unknown): { since: number; entries: Entry[] } {
+export function readSync(input: unknown): { account: string; since: number; entries: Entry[] } {
   need(isObject(input))
-  const { since, changes } = input
+  const { account, since, changes } = input
+  need(isId(account))
   need(Number.isSafeInteger(since) && (since as number) >= 0)
   need(Array.isArray(changes) && changes.length <= MAX_CHANGES)
-  return { since: since as number, entries: changes.map(readChange) }
+  return { account, since: since as number, entries: changes.map(readChange) }
 }

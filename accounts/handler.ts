@@ -1,15 +1,16 @@
 import type { IncomingMessage, ServerResponse } from 'node:http'
 import { readJson, reason } from '../feedback/http.ts'
 import { isObject } from '../src/domain/read.ts'
-import { readCodeRequest, readSync } from './check.ts'
-import type { AccountProblem, CodeRequest } from './protocol.ts'
-import { SESSION_DAYS, type Store } from './store.ts'
+import { readLinkRequest, readSync } from './check.ts'
+import { PASSWORD, type AccountProblem, type LinkRequest } from './protocol.ts'
+import { SESSION_DAYS, type SignedIn, type Store } from './store.ts'
+import { Throttle } from './throttle.ts'
 
 export interface Services {
   store: Store
-  /** Without a code the email says that there is no account. */
-  sendMail: (request: CodeRequest, code: string | undefined) => Promise<void>
-  /** Must never receive an email address, a code or anything a person made. */
+  /** `reset` says if the link is for a new password or for a new account. */
+  sendMail: (request: LinkRequest, link: { token: string; reset: boolean }) => Promise<void>
+  /** Must never receive an email address, a link or anything a person made. */
   log: (line: string) => void
   /** Stops a flood of emails. nginx also limits each visitor. */
   mailsPerDay: number
@@ -24,12 +25,23 @@ const MAX_SYNC = 9_000_000
 const cookie = (token: string, days: number) =>
   `${COOKIE}=${token}; Path=/; Max-Age=${days * 24 * 60 * 60}; HttpOnly; Secure; SameSite=Strict`
 
+/** Caddy fills this in. It is only kept in memory. */
+const visitorOf = (request: IncomingMessage) => String(request.headers['x-forwarded-for'] ?? '')
+
+const isPassword = (v: unknown, min: number): v is string => typeof v === 'string' && v.length >= min && v.length <= PASSWORD.max
+
 const tokenOf = (request: IncomingMessage) =>
   request.headers.cookie?.split(/; */).find((c) => c.startsWith(`${COOKIE}=`))?.slice(COOKIE.length + 1) ?? ''
 
 export function createHandler({ store, sendMail, log, mailsPerDay }: Services) {
   let day = ''
   let today = 0
+  const HOUR = 60 * 60 * 1000
+  const wrongForAccount = new Throttle(10, HOUR / 4)
+  const wrongFromVisitor = new Throttle(50, HOUR / 4)
+  // Each email counts, so nobody can fill someone's mailbox from here.
+  const mailsTo = new Throttle(3, HOUR)
+  const mailsFrom = new Throttle(20, HOUR)
 
   return async (request: IncomingMessage, response: ServerResponse) => {
     const answer = (status: number, body: object, setCookie?: string) => {
@@ -43,14 +55,16 @@ export function createHandler({ store, sendMail, log, mailsPerDay }: Services) {
       request.resume()
       answer(status, { problem })
     }
+    const welcome = ({ token, ...account }: SignedIn) => answer(201, account, cookie(token, SESSION_DAYS))
+    const visitor = visitorOf(request)
     const session = () => store.session(tokenOf(request))
 
     const routes: Record<string, () => unknown> = {
       // The app asks this first and offers accounts only if there is an answer.
       'GET /': () => answer(200, { ready: true }),
 
-      async 'POST /code'() {
-        const wanted = readCodeRequest(await readJson(request, 4096))
+      async 'POST /email-link'() {
+        const wanted = readLinkRequest(await readJson(request, 4096))
         if (!wanted) return refuse(422, 'email')
         const now = new Date().toISOString().slice(0, 10)
         if (now !== day) [day, today] = [now, 0]
@@ -58,27 +72,51 @@ export function createHandler({ store, sendMail, log, mailsPerDay }: Services) {
           log('daily limit of emails reached')
           return refuse(429, 'busy')
         }
-        const made = store.newCode(wanted.email, wanted.register)
-        if (!made) return refuse(429, 'busy')
+        if (mailsTo.full(wanted.email) || mailsFrom.full(visitor)) return refuse(429, 'busy')
+        mailsTo.count(wanted.email)
+        mailsFrom.count(visitor)
         today++
-        // The app gets the same answer with and without an account, so nobody can look up who has one.
-        const known = wanted.register || store.hasAccount(wanted.email)
         try {
-          await sendMail(wanted, known ? made.code : undefined)
+          await sendMail(wanted, store.newLink(wanted.email))
         } catch (error) {
           log(`email not sent (${reason(error)})`)
           return refuse(502, 'failed')
         }
-        answer(202, { request: made.request })
+        // The same answer with and without an account, so nobody can look up who has one.
+        answer(202, {})
+      },
+
+      /** What a link is for. Looking does not use it up. */
+      async 'POST /link'() {
+        const input = await readJson(request, 4096)
+        const link = isObject(input) && typeof input.token === 'string' && store.findLink(input.token)
+        if (!link) return refuse(422, 'link')
+        answer(200, link)
+      },
+
+      async 'POST /link/use'() {
+        const input = await readJson(request, 4096)
+        if (!isObject(input) || typeof input.token !== 'string' || !store.findLink(input.token)) return refuse(422, 'link')
+        if (!isPassword(input.password, PASSWORD.min)) return refuse(422, 'password')
+        const done = await store.useLink(input.token, input.password)
+        if (!done) return refuse(422, 'link')
+        welcome(done)
       },
 
       async 'POST /session'() {
         const input = await readJson(request, 4096)
-        if (!isObject(input) || typeof input.request !== 'string' || typeof input.code !== 'string') return refuse(422, 'code')
-        const result = store.useCode(input.request, input.code.replace(/\D/g, ''))
-        if (typeof result === 'string') return refuse(422, result)
-        const { token, ...account } = result
-        answer(201, account, cookie(token, SESSION_DAYS))
+        const wanted = readLinkRequest(input)
+        if (!wanted || !isObject(input) || !isPassword(input.password, 1)) return refuse(422, 'wrong')
+        const account = `${visitor} ${wanted.email}`
+        if (wrongForAccount.full(account) || wrongFromVisitor.full(visitor)) return refuse(429, 'busy')
+        // Counted before the slow check, so many tries at once do not slip through.
+        wrongForAccount.count(account)
+        wrongFromVisitor.count(visitor)
+        const done = await store.signIn(wanted.email, input.password)
+        if (!done) return refuse(422, 'wrong')
+        wrongForAccount.clear(account)
+        wrongFromVisitor.takeBack(visitor)
+        welcome(done)
       },
 
       'DELETE /session'() {
@@ -98,8 +136,8 @@ export function createHandler({ store, sendMail, log, mailsPerDay }: Services) {
           log('changes refused: not valid')
           return refuse(422, 'failed')
         }
-        // The account can be deleted while the request is still arriving.
-        if (!session()) return refuse(401, 'signedOut')
+        // The account can be deleted while the request is still arriving, or the app is signed in to another one.
+        if (!session() || wanted.account !== current.account) return refuse(401, 'signedOut')
         const result = store.sync(current.account, wanted.since, wanted.entries)
         if (result === 'full') return refuse(413, 'full')
         answer(200, { ...result, now: new Date().toISOString() }, current.renewed ? cookie(tokenOf(request), SESSION_DAYS) : undefined)

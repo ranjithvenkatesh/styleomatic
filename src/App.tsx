@@ -5,6 +5,7 @@ import { useRoute } from './route.ts'
 import { AvatarScreen } from './screens/AvatarScreen.tsx'
 import { CompareScreen } from './screens/CompareScreen.tsx'
 import { EditScreen } from './screens/EditScreen.tsx'
+import { LinkScreen } from './screens/LinkScreen.tsx'
 import { LooksScreen } from './screens/LooksScreen.tsx'
 import { PreviewScreen } from './screens/PreviewScreen.tsx'
 import { SettingsScreen } from './screens/SettingsScreen.tsx'
@@ -65,6 +66,7 @@ function Studio({ builtIn }: { builtIn: Catalogue }) {
 
   const screen = () => {
     if (route.screen === 'settings') return <SettingsScreen studio={studio} />
+    if (route.screen === 'link') return <LinkScreen key={route.token} studio={studio} token={route.token} />
     // Nothing else makes sense before there is an avatar.
     if (!avatar || route.screen === 'avatar') return <AvatarScreen catalogue={catalogue} studio={studio} />
     const props = { catalogue, studio, avatar }

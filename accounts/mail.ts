@@ -1,68 +1,73 @@
-import type { CodeRequest } from './protocol.ts'
-import { CODE_MINUTES } from './store.ts'
+import type { LinkRequest } from './protocol.ts'
+import { LINK_DAYS } from './store.ts'
 
-interface Texts {
-  code: (code: string) => { subject: string; text: string }
-  /** Someone tried to sign in with an address that has no account. */
-  unknown: { subject: string; text: string }
-}
+type Text = (link: string) => { subject: string; text: string }
 
-const TEXTS: Record<CodeRequest['language'], Texts> = {
+const TEXTS: Record<LinkRequest['language'], { register: Text; reset: Text }> = {
   de: {
-    code: (code) => ({
-      subject: 'Dein Code für Styleomatic',
+    register: (link) => ({
+      subject: 'Dein Konto bei Styleomatic',
       text: `Hallo,
 
-dein Code für Styleomatic ist:
+öffne diesen Link, um ein Passwort zu wählen und dein Konto bei Styleomatic anzulegen:
 
-${code}
+${link}
 
-Gib ihn in der App ein. Er gilt ${CODE_MINUTES} Minuten. Verrate ihn niemandem.
+Der Link funktioniert einmal und ${LINK_DAYS} Tage lang.
 
-Du wolltest dich gar nicht anmelden? Dann hat jemand deine Adresse eingetippt. Du musst nichts tun.
+Du wolltest gar kein Konto? Dann hat jemand deine Adresse eingetippt. Du musst nichts tun.
 `,
     }),
-    unknown: {
-      subject: 'Kein Konto bei Styleomatic',
+    reset: (link) => ({
+      subject: 'Dein Konto bei Styleomatic',
       text: `Hallo,
 
-jemand wollte sich mit dieser Adresse bei Styleomatic anmelden. Zu ihr gibt es aber kein Konto.
+mit dieser Adresse hast du schon ein Konto bei Styleomatic. Melde dich in der App mit deinem Passwort an.
 
-Warst du das? Dann nimm die Adresse, mit der du dein Konto angelegt hast, oder tippe in der App auf „Konto anlegen“.
+Du hast es vergessen? Mit diesem Link wählst du ein neues:
 
-Wenn nicht, musst du nichts tun.
+${link}
+
+Der Link funktioniert einmal und ${LINK_DAYS} Tage lang.
+
+Du hast gar nicht danach gefragt? Dann musst du nichts tun.
 `,
-    },
+    }),
   },
   en: {
-    code: (code) => ({
-      subject: 'Your code for Styleomatic',
+    register: (link) => ({
+      subject: 'Your Styleomatic account',
       text: `Hello,
 
-your code for Styleomatic is:
+open this link to choose a password and create your Styleomatic account:
 
-${code}
+${link}
 
-Type it into the app. It works for ${CODE_MINUTES} minutes. Do not tell it to anyone.
+The link works once, within ${LINK_DAYS} days.
 
-You did not want to sign in? Then someone typed in your address. You do not need to do anything.
+You did not want an account? Then someone typed in your address. You do not need to do anything.
 `,
     }),
-    unknown: {
-      subject: 'No account at Styleomatic',
+    reset: (link) => ({
+      subject: 'Your Styleomatic account',
       text: `Hello,
 
-someone wanted to sign in to Styleomatic with this address. It does not have an account.
+you already have a Styleomatic account with this address. Sign in to the app with your password.
 
-Was it you? Then use the address you created your account with, or tap “Create account” in the app.
+Have you forgotten it? Choose a new one with this link:
 
-If not, you do not need to do anything.
+${link}
+
+The link works once, within ${LINK_DAYS} days.
+
+You did not ask for this? Then you do not need to do anything.
 `,
-    },
+    }),
   },
 }
 
-export const mailFor = ({ email, language }: CodeRequest, code: string | undefined) => ({
+/** The token is after the #, so it never reaches a server log. */
+export const mailFor = ({ email, language }: LinkRequest, { token, reset }: { token: string; reset: boolean }, publicUrl: string) => ({
   to: { name: '', address: email },
-  ...(code ? TEXTS[language].code(`${code.slice(0, 4)} ${code.slice(4)}`) : TEXTS[language].unknown),
+  ...TEXTS[language][reset ? 'reset' : 'register'](`${publicUrl.replace(/\/*$/, '/')}#/link/${token}`),
 })

@@ -158,7 +158,7 @@ export function SettingsScreen({ studio }: { studio: Studio }) {
       )}
       {(asking === 'register' || asking === 'signIn') && (
         <AccountDialog
-          register={asking === 'register'}
+          start={asking}
           email={account?.email}
           onSignedIn={(session) => void studio.signIn(session)}
           onClose={() => setAsking(undefined)}

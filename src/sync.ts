@@ -67,7 +67,7 @@ export async function syncAll(
     if (!account || account.signedOut) return
     const waiting = await storage.waiting()
     const { sent, changes } = await batch(storage, waiting)
-    const answer = await exchange({ since: account.cursor, changes })
+    const answer = await exchange({ account: account.id, since: account.cursor, changes })
     const received = answer.changes.flatMap(toReceived)
     const { changed, gone } = await storage.settle(account.id, sent, received, answer.cursor, Date.parse(answer.now) - Date.now())
     if (changed) await onNews(gone)

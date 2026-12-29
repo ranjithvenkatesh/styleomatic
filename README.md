@@ -28,7 +28,7 @@ There are no ads and no tracking. Without an account, outfits and drawings stay 
 the person's own device, and the server only sends the app's files.
 
 Accounts are optional, for the server and for each person. With one, the server
-stores the email address, outfits, drawings and avatar. People under 16 are told
+stores the email address, a hash of the password, outfits, drawings and avatar. People under 16 are told
 that they need a parent's consent. The app does not check this. Deleting
 everything in the settings also deletes the account.
 
@@ -148,11 +148,11 @@ in a new one.
 ### Turn on accounts
 
 Without this step the app works as before and does not offer accounts. With it,
-people can sign up with their email address. There are no passwords: each sign-in
-sends a code by email.
+people can sign up with their email address. They get a link by email to choose a
+password, and another one if they forget it.
 
 1. Copy `accounts.env.example` to the server as `accounts.env`. Fill in the
-   mailbox that sends the codes, then run `chmod 600 accounts.env`.
+   address of the app and the mailbox that sends the links, then run `chmod 600 accounts.env`.
 2. In `.env`, set `COMPOSE_PROFILES=accounts`, or
    `COMPOSE_PROFILES=feedback,accounts` for both.
 3. Run `docker compose up -d`, then create an account in the app. If something
@@ -175,7 +175,9 @@ docker compose run --rm --no-deps -v ./accounts-backup.db:/copy.db:ro accounts \
 docker compose up -d
 ```
 
-At most 300 emails are sent in a day, and 5 in an hour to one address. An account
+At most 300 emails are sent in a day, and 3 in an hour to one address. A link
+works once, within 7 days. After 10 wrong passwords, a person has to wait 15
+minutes. An account
 holds up to 100 MB.
 
 ### Update

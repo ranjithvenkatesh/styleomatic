@@ -1,4 +1,4 @@
-import type { AccountProblem, CodeRequest, Session, SyncAnswer, SyncRequest } from '../accounts/protocol.ts'
+import type { AccountProblem, Link, LinkRequest, Session, SyncAnswer, SyncRequest } from '../accounts/protocol.ts'
 
 const address = `${import.meta.env.BASE_URL}account/`
 
@@ -29,6 +29,8 @@ async function call<T>(method: 'POST' | 'DELETE', path: string, body?: object): 
 
 /** The service is optional and needs internet, so accounts are offered only if it answers. */
 export async function accountsReady(): Promise<boolean> {
+  // The first screen asks too, and the app has to open quietly without internet.
+  if (!navigator.onLine) return false
   try {
     const response = await fetch(address, { cache: 'no-store' })
     return response.ok && (await response.json()).ready === true
@@ -37,8 +39,10 @@ export async function accountsReady(): Promise<boolean> {
   }
 }
 
-export const requestCode = (wanted: CodeRequest) => call<{ request: string }>('POST', 'code', wanted)
-export const openSession = (request: string, code: string) => call<Session>('POST', 'session', { request, code })
+export const requestLink = (wanted: LinkRequest) => call<object>('POST', 'email-link', wanted)
+export const checkLink = (token: string) => call<Link>('POST', 'link', { token })
+export const redeemLink = (token: string, password: string) => call<Session>('POST', 'link/use', { token, password })
+export const signIn = (email: string, password: string) => call<Session>('POST', 'session', { email, password })
 export const endSession = () => call<object>('DELETE', 'session')
 export const deleteAccount = () => call<object>('DELETE', '')
 export const exchange = (changes: SyncRequest) => call<SyncAnswer>('POST', 'sync', changes)

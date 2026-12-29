@@ -86,7 +86,7 @@ export function AvatarScreen({ catalogue, studio }: { catalogue: Catalogue; stud
           </button>
         )}
       </div>
-      {signingIn && <AccountDialog onSignedIn={(session) => void studio.signIn(session)} onClose={() => setSigningIn(false)} />}
+      {signingIn && <AccountDialog start="signIn" onSignedIn={(session) => void studio.signIn(session)} onClose={() => setSigningIn(false)} />}
     </main>
   )
 }

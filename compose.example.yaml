@@ -41,7 +41,8 @@ services:
     read_only: true
     cap_drop: [ALL]
     security_opt: ["no-new-privileges:true"]
-    mem_limit: 256m
+    # Checking a password takes 32 MB, and up to four are checked at once.
+    mem_limit: 384m
     pids_limit: 100
     logging: *logging
 
