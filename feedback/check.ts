@@ -14,7 +14,7 @@ export const LIMITS = { name: 40, email: 254, message: 2000 }
 // The name goes into an email to an address nobody has checked. Without dots
 // and slashes it cannot hold a link, so the form is no use for sending spam.
 const NAME = /^[\p{L}\p{M}\p{N}'’_ -]+$/u
-const EMAIL = /^[^\s@<>()[\]\\,;:"]+@[^\s@<>()[\]\\,;:"]+\.[^\s@<>()[\]\\,;:".]+$/
+export const EMAIL = /^[^\s@<>()[\]\\,;:"]+@[^\s@<>()[\]\\,;:"]+\.[^\s@<>()[\]\\,;:".]+$/
 const CONTACT = /[^\s@]+@[^\s@]+\.\p{L}{2,}|(?:\+|\b0)[\d /()-]{7,}\d/u
 // Control characters, and the ones that make text run backwards.
 const UNSAFE = /[^\P{Cc}\n\t]|[\u202a-\u202e\u2066-\u2069]/gu

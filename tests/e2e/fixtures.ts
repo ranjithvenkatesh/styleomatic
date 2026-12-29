@@ -3,7 +3,7 @@ import { expect, test as base, type Page } from '@playwright/test'
 
 /** Every test fails if the app contacts another server, sends anything, or logs an error. */
 export const test = base.extend<{ watched: void; maySend: string[] }>({
-  /** Paths a test may send data to. Only the feedback test needs one. */
+  /** Paths a test may send data to. Only the feedback and account tests need them. Refused requests are allowed there. */
   maySend: [[], { option: true }],
   watched: [
     async ({ page, baseURL, maySend }, use) => {
@@ -20,6 +20,7 @@ export const test = base.extend<{ watched: void; maySend: string[] }>({
         if (m.type() !== 'error' || m.text().includes('ERR_INTERNET_DISCONNECTED')) return
         // Playwright's trace recorder tries to read pictures again and is blocked. A blob: address never leaves the browser.
         if (m.text().startsWith("Connecting to 'blob:")) return
+        if (maySend.some((path) => m.location().url.endsWith(path))) return
         problems.push(`Console: ${m.text()}`)
       })
       await use()

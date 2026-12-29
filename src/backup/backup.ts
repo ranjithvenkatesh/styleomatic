@@ -1,7 +1,6 @@
 import { strFromU8, strToU8, unzipSync, zipSync, type Zippable } from 'fflate'
-import { OCCASIONS, SHAPES, SLOTS, type AvatarChoice, type Drawing, type SavedLook, type Worn } from '../domain/types.ts'
-import { imageType } from '../own/file-type.ts'
-import { HEIGHT, WIDTH } from '../own/pixels.ts'
+import { isDate, isDrawingImage, isObject, need, readAvatar, readDrawing, readLook } from '../domain/read.ts'
+import type { AvatarChoice, Drawing, SavedLook } from '../domain/types.ts'
 
 export const FORMAT = 1
 export const MAX_UNPACKED = 200 * 1024 * 1024
@@ -47,86 +46,48 @@ export async function makeBackup(data: BackupData, now: Date): Promise<Blob> {
   })
 }
 
-function need(ok: unknown): asserts ok {
-  if (!ok) throw new BackupError('broken')
-}
-
-const isText = (v: unknown, max: number): v is string => typeof v === 'string' && v.length > 0 && v.length <= max
-const isId = (v: unknown): v is string => typeof v === 'string' && /^[\w-]{1,64}$/.test(v)
-const isDate = (v: unknown): v is string => typeof v === 'string' && /^\d{4}-\d\d-\d\dT[\d:.]+Z$/.test(v) && !Number.isNaN(Date.parse(v))
-const isObject = (v: unknown): v is Record<string, unknown> => typeof v === 'object' && v !== null && !Array.isArray(v)
-
-function readLook(v: unknown): SavedLook {
-  need(isObject(v))
-  const { id, name, occasion, outfit, createdAt, updatedAt } = v as unknown as SavedLook
-  need(isId(id) && isText(name, 80) && OCCASIONS.includes(occasion) && isDate(createdAt) && isDate(updatedAt))
-  need(Array.isArray(outfit) && outfit.length <= 30)
-  return {
-    id, name, occasion, createdAt, updatedAt,
-    outfit: outfit.map((w: unknown): Worn => {
-      need(isObject(w) && isId(w.item) && isId(w.colour))
-      return { item: w.item, colour: w.colour }
-    }),
-  }
-}
-
-function readDrawing(v: unknown, files: Record<string, Uint8Array>): Drawing {
-  need(isObject(v))
-  const { id, slot, name, colour, back, createdAt } = v as unknown as Drawing
-  need(isId(id) && SLOTS.includes(slot) && isText(name, 80) && isDate(createdAt) && typeof back === 'boolean')
-  need(typeof colour === 'string' && /^#[0-9a-f]{6}$/.test(colour))
-  const bytes = files[`drawings/${id}.png`]
-  need(bytes && bytes.length > 24 && imageType(bytes) === 'image/png')
-  const header = new DataView(bytes.buffer, bytes.byteOffset)
-  need(header.getUint32(16) === WIDTH && header.getUint32(20) === HEIGHT)
-  return { id, slot, name, colour, back, createdAt, image: new Blob([bytes as Uint8Array<ArrayBuffer>], { type: 'image/png' }) }
-}
-
-function readAvatar(v: unknown): AvatarChoice | undefined {
-  if (v === undefined) return undefined
-  need(isObject(v))
-  const { shape, skin, face } = v as unknown as AvatarChoice
-  need(SHAPES.includes(shape) && isId(skin) && isId(face))
-  return { shape, skin, face }
-}
-
 const unique = (list: { id: string }[]) => new Set(list.map((x) => x.id)).size === list.length
+
+function withImage(v: unknown, files: Record<string, Uint8Array>): Drawing {
+  const details = readDrawing(v)
+  const bytes = files[`drawings/${details.id}.png`]
+  need(bytes && isDrawingImage(bytes))
+  return { ...details, image: new Blob([bytes as Uint8Array<ArrayBuffer>], { type: 'image/png' }) }
+}
 
 /** Check a backup file completely and return its contents. Nothing is stored here. */
 export function readBackup(zip: Uint8Array): Backup {
-  if (zip.length > MAX_UNPACKED) throw new BackupError('size')
-  let files: Record<string, Uint8Array>
-  let [total, entries] = [0, 0]
   try {
-    files = unzipSync(zip, {
-      filter({ name, originalSize, size }) {
-        total += Math.max(originalSize, size)
-        // Checked before unpacking. fflate never writes more than the stated size.
-        if (total > MAX_UNPACKED || ++entries > MAX_ENTRIES) throw new BackupError('size')
-        if (name.endsWith('/')) return false
-        if (name !== 'backup.json' && !/^drawings\/[\w-]+\.png$/.test(name)) throw new BackupError('foreign')
-        if (name === 'backup.json' && originalSize > MAX_JSON) throw new BackupError('size')
-        return true
-      },
-    })
+    return read(zip)
   } catch (error) {
     throw error instanceof BackupError ? error : new BackupError('broken')
   }
+}
+
+function read(zip: Uint8Array): Backup {
+  if (zip.length > MAX_UNPACKED) throw new BackupError('size')
+  let [total, entries] = [0, 0]
+  const files = unzipSync(zip, {
+    filter({ name, originalSize, size }) {
+      total += Math.max(originalSize, size)
+      // Checked before unpacking. fflate never writes more than the stated size.
+      if (total > MAX_UNPACKED || ++entries > MAX_ENTRIES) throw new BackupError('size')
+      if (name.endsWith('/')) return false
+      if (name !== 'backup.json' && !/^drawings\/[\w-]+\.png$/.test(name)) throw new BackupError('foreign')
+      if (name === 'backup.json' && originalSize > MAX_JSON) throw new BackupError('size')
+      return true
+    },
+  })
   const json = files['backup.json']
   if (!json) throw new BackupError('foreign')
-  let data: unknown
-  try {
-    data = JSON.parse(strFromU8(json))
-  } catch {
-    throw new BackupError('broken')
-  }
+  const data: unknown = JSON.parse(strFromU8(json))
   if (!isObject(data) || data.app !== 'styleomatic') throw new BackupError('foreign')
   need(Number.isInteger(data.format) && (data.format as number) >= 1)
   if ((data.format as number) > FORMAT) throw new BackupError('newer')
   need(isDate(data.createdAt) && Array.isArray(data.looks) && Array.isArray(data.drawings))
   need(data.styleNotes === undefined || typeof data.styleNotes === 'boolean')
   const looks = data.looks.map(readLook)
-  const drawings = data.drawings.map((d) => readDrawing(d, files))
+  const drawings = data.drawings.map((d) => withImage(d, files))
   need(unique(looks) && unique(drawings))
-  return { createdAt: data.createdAt, avatar: readAvatar(data.avatar), styleNotes: data.styleNotes, looks, drawings }
+  return { createdAt: data.createdAt, avatar: data.avatar === undefined ? undefined : readAvatar(data.avatar), styleNotes: data.styleNotes, looks, drawings }
 }

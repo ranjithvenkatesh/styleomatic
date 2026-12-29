@@ -55,7 +55,7 @@ describe('storage on the device', () => {
     const s = await openStorage()
     expect((await s.get('avatar'))?.shape).toBe('b')
     expect((await s.looks()).map((l) => l.id)).toEqual(['old'])
-    expect([...s.db.objectStoreNames]).toEqual(['drawings', 'looks', 'settings'])
+    expect([...s.db.objectStoreNames]).toEqual(['changes', 'drawings', 'looks', 'settings'])
     s.close()
   })
 

@@ -1,5 +1,7 @@
 import { useEffect, useState } from 'react'
+import { accountsReady } from '../account.ts'
 import { BackupError, readBackup, type Backup } from '../backup/backup.ts'
+import { AccountDialog } from '../components/AccountDialog.tsx'
 import { ConfirmDialog } from '../components/ConfirmDialog.tsx'
 import { FeedbackDialog } from '../components/FeedbackDialog.tsx'
 import { FileButton } from '../components/FileButton.tsx'
@@ -13,13 +15,17 @@ import type { Studio } from '../studio.ts'
 import { text } from '../text.ts'
 
 export function SettingsScreen({ studio }: { studio: Studio }) {
-  const { looks, drawings, lastBackup } = studio
+  const { looks, drawings, lastBackup, account } = studio
   const [found, setFound] = useState<Backup>()
   const [problem, setProblem] = useState<string>()
-  const [asking, setAsking] = useState<'install' | 'delete' | 'feedback'>()
+  const [asking, setAsking] = useState<'install' | 'delete' | 'feedback' | 'register' | 'signIn' | 'signOut'>()
   const [busy, setBusy] = useState(false)
   const [canSend, setCanSend] = useState(false)
-  useEffect(() => void feedbackReady().then(setCanSend), [])
+  const [canRegister, setCanRegister] = useState(false)
+  useEffect(() => {
+    void feedbackReady().then(setCanSend)
+    void accountsReady().then(setCanRegister)
+  }, [])
 
   const work = async (job: () => Promise<void>) => {
     setBusy(true)
@@ -43,6 +49,39 @@ export function SettingsScreen({ studio }: { studio: Studio }) {
       <section>
         <LanguageChoice />
       </section>
+
+      {account ? (
+        <section>
+          <h2>{text.account.title}</h2>
+          <p>{text.account.signedInAs(account.email)}</p>
+          <p>{account.signedOut ? text.account.ended : text.account.states[studio.syncState]}</p>
+          <div className="row">
+            {account.signedOut && (
+              <button type="button" className="primary" onClick={() => setAsking('signIn')}>
+                {text.account.signIn}
+              </button>
+            )}
+            <button type="button" disabled={busy} onClick={() => setAsking('signOut')}>
+              {text.account.signOut}
+            </button>
+          </div>
+        </section>
+      ) : (
+        canRegister && (
+          <section>
+            <h2>{text.account.title}</h2>
+            <p>{text.account.why}</p>
+            <div className="row">
+              <button type="button" className="primary" onClick={() => setAsking('register')}>
+                {text.account.register}
+              </button>
+              <button type="button" onClick={() => setAsking('signIn')}>
+                {text.account.signIn}
+              </button>
+            </div>
+          </section>
+        )
+      )}
 
       <section>
         <h2>{text.settings.backup}</h2>
@@ -84,7 +123,7 @@ export function SettingsScreen({ studio }: { studio: Studio }) {
 
       <section>
         <h2>{text.settings.data}</h2>
-        <p>{text.settings.dataWhere(looks.length, drawings.length)}</p>
+        <p>{(account ? text.account.dataWhere : text.settings.dataWhere)(looks.length, drawings.length)}</p>
         <button type="button" onClick={() => setAsking('delete')}>
           {text.settings.deleteAll}
         </button>
@@ -102,9 +141,26 @@ export function SettingsScreen({ studio }: { studio: Studio }) {
       {asking === 'delete' && (
         <ConfirmDialog
           title={text.settings.deleteAsk}
-          detail={text.settings.deleteDetail}
+          detail={account ? text.account.deleteDetail : text.settings.deleteDetail}
           action={text.settings.deleteAction}
-          onConfirm={() => void studio.deleteEverything()}
+          onConfirm={() => void work(studio.deleteEverything)}
+          onClose={() => setAsking(undefined)}
+        />
+      )}
+      {asking === 'signOut' && (
+        <ConfirmDialog
+          title={text.account.signOutAsk}
+          detail={account?.signedOut ? text.account.signOutLoses : text.account.signOutDetail}
+          action={text.account.signOut}
+          onConfirm={() => void work(studio.signOut)}
+          onClose={() => setAsking(undefined)}
+        />
+      )}
+      {(asking === 'register' || asking === 'signIn') && (
+        <AccountDialog
+          start={asking}
+          email={account?.email}
+          onSignedIn={(session) => void studio.signIn(session)}
           onClose={() => setAsking(undefined)}
         />
       )}

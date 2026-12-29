@@ -216,6 +216,7 @@ export function EditScreen({ catalogue, studio, avatar }: { catalogue: Catalogue
 
       {dialog === 'add' && (
         <AddDrawingDialog
+          synced={studio.account !== undefined}
           slot={slot}
           onClose={() => setDialog(undefined)}
           onAdd={async (details) => {

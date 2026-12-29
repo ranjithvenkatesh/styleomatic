@@ -1,4 +1,6 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
+import { accountsReady } from '../account.ts'
+import { AccountDialog } from '../components/AccountDialog.tsx'
 import { Avatar } from '../components/Avatar.tsx'
 import { Choice } from '../components/Choice.tsx'
 import { LanguageChoice } from '../components/LanguageChoice.tsx'
@@ -13,6 +15,12 @@ import { nameOf, text } from '../text.ts'
 /** The outfit is left out here: this screen is about the avatar. */
 export function AvatarScreen({ catalogue, studio }: { catalogue: Catalogue; studio: Studio }) {
   const [avatar, setAvatar] = useState<AvatarChoice>(() => studio.avatar ?? randomAvatar(catalogue))
+  const [signingIn, setSigningIn] = useState(false)
+  const [canSignIn, setCanSignIn] = useState(false)
+  const first = !studio.avatar
+  useEffect(() => {
+    if (first) void accountsReady().then(setCanSignIn)
+  }, [first])
   const hair = wornIn(catalogue, studio.outfit, 'hair')
   const set = (part: Partial<AvatarChoice>) => setAvatar((a) => ({ ...a, ...part }))
 
@@ -25,7 +33,7 @@ export function AvatarScreen({ catalogue, studio }: { catalogue: Catalogue; stud
         <h1>{text.avatar.title}</h1>
         <p>{text.avatar.intro}</p>
         {/* Only on the first visit. Later it is in the settings. */}
-        {!studio.avatar && <LanguageChoice />}
+        {first && <LanguageChoice />}
         <Choice
           name="shape"
           className="cards"
@@ -61,19 +69,24 @@ export function AvatarScreen({ catalogue, studio }: { catalogue: Catalogue; stud
           type="button"
           className="primary"
           onClick={() => {
-            const first = !studio.avatar
             studio.setAvatar(avatar)
             go(first || !studio.hasDraft ? 'start' : 'edit')
           }}
         >
           {text.avatar.done}
         </button>
-        {!studio.avatar && (
+        {canSignIn && first && !studio.account && (
+          <button type="button" className="quiet" onClick={() => setSigningIn(true)}>
+            {text.account.have}
+          </button>
+        )}
+        {first && (
           <button type="button" className="quiet" onClick={() => go('settings')}>
             {text.avatar.restore}
           </button>
         )}
       </div>
+      {signingIn && <AccountDialog start="signIn" onSignedIn={(session) => void studio.signIn(session)} onClose={() => setSigningIn(false)} />}
     </main>
   )
 }

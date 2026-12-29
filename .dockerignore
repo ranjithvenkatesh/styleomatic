@@ -4,6 +4,7 @@ dist
 .github
 .env
 feedback.env
+accounts.env
 legal
 deploy
 tests

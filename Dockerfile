@@ -4,6 +4,7 @@ ARG BASE_PATH=/styleomatic/
 WORKDIR /app
 COPY package.json package-lock.json ./
 COPY feedback/package.json feedback/
+COPY accounts/package.json accounts/
 RUN npm ci
 COPY . .
 RUN BASE_PATH="$BASE_PATH" npm run build \
@@ -16,6 +17,7 @@ FROM node:26-alpine AS feedback
 WORKDIR /app
 COPY package.json package-lock.json ./
 COPY feedback/package.json feedback/
+COPY accounts/package.json accounts/
 # npm is only needed here. Without it the image has less that can go out of date.
 RUN apk upgrade --no-cache \
  && npm ci --omit=dev --workspace feedback \
@@ -26,6 +28,29 @@ WORKDIR /app/feedback
 EXPOSE 8081
 HEALTHCHECK --interval=30s --timeout=3s --start-period=5s \
   CMD wget -qO- http://127.0.0.1:8081/ || exit 1
+CMD ["node", "server.ts"]
+
+# The service behind accounts: docker build --target accounts
+FROM node:26-alpine AS accounts
+WORKDIR /app
+COPY package.json package-lock.json ./
+COPY feedback/package.json feedback/
+COPY accounts/package.json accounts/
+RUN apk upgrade --no-cache \
+ && npm ci --omit=dev --workspace accounts \
+ && rm -rf /usr/local/lib/node_modules /usr/local/bin/npm /usr/local/bin/npx /root/.npm \
+ && mkdir /data && chown node:node /data
+COPY feedback/*.ts feedback/
+COPY accounts/*.ts accounts/
+# The rules for looks and drawings are the same as in the app.
+COPY src/domain/ src/domain/
+COPY src/own/file-type.ts src/own/pixels.ts src/own/
+USER node
+VOLUME /data
+WORKDIR /app/accounts
+EXPOSE 8082
+HEALTHCHECK --interval=30s --timeout=3s --start-period=5s \
+  CMD wget -qO- http://127.0.0.1:8082/ || exit 1
 CMD ["node", "server.ts"]
 
 FROM nginxinc/nginx-unprivileged:1.31-alpine-slim AS app

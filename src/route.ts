@@ -4,10 +4,13 @@ import { useSyncExternalStore } from 'react'
 export type Route =
   | { screen: 'avatar' | 'start' | 'edit' | 'preview' | 'looks' | 'settings' }
   | { screen: 'compare'; ids: [string, string] }
+  /** From an email about an account. */
+  | { screen: 'link'; token: string }
 
 export function parseRoute(hash: string): Route {
   const [screen, a, b] = hash.replace(/^#\/?/, '').split('/').map(decodeURIComponent)
   if (screen === 'compare' && a && b) return { screen, ids: [a, b] }
+  if (screen === 'link' && a) return { screen, token: a }
   if (screen === 'avatar' || screen === 'edit' || screen === 'preview' || screen === 'looks' || screen === 'settings') return { screen }
   return { screen: 'start' }
 }
