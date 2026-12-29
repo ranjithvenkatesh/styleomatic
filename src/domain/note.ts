@@ -1,13 +1,13 @@
 import { findItem } from './catalogue.ts'
 import { colourOf, hiddenSlots } from './outfit.ts'
-import { SEASONS, type Catalogue, type Family, type Outfit, type Season } from './types.ts'
+import { SEASONS, type Catalogue, type Family, type Name, type Outfit, type Season } from './types.ts'
 
 /** What works in a look. It is about the clothes only: never the body, and never a score. */
 export type StyleNote =
-  | { kind: 'echo'; family: Family; items: string[] }
-  | { kind: 'accent'; family: Family; item: string }
+  | { kind: 'echo'; family: Family; items: Name[] }
+  | { kind: 'accent'; family: Family; item: Name }
   | { kind: 'calm' }
-  | { kind: 'layers'; items: [string, string] }
+  | { kind: 'layers'; items: [Name, Name] }
   | { kind: 'season'; season: Season }
 
 const NEUTRAL: readonly Family[] = ['black', 'white', 'grey', 'beige', 'brown']

@@ -7,6 +7,8 @@ export const FAMILIES = [
   'red', 'orange', 'yellow', 'green', 'blue', 'purple', 'pink', 'brown', 'beige', 'white', 'grey', 'black',
 ] as const
 
+export const LANGUAGES = ['de', 'en'] as const
+
 export type Slot = (typeof SLOTS)[number]
 export type Shape = (typeof SHAPES)[number]
 export type View = (typeof VIEWS)[number]
@@ -14,9 +16,14 @@ export type Season = (typeof SEASONS)[number]
 export type Occasion = (typeof OCCASIONS)[number]
 export type Family = (typeof FAMILIES)[number]
 
+export type Language = (typeof LANGUAGES)[number]
+
+/** A name in every language of the app. */
+export type Name = Record<Language, string>
+
 export interface Colour {
   id: string
-  name: string
+  name: Name
   family: Family
   /** CSS variables of the drawing, such as main, trim and sole. */
   roles: Record<string, string>
@@ -25,7 +32,7 @@ export interface Colour {
 export interface Item {
   id: string
   slot: Slot
-  name: string
+  name: Name
   /** Position in the catalogue's stacking order. */
   layer: string
   /** Part of the body. Accessories: one item per area. Tops: "base" or "outer". */
@@ -54,7 +61,7 @@ export type Outfit = readonly Worn[]
 
 export interface ReadyLook {
   id: string
-  name: string
+  name: Name
   occasion: Occasion
   wear: Worn[]
 }
@@ -62,10 +69,10 @@ export interface ReadyLook {
 export interface Catalogue {
   version: number
   canvas: [number, number]
-  shapes: { id: Shape; name: string; headShift: number }[]
-  skins: { id: string; name: string; value: string }[]
-  faces: { id: string; name: string }[]
-  backgrounds: { id: string; name: string }[]
+  shapes: { id: Shape; name: Name; headShift: number }[]
+  skins: { id: string; name: Name; value: string }[]
+  faces: { id: string; name: Name }[]
+  backgrounds: { id: string; name: Name }[]
   /** Stacking order, bottom to top. */
   order: string[]
   items: Item[]

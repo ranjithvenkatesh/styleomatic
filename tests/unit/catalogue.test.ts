@@ -25,6 +25,12 @@ describe('catalogue file', () => {
     },
   )
 
+  it('rejects a name that is missing in one language', () => {
+    const data = rawCatalogue()
+    delete data.items[3].name.en
+    expect(() => parseCatalogue(data)).toThrow(/name is missing/)
+  })
+
   it.each(['accessories', 'shawl', 'top'])('rejects %s without a body area', (slot) => {
     const data = rawCatalogue()
     delete data.items.find((i: { slot: string }) => i.slot === slot).area
@@ -79,7 +85,7 @@ describe('packing', () => {
   it('takes a new item from drawings and a catalogue entry alone', () => {
     cpSync(SOURCE, temp, { recursive: true })
     const data = rawCatalogue()
-    data.items.push({ ...data.items.find((i: { id: string }) => i.id === 'top-polo'), id: 'top-new', name: 'Neu' })
+    data.items.push({ ...data.items.find((i: { id: string }) => i.id === 'top-polo'), id: 'top-new', name: { de: 'Neu', en: 'New' } })
     writeFileSync(join(temp, 'catalogue.json'), JSON.stringify(data))
     expect(() => packCatalogue(temp)).toThrow('Missing drawing: top-new_a_front.svg')
 

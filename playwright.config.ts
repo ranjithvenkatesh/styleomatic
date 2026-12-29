@@ -10,6 +10,7 @@ export default defineConfig({
   fullyParallel: true,
   forbidOnly: Boolean(process.env.CI),
   reporter: process.env.CI ? [['github'], ['html', { open: 'never' }]] : 'list',
+  // Most tests use the German text. language.spec.ts covers English.
   use: { baseURL: `http://localhost:${port}${base}`, locale: 'de-DE', trace: 'retain-on-failure' },
   projects: [
     { name: 'chromium', use: { ...devices['Pixel 7'], launchOptions: executablePath ? { executablePath } : {} } },

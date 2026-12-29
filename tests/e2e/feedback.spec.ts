@@ -38,7 +38,7 @@ test('sends feedback and shows the link to the issue', async ({ page }) => {
   const thanks = page.getByRole('dialog', { name: 'Danke für dein Feedback!' })
   await expect(thanks).toContainText('zoe@example.com')
   await expect(thanks.getByRole('link', { name: 'Dein Feedback ansehen (Nr. 12)' })).toHaveAttribute('href', link)
-  expect(got).toEqual([{ name: 'Zoë', email: 'zoe@example.com', message: 'Mehr Hüte bitte!' }])
+  expect(got).toEqual([{ name: 'Zoë', email: 'zoe@example.com', message: 'Mehr Hüte bitte!', language: 'de' }])
 })
 
 test('says so when the email could not be sent', async ({ page }) => {
@@ -60,7 +60,7 @@ test('sends nothing until every field is filled in', async ({ page }) => {
 test('has no form when the service is not there', async ({ page }) => {
   await page.goto('./#/settings')
   await page.waitForLoadState('networkidle')
-  await expect(page.getByRole('heading', { name: 'Rechtliches' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Deine Daten' })).toBeVisible()
   await expect(page.getByRole('button', { name: 'Feedback geben' })).toHaveCount(0)
 })
 

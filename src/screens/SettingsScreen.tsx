@@ -5,7 +5,7 @@ import { FeedbackDialog } from '../components/FeedbackDialog.tsx'
 import { FileButton } from '../components/FileButton.tsx'
 import { IconButton } from '../components/Icon.tsx'
 import { InstallDialog } from '../components/InstallDialog.tsx'
-import { LegalLinks } from '../components/LegalLinks.tsx'
+import { LanguageChoice } from '../components/LanguageChoice.tsx'
 import { feedbackReady } from '../feedback.ts'
 import { isInstalled } from '../install.ts'
 import { go } from '../route.ts'
@@ -39,6 +39,10 @@ export function SettingsScreen({ studio }: { studio: Studio }) {
         <IconButton name="back" label={text.back} onClick={() => go('start')} />
         <h1>{text.settings.title}</h1>
       </header>
+
+      <section>
+        <LanguageChoice />
+      </section>
 
       <section>
         <h2>{text.settings.backup}</h2>
@@ -84,11 +88,6 @@ export function SettingsScreen({ studio }: { studio: Studio }) {
         <button type="button" onClick={() => setAsking('delete')}>
           {text.settings.deleteAll}
         </button>
-      </section>
-
-      <section>
-        <h2>{text.settings.legal}</h2>
-        <LegalLinks />
       </section>
 
       {found && (

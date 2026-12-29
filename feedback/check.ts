@@ -2,6 +2,8 @@ export interface Feedback {
   name: string
   email: string
   message: string
+  /** The language of the app, for the email. */
+  language: 'de' | 'en'
 }
 
 /** Why feedback was not accepted. The app has a text for each. */
@@ -20,11 +22,16 @@ const UNSAFE = /[^\P{Cc}\n\t]|[\u202a-\u202e\u2066-\u2069]/gu
 /** Returns the cleaned feedback, or what is wrong with it. */
 export function check(input: unknown): Feedback | FeedbackProblem {
   const raw = (input ?? {}) as Record<string, unknown>
-  const field = (key: keyof Feedback) => {
+  const field = (key: 'name' | 'email' | 'message') => {
     const value = raw[key]
     return typeof value === 'string' ? value.replace(/\r\n?/g, '\n').replace(UNSAFE, '').trim() : ''
   }
-  const feedback = { name: field('name'), email: field('email'), message: field('message') }
+  const feedback: Feedback = {
+    name: field('name'),
+    email: field('email'),
+    message: field('message'),
+    language: raw.language === 'en' ? 'en' : 'de',
+  }
   if (feedback.name.length > LIMITS.name || !NAME.test(feedback.name)) return 'name'
   if (feedback.email.length > LIMITS.email || !EMAIL.test(feedback.email)) return 'email'
   if (!feedback.message || feedback.message.length > LIMITS.message) return 'message'

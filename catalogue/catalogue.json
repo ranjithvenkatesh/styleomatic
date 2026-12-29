@@ -2,211 +2,211 @@
   "version": 1,
   "canvas": [400, 860],
   "shapes": [
-    { "id": "a", "name": "Figur 1", "headShift": 0 },
-    { "id": "b", "name": "Figur 2", "headShift": -33.8 },
-    { "id": "c", "name": "Figur 3", "headShift": -13.7 },
-    { "id": "d", "name": "Figur 4", "headShift": 11.5 },
-    { "id": "e", "name": "Figur 5", "headShift": 10.8 },
-    { "id": "f", "name": "Figur 6", "headShift": 83.4 }
+    { "id": "a", "name": { "de": "Figur 1", "en": "Shape 1" }, "headShift": 0 },
+    { "id": "b", "name": { "de": "Figur 2", "en": "Shape 2" }, "headShift": -33.8 },
+    { "id": "c", "name": { "de": "Figur 3", "en": "Shape 3" }, "headShift": -13.7 },
+    { "id": "d", "name": { "de": "Figur 4", "en": "Shape 4" }, "headShift": 11.5 },
+    { "id": "e", "name": { "de": "Figur 5", "en": "Shape 5" }, "headShift": 10.8 },
+    { "id": "f", "name": { "de": "Figur 6", "en": "Shape 6" }, "headShift": 83.4 }
   ],
   "skins": [
-    { "id": "skin-1", "name": "Porzellan", "value": "#f8dcc6" },
-    { "id": "skin-2", "name": "Hell", "value": "#f3c9a5" },
-    { "id": "skin-3", "name": "Beige", "value": "#e6b088" },
-    { "id": "skin-4", "name": "Honig", "value": "#d99a6c" },
-    { "id": "skin-5", "name": "Bronze", "value": "#c58358" },
-    { "id": "skin-6", "name": "Kastanie", "value": "#96613f" },
-    { "id": "skin-7", "name": "Mokka", "value": "#7a4d35" },
-    { "id": "skin-8", "name": "Tiefbraun", "value": "#573424" }
+    { "id": "skin-1", "name": { "de": "Porzellan", "en": "Porcelain" }, "value": "#f8dcc6" },
+    { "id": "skin-2", "name": { "de": "Hell", "en": "Light" }, "value": "#f3c9a5" },
+    { "id": "skin-3", "name": { "de": "Beige", "en": "Beige" }, "value": "#e6b088" },
+    { "id": "skin-4", "name": { "de": "Honig", "en": "Honey" }, "value": "#d99a6c" },
+    { "id": "skin-5", "name": { "de": "Bronze", "en": "Bronze" }, "value": "#c58358" },
+    { "id": "skin-6", "name": { "de": "Kastanie", "en": "Chestnut" }, "value": "#96613f" },
+    { "id": "skin-7", "name": { "de": "Mokka", "en": "Mocha" }, "value": "#7a4d35" },
+    { "id": "skin-8", "name": { "de": "Tiefbraun", "en": "Deep brown" }, "value": "#573424" }
   ],
   "faces": [
-    { "id": "face-calm", "name": "Ruhig" },
-    { "id": "face-lashes", "name": "Wimpern" },
-    { "id": "face-freckles", "name": "Sommersprossen" },
-    { "id": "face-grin", "name": "Breites Lächeln" },
-    { "id": "face-narrow", "name": "Schmale Augen" },
-    { "id": "face-bold", "name": "Kräftige Brauen" }
+    { "id": "face-calm", "name": { "de": "Ruhig", "en": "Calm" } },
+    { "id": "face-lashes", "name": { "de": "Wimpern", "en": "Lashes" } },
+    { "id": "face-freckles", "name": { "de": "Sommersprossen", "en": "Freckles" } },
+    { "id": "face-grin", "name": { "de": "Breites Lächeln", "en": "Big smile" } },
+    { "id": "face-narrow", "name": { "de": "Schmale Augen", "en": "Narrow eyes" } },
+    { "id": "face-bold", "name": { "de": "Kräftige Brauen", "en": "Bold brows" } }
   ],
   "backgrounds": [
-    { "id": "bg-room", "name": "Zimmer" },
-    { "id": "bg-school", "name": "Schule" },
-    { "id": "bg-park", "name": "Park" },
-    { "id": "bg-party", "name": "Party" }
+    { "id": "bg-room", "name": { "de": "Zimmer", "en": "Bedroom" } },
+    { "id": "bg-school", "name": { "de": "Schule", "en": "School" } },
+    { "id": "bg-park", "name": { "de": "Park", "en": "Park" } },
+    { "id": "bg-party", "name": { "de": "Party", "en": "Party" } }
   ],
   "order": ["hair-under", "body", "socks", "base-bottom", "base-top", "shoes", "bottoms", "shoes-tall", "bottoms-wide", "top", "belt", "necklace", "outer", "wrist", "bag", "shawl", "head", "face", "hair", "ears", "headscarf", "hat", "glasses"],
   "items": [
     {
       "id": "hair-wavy-bob",
       "slot": "hair",
-      "name": "Welliger Bob",
+      "name": { "de": "Welliger Bob", "en": "Wavy bob" },
       "layer": "hair",
       "hides": [],
       "seasons": ["spring", "summer", "autumn", "winter"],
       "occasions": ["school", "party", "family", "leisure"],
       "thumb": [112, 14, 176, 220],
       "colours": [
-        { "id": "espresso", "name": "Dunkelbraun", "family": "brown", "roles": { "main": "#4a2c2a" } },
-        { "id": "black", "name": "Schwarz", "family": "black", "roles": { "main": "#2b2024" } },
-        { "id": "chestnut", "name": "Kastanie", "family": "brown", "roles": { "main": "#7a3b2e" } },
-        { "id": "copper", "name": "Kupfer", "family": "orange", "roles": { "main": "#b5562f" } },
-        { "id": "honey", "name": "Honigblond", "family": "yellow", "roles": { "main": "#c9994f" } },
-        { "id": "blonde", "name": "Hellblond", "family": "yellow", "roles": { "main": "#e6cb8b" } },
-        { "id": "silver", "name": "Silbergrau", "family": "grey", "roles": { "main": "#aeb0bd" } },
-        { "id": "pink", "name": "Rosa", "family": "pink", "roles": { "main": "#e58fb0" } },
-        { "id": "blue", "name": "Blau", "family": "blue", "roles": { "main": "#4f74b8" } }
+        { "id": "espresso", "name": { "de": "Dunkelbraun", "en": "Dark brown" }, "family": "brown", "roles": { "main": "#4a2c2a" } },
+        { "id": "black", "name": { "de": "Schwarz", "en": "Black" }, "family": "black", "roles": { "main": "#2b2024" } },
+        { "id": "chestnut", "name": { "de": "Kastanie", "en": "Chestnut" }, "family": "brown", "roles": { "main": "#7a3b2e" } },
+        { "id": "copper", "name": { "de": "Kupfer", "en": "Copper" }, "family": "orange", "roles": { "main": "#b5562f" } },
+        { "id": "honey", "name": { "de": "Honigblond", "en": "Honey blonde" }, "family": "yellow", "roles": { "main": "#c9994f" } },
+        { "id": "blonde", "name": { "de": "Hellblond", "en": "Light blonde" }, "family": "yellow", "roles": { "main": "#e6cb8b" } },
+        { "id": "silver", "name": { "de": "Silbergrau", "en": "Silver grey" }, "family": "grey", "roles": { "main": "#aeb0bd" } },
+        { "id": "pink", "name": { "de": "Rosa", "en": "Pink" }, "family": "pink", "roles": { "main": "#e58fb0" } },
+        { "id": "blue", "name": { "de": "Blau", "en": "Blue" }, "family": "blue", "roles": { "main": "#4f74b8" } }
       ]
     },
     {
       "id": "hair-curly-crop",
       "slot": "hair",
-      "name": "Kurze Locken",
+      "name": { "de": "Kurze Locken", "en": "Short curls" },
       "layer": "hair",
       "hides": [],
       "seasons": ["spring", "summer", "autumn", "winter"],
       "occasions": ["school", "party", "family", "leisure"],
       "thumb": [112, 14, 176, 220],
       "colours": [
-        { "id": "black", "name": "Schwarz", "family": "black", "roles": { "main": "#2b2024" } },
-        { "id": "espresso", "name": "Dunkelbraun", "family": "brown", "roles": { "main": "#4a2c2a" } },
-        { "id": "chestnut", "name": "Kastanie", "family": "brown", "roles": { "main": "#7a3b2e" } },
-        { "id": "copper", "name": "Kupfer", "family": "orange", "roles": { "main": "#b5562f" } },
-        { "id": "honey", "name": "Honigblond", "family": "yellow", "roles": { "main": "#c9994f" } },
-        { "id": "blonde", "name": "Hellblond", "family": "yellow", "roles": { "main": "#e6cb8b" } },
-        { "id": "silver", "name": "Silbergrau", "family": "grey", "roles": { "main": "#aeb0bd" } },
-        { "id": "pink", "name": "Rosa", "family": "pink", "roles": { "main": "#e58fb0" } },
-        { "id": "blue", "name": "Blau", "family": "blue", "roles": { "main": "#4f74b8" } }
+        { "id": "black", "name": { "de": "Schwarz", "en": "Black" }, "family": "black", "roles": { "main": "#2b2024" } },
+        { "id": "espresso", "name": { "de": "Dunkelbraun", "en": "Dark brown" }, "family": "brown", "roles": { "main": "#4a2c2a" } },
+        { "id": "chestnut", "name": { "de": "Kastanie", "en": "Chestnut" }, "family": "brown", "roles": { "main": "#7a3b2e" } },
+        { "id": "copper", "name": { "de": "Kupfer", "en": "Copper" }, "family": "orange", "roles": { "main": "#b5562f" } },
+        { "id": "honey", "name": { "de": "Honigblond", "en": "Honey blonde" }, "family": "yellow", "roles": { "main": "#c9994f" } },
+        { "id": "blonde", "name": { "de": "Hellblond", "en": "Light blonde" }, "family": "yellow", "roles": { "main": "#e6cb8b" } },
+        { "id": "silver", "name": { "de": "Silbergrau", "en": "Silver grey" }, "family": "grey", "roles": { "main": "#aeb0bd" } },
+        { "id": "pink", "name": { "de": "Rosa", "en": "Pink" }, "family": "pink", "roles": { "main": "#e58fb0" } },
+        { "id": "blue", "name": { "de": "Blau", "en": "Blue" }, "family": "blue", "roles": { "main": "#4f74b8" } }
       ]
     },
     {
       "id": "hair-long-straight",
       "slot": "hair",
-      "name": "Lang und glatt",
+      "name": { "de": "Lang und glatt", "en": "Long and straight" },
       "layer": "hair",
       "hides": [],
       "seasons": ["spring", "summer", "autumn", "winter"],
       "occasions": ["school", "party", "family", "leisure"],
       "thumb": [100, 24, 200, 300],
       "colours": [
-        { "id": "chestnut", "name": "Kastanie", "family": "brown", "roles": { "main": "#7a3b2e" } },
-        { "id": "espresso", "name": "Dunkelbraun", "family": "brown", "roles": { "main": "#4a2c2a" } },
-        { "id": "black", "name": "Schwarz", "family": "black", "roles": { "main": "#2b2024" } },
-        { "id": "copper", "name": "Kupfer", "family": "orange", "roles": { "main": "#b5562f" } },
-        { "id": "honey", "name": "Honigblond", "family": "yellow", "roles": { "main": "#c9994f" } },
-        { "id": "blonde", "name": "Hellblond", "family": "yellow", "roles": { "main": "#e6cb8b" } },
-        { "id": "silver", "name": "Silbergrau", "family": "grey", "roles": { "main": "#aeb0bd" } },
-        { "id": "pink", "name": "Rosa", "family": "pink", "roles": { "main": "#e58fb0" } },
-        { "id": "blue", "name": "Blau", "family": "blue", "roles": { "main": "#4f74b8" } }
+        { "id": "chestnut", "name": { "de": "Kastanie", "en": "Chestnut" }, "family": "brown", "roles": { "main": "#7a3b2e" } },
+        { "id": "espresso", "name": { "de": "Dunkelbraun", "en": "Dark brown" }, "family": "brown", "roles": { "main": "#4a2c2a" } },
+        { "id": "black", "name": { "de": "Schwarz", "en": "Black" }, "family": "black", "roles": { "main": "#2b2024" } },
+        { "id": "copper", "name": { "de": "Kupfer", "en": "Copper" }, "family": "orange", "roles": { "main": "#b5562f" } },
+        { "id": "honey", "name": { "de": "Honigblond", "en": "Honey blonde" }, "family": "yellow", "roles": { "main": "#c9994f" } },
+        { "id": "blonde", "name": { "de": "Hellblond", "en": "Light blonde" }, "family": "yellow", "roles": { "main": "#e6cb8b" } },
+        { "id": "silver", "name": { "de": "Silbergrau", "en": "Silver grey" }, "family": "grey", "roles": { "main": "#aeb0bd" } },
+        { "id": "pink", "name": { "de": "Rosa", "en": "Pink" }, "family": "pink", "roles": { "main": "#e58fb0" } },
+        { "id": "blue", "name": { "de": "Blau", "en": "Blue" }, "family": "blue", "roles": { "main": "#4f74b8" } }
       ]
     },
     {
       "id": "hair-box-braids",
       "slot": "hair",
-      "name": "Box Braids",
+      "name": { "de": "Box Braids", "en": "Box braids" },
       "layer": "hair",
       "hides": [],
       "seasons": ["spring", "summer", "autumn", "winter"],
       "occasions": ["school", "party", "family", "leisure"],
       "thumb": [100, 24, 200, 300],
       "colours": [
-        { "id": "black", "name": "Schwarz", "family": "black", "roles": { "main": "#2b2024", "trim": "#f2bb45" } },
-        { "id": "espresso", "name": "Dunkelbraun", "family": "brown", "roles": { "main": "#4a2c2a", "trim": "#f2bb45" } },
-        { "id": "chestnut", "name": "Kastanie", "family": "brown", "roles": { "main": "#7a3b2e", "trim": "#f2bb45" } },
-        { "id": "copper", "name": "Kupfer", "family": "orange", "roles": { "main": "#b5562f", "trim": "#f2bb45" } },
-        { "id": "honey", "name": "Honigblond", "family": "yellow", "roles": { "main": "#c9994f", "trim": "#f2bb45" } },
-        { "id": "blonde", "name": "Hellblond", "family": "yellow", "roles": { "main": "#e6cb8b", "trim": "#f2bb45" } },
-        { "id": "silver", "name": "Silbergrau", "family": "grey", "roles": { "main": "#aeb0bd", "trim": "#f2bb45" } },
-        { "id": "pink", "name": "Rosa", "family": "pink", "roles": { "main": "#e58fb0", "trim": "#f2bb45" } },
-        { "id": "blue", "name": "Blau", "family": "blue", "roles": { "main": "#4f74b8", "trim": "#f2bb45" } }
+        { "id": "black", "name": { "de": "Schwarz", "en": "Black" }, "family": "black", "roles": { "main": "#2b2024", "trim": "#f2bb45" } },
+        { "id": "espresso", "name": { "de": "Dunkelbraun", "en": "Dark brown" }, "family": "brown", "roles": { "main": "#4a2c2a", "trim": "#f2bb45" } },
+        { "id": "chestnut", "name": { "de": "Kastanie", "en": "Chestnut" }, "family": "brown", "roles": { "main": "#7a3b2e", "trim": "#f2bb45" } },
+        { "id": "copper", "name": { "de": "Kupfer", "en": "Copper" }, "family": "orange", "roles": { "main": "#b5562f", "trim": "#f2bb45" } },
+        { "id": "honey", "name": { "de": "Honigblond", "en": "Honey blonde" }, "family": "yellow", "roles": { "main": "#c9994f", "trim": "#f2bb45" } },
+        { "id": "blonde", "name": { "de": "Hellblond", "en": "Light blonde" }, "family": "yellow", "roles": { "main": "#e6cb8b", "trim": "#f2bb45" } },
+        { "id": "silver", "name": { "de": "Silbergrau", "en": "Silver grey" }, "family": "grey", "roles": { "main": "#aeb0bd", "trim": "#f2bb45" } },
+        { "id": "pink", "name": { "de": "Rosa", "en": "Pink" }, "family": "pink", "roles": { "main": "#e58fb0", "trim": "#f2bb45" } },
+        { "id": "blue", "name": { "de": "Blau", "en": "Blue" }, "family": "blue", "roles": { "main": "#4f74b8", "trim": "#f2bb45" } }
       ]
     },
     {
       "id": "hair-fade",
       "slot": "hair",
-      "name": "Fade",
+      "name": { "de": "Fade", "en": "Fade" },
       "layer": "hair",
       "hides": [],
       "seasons": ["spring", "summer", "autumn", "winter"],
       "occasions": ["school", "party", "family", "leisure"],
       "thumb": [112, 14, 176, 220],
       "colours": [
-        { "id": "black", "name": "Schwarz", "family": "black", "roles": { "main": "#2b2024" } },
-        { "id": "espresso", "name": "Dunkelbraun", "family": "brown", "roles": { "main": "#4a2c2a" } },
-        { "id": "chestnut", "name": "Kastanie", "family": "brown", "roles": { "main": "#7a3b2e" } },
-        { "id": "copper", "name": "Kupfer", "family": "orange", "roles": { "main": "#b5562f" } },
-        { "id": "honey", "name": "Honigblond", "family": "yellow", "roles": { "main": "#c9994f" } },
-        { "id": "blonde", "name": "Hellblond", "family": "yellow", "roles": { "main": "#e6cb8b" } },
-        { "id": "silver", "name": "Silbergrau", "family": "grey", "roles": { "main": "#aeb0bd" } },
-        { "id": "pink", "name": "Rosa", "family": "pink", "roles": { "main": "#e58fb0" } },
-        { "id": "blue", "name": "Blau", "family": "blue", "roles": { "main": "#4f74b8" } }
+        { "id": "black", "name": { "de": "Schwarz", "en": "Black" }, "family": "black", "roles": { "main": "#2b2024" } },
+        { "id": "espresso", "name": { "de": "Dunkelbraun", "en": "Dark brown" }, "family": "brown", "roles": { "main": "#4a2c2a" } },
+        { "id": "chestnut", "name": { "de": "Kastanie", "en": "Chestnut" }, "family": "brown", "roles": { "main": "#7a3b2e" } },
+        { "id": "copper", "name": { "de": "Kupfer", "en": "Copper" }, "family": "orange", "roles": { "main": "#b5562f" } },
+        { "id": "honey", "name": { "de": "Honigblond", "en": "Honey blonde" }, "family": "yellow", "roles": { "main": "#c9994f" } },
+        { "id": "blonde", "name": { "de": "Hellblond", "en": "Light blonde" }, "family": "yellow", "roles": { "main": "#e6cb8b" } },
+        { "id": "silver", "name": { "de": "Silbergrau", "en": "Silver grey" }, "family": "grey", "roles": { "main": "#aeb0bd" } },
+        { "id": "pink", "name": { "de": "Rosa", "en": "Pink" }, "family": "pink", "roles": { "main": "#e58fb0" } },
+        { "id": "blue", "name": { "de": "Blau", "en": "Blue" }, "family": "blue", "roles": { "main": "#4f74b8" } }
       ]
     },
     {
       "id": "hair-afro",
       "slot": "hair",
-      "name": "Afro",
+      "name": { "de": "Afro", "en": "Afro" },
       "layer": "hair",
       "hides": [],
       "seasons": ["spring", "summer", "autumn", "winter"],
       "occasions": ["school", "party", "family", "leisure"],
       "thumb": [112, 14, 176, 220],
       "colours": [
-        { "id": "espresso", "name": "Dunkelbraun", "family": "brown", "roles": { "main": "#4a2c2a" } },
-        { "id": "black", "name": "Schwarz", "family": "black", "roles": { "main": "#2b2024" } },
-        { "id": "chestnut", "name": "Kastanie", "family": "brown", "roles": { "main": "#7a3b2e" } },
-        { "id": "copper", "name": "Kupfer", "family": "orange", "roles": { "main": "#b5562f" } },
-        { "id": "honey", "name": "Honigblond", "family": "yellow", "roles": { "main": "#c9994f" } },
-        { "id": "blonde", "name": "Hellblond", "family": "yellow", "roles": { "main": "#e6cb8b" } },
-        { "id": "silver", "name": "Silbergrau", "family": "grey", "roles": { "main": "#aeb0bd" } },
-        { "id": "pink", "name": "Rosa", "family": "pink", "roles": { "main": "#e58fb0" } },
-        { "id": "blue", "name": "Blau", "family": "blue", "roles": { "main": "#4f74b8" } }
+        { "id": "espresso", "name": { "de": "Dunkelbraun", "en": "Dark brown" }, "family": "brown", "roles": { "main": "#4a2c2a" } },
+        { "id": "black", "name": { "de": "Schwarz", "en": "Black" }, "family": "black", "roles": { "main": "#2b2024" } },
+        { "id": "chestnut", "name": { "de": "Kastanie", "en": "Chestnut" }, "family": "brown", "roles": { "main": "#7a3b2e" } },
+        { "id": "copper", "name": { "de": "Kupfer", "en": "Copper" }, "family": "orange", "roles": { "main": "#b5562f" } },
+        { "id": "honey", "name": { "de": "Honigblond", "en": "Honey blonde" }, "family": "yellow", "roles": { "main": "#c9994f" } },
+        { "id": "blonde", "name": { "de": "Hellblond", "en": "Light blonde" }, "family": "yellow", "roles": { "main": "#e6cb8b" } },
+        { "id": "silver", "name": { "de": "Silbergrau", "en": "Silver grey" }, "family": "grey", "roles": { "main": "#aeb0bd" } },
+        { "id": "pink", "name": { "de": "Rosa", "en": "Pink" }, "family": "pink", "roles": { "main": "#e58fb0" } },
+        { "id": "blue", "name": { "de": "Blau", "en": "Blue" }, "family": "blue", "roles": { "main": "#4f74b8" } }
       ]
     },
     {
       "id": "hair-ponytail",
       "slot": "hair",
-      "name": "Pferdeschwanz",
+      "name": { "de": "Pferdeschwanz", "en": "Ponytail" },
       "layer": "hair",
       "hides": [],
       "seasons": ["spring", "summer", "autumn", "winter"],
       "occasions": ["school", "party", "family", "leisure"],
       "thumb": [112, 14, 176, 220],
       "colours": [
-        { "id": "honey", "name": "Honigblond", "family": "yellow", "roles": { "main": "#c9994f", "trim": "#e97fa0" } },
-        { "id": "espresso", "name": "Dunkelbraun", "family": "brown", "roles": { "main": "#4a2c2a", "trim": "#e97fa0" } },
-        { "id": "black", "name": "Schwarz", "family": "black", "roles": { "main": "#2b2024", "trim": "#e97fa0" } },
-        { "id": "chestnut", "name": "Kastanie", "family": "brown", "roles": { "main": "#7a3b2e", "trim": "#e97fa0" } },
-        { "id": "copper", "name": "Kupfer", "family": "orange", "roles": { "main": "#b5562f", "trim": "#e97fa0" } },
-        { "id": "blonde", "name": "Hellblond", "family": "yellow", "roles": { "main": "#e6cb8b", "trim": "#e97fa0" } },
-        { "id": "silver", "name": "Silbergrau", "family": "grey", "roles": { "main": "#aeb0bd", "trim": "#e97fa0" } },
-        { "id": "pink", "name": "Rosa", "family": "pink", "roles": { "main": "#e58fb0", "trim": "#e97fa0" } },
-        { "id": "blue", "name": "Blau", "family": "blue", "roles": { "main": "#4f74b8", "trim": "#e97fa0" } }
+        { "id": "honey", "name": { "de": "Honigblond", "en": "Honey blonde" }, "family": "yellow", "roles": { "main": "#c9994f", "trim": "#e97fa0" } },
+        { "id": "espresso", "name": { "de": "Dunkelbraun", "en": "Dark brown" }, "family": "brown", "roles": { "main": "#4a2c2a", "trim": "#e97fa0" } },
+        { "id": "black", "name": { "de": "Schwarz", "en": "Black" }, "family": "black", "roles": { "main": "#2b2024", "trim": "#e97fa0" } },
+        { "id": "chestnut", "name": { "de": "Kastanie", "en": "Chestnut" }, "family": "brown", "roles": { "main": "#7a3b2e", "trim": "#e97fa0" } },
+        { "id": "copper", "name": { "de": "Kupfer", "en": "Copper" }, "family": "orange", "roles": { "main": "#b5562f", "trim": "#e97fa0" } },
+        { "id": "blonde", "name": { "de": "Hellblond", "en": "Light blonde" }, "family": "yellow", "roles": { "main": "#e6cb8b", "trim": "#e97fa0" } },
+        { "id": "silver", "name": { "de": "Silbergrau", "en": "Silver grey" }, "family": "grey", "roles": { "main": "#aeb0bd", "trim": "#e97fa0" } },
+        { "id": "pink", "name": { "de": "Rosa", "en": "Pink" }, "family": "pink", "roles": { "main": "#e58fb0", "trim": "#e97fa0" } },
+        { "id": "blue", "name": { "de": "Blau", "en": "Blue" }, "family": "blue", "roles": { "main": "#4f74b8", "trim": "#e97fa0" } }
       ]
     },
     {
       "id": "hair-messy-bun",
       "slot": "hair",
-      "name": "Lockerer Dutt",
+      "name": { "de": "Lockerer Dutt", "en": "Messy bun" },
       "layer": "hair",
       "hides": [],
       "seasons": ["spring", "summer", "autumn", "winter"],
       "occasions": ["school", "party", "family", "leisure"],
       "thumb": [112, 4, 176, 220],
       "colours": [
-        { "id": "copper", "name": "Kupfer", "family": "orange", "roles": { "main": "#b5562f", "trim": "#5aa9a3" } },
-        { "id": "espresso", "name": "Dunkelbraun", "family": "brown", "roles": { "main": "#4a2c2a", "trim": "#5aa9a3" } },
-        { "id": "black", "name": "Schwarz", "family": "black", "roles": { "main": "#2b2024", "trim": "#5aa9a3" } },
-        { "id": "chestnut", "name": "Kastanie", "family": "brown", "roles": { "main": "#7a3b2e", "trim": "#5aa9a3" } },
-        { "id": "honey", "name": "Honigblond", "family": "yellow", "roles": { "main": "#c9994f", "trim": "#5aa9a3" } },
-        { "id": "blonde", "name": "Hellblond", "family": "yellow", "roles": { "main": "#e6cb8b", "trim": "#5aa9a3" } },
-        { "id": "silver", "name": "Silbergrau", "family": "grey", "roles": { "main": "#aeb0bd", "trim": "#5aa9a3" } },
-        { "id": "pink", "name": "Rosa", "family": "pink", "roles": { "main": "#e58fb0", "trim": "#5aa9a3" } },
-        { "id": "blue", "name": "Blau", "family": "blue", "roles": { "main": "#4f74b8", "trim": "#5aa9a3" } }
+        { "id": "copper", "name": { "de": "Kupfer", "en": "Copper" }, "family": "orange", "roles": { "main": "#b5562f", "trim": "#5aa9a3" } },
+        { "id": "espresso", "name": { "de": "Dunkelbraun", "en": "Dark brown" }, "family": "brown", "roles": { "main": "#4a2c2a", "trim": "#5aa9a3" } },
+        { "id": "black", "name": { "de": "Schwarz", "en": "Black" }, "family": "black", "roles": { "main": "#2b2024", "trim": "#5aa9a3" } },
+        { "id": "chestnut", "name": { "de": "Kastanie", "en": "Chestnut" }, "family": "brown", "roles": { "main": "#7a3b2e", "trim": "#5aa9a3" } },
+        { "id": "honey", "name": { "de": "Honigblond", "en": "Honey blonde" }, "family": "yellow", "roles": { "main": "#c9994f", "trim": "#5aa9a3" } },
+        { "id": "blonde", "name": { "de": "Hellblond", "en": "Light blonde" }, "family": "yellow", "roles": { "main": "#e6cb8b", "trim": "#5aa9a3" } },
+        { "id": "silver", "name": { "de": "Silbergrau", "en": "Silver grey" }, "family": "grey", "roles": { "main": "#aeb0bd", "trim": "#5aa9a3" } },
+        { "id": "pink", "name": { "de": "Rosa", "en": "Pink" }, "family": "pink", "roles": { "main": "#e58fb0", "trim": "#5aa9a3" } },
+        { "id": "blue", "name": { "de": "Blau", "en": "Blue" }, "family": "blue", "roles": { "main": "#4f74b8", "trim": "#5aa9a3" } }
       ]
     },
     {
       "id": "shawl-chunky-scarf",
       "slot": "shawl",
-      "name": "Dicker Schal",
+      "name": { "de": "Dicker Schal", "en": "Chunky scarf" },
       "layer": "shawl",
       "area": "neck",
       "hides": [],
@@ -214,18 +214,18 @@
       "occasions": ["school", "family", "leisure"],
       "thumb": [130, 150, 140, 220],
       "colours": [
-        { "id": "yellow", "name": "Sonnengelb", "family": "yellow", "roles": { "main": "#f2bb45", "trim": "#fff3d6" } },
-        { "id": "coral", "name": "Koralle", "family": "red", "roles": { "main": "#e8705a", "trim": "#fbe9d0" } },
-        { "id": "forest", "name": "Tannengrün", "family": "green", "roles": { "main": "#2f7d6b", "trim": "#fdf6e6" } },
-        { "id": "hotpink", "name": "Pink", "family": "pink", "roles": { "main": "#e97fa0", "trim": "#fde3ea" } },
-        { "id": "grey", "name": "Grau", "family": "grey", "roles": { "main": "#a9aab5", "trim": "#fdfaf3" } },
-        { "id": "navy", "name": "Dunkelblau", "family": "blue", "roles": { "main": "#34436b", "trim": "#8fa8d8" } }
+        { "id": "yellow", "name": { "de": "Sonnengelb", "en": "Sunny yellow" }, "family": "yellow", "roles": { "main": "#f2bb45", "trim": "#fff3d6" } },
+        { "id": "coral", "name": { "de": "Koralle", "en": "Coral" }, "family": "red", "roles": { "main": "#e8705a", "trim": "#fbe9d0" } },
+        { "id": "forest", "name": { "de": "Tannengrün", "en": "Forest green" }, "family": "green", "roles": { "main": "#2f7d6b", "trim": "#fdf6e6" } },
+        { "id": "hotpink", "name": { "de": "Pink", "en": "Hot pink" }, "family": "pink", "roles": { "main": "#e97fa0", "trim": "#fde3ea" } },
+        { "id": "grey", "name": { "de": "Grau", "en": "Grey" }, "family": "grey", "roles": { "main": "#a9aab5", "trim": "#fdfaf3" } },
+        { "id": "navy", "name": { "de": "Dunkelblau", "en": "Navy" }, "family": "blue", "roles": { "main": "#34436b", "trim": "#8fa8d8" } }
       ]
     },
     {
       "id": "shawl-hijab",
       "slot": "shawl",
-      "name": "Hijab",
+      "name": { "de": "Hijab", "en": "Hijab" },
       "layer": "headscarf",
       "area": "head",
       "hides": ["hair"],
@@ -233,19 +233,19 @@
       "occasions": ["school", "party", "family", "leisure"],
       "thumb": [112, 30, 176, 260],
       "colours": [
-        { "id": "sky", "name": "Himmelblau", "family": "blue", "roles": { "main": "#8fa8d8" } },
-        { "id": "cream", "name": "Creme", "family": "white", "roles": { "main": "#fdf6e6" } },
-        { "id": "pink", "name": "Rosa", "family": "pink", "roles": { "main": "#e9b3c0" } },
-        { "id": "olive", "name": "Oliv", "family": "green", "roles": { "main": "#7a8f5a" } },
-        { "id": "berry", "name": "Beere", "family": "red", "roles": { "main": "#9c3b5a" } },
-        { "id": "black", "name": "Schwarz", "family": "black", "roles": { "main": "#3b3440" } },
-        { "id": "teal", "name": "Petrol", "family": "blue", "roles": { "main": "#5aa9a3" } }
+        { "id": "sky", "name": { "de": "Himmelblau", "en": "Sky blue" }, "family": "blue", "roles": { "main": "#8fa8d8" } },
+        { "id": "cream", "name": { "de": "Creme", "en": "Cream" }, "family": "white", "roles": { "main": "#fdf6e6" } },
+        { "id": "pink", "name": { "de": "Rosa", "en": "Pink" }, "family": "pink", "roles": { "main": "#e9b3c0" } },
+        { "id": "olive", "name": { "de": "Oliv", "en": "Olive" }, "family": "green", "roles": { "main": "#7a8f5a" } },
+        { "id": "berry", "name": { "de": "Beere", "en": "Berry" }, "family": "red", "roles": { "main": "#9c3b5a" } },
+        { "id": "black", "name": { "de": "Schwarz", "en": "Black" }, "family": "black", "roles": { "main": "#3b3440" } },
+        { "id": "teal", "name": { "de": "Petrol", "en": "Teal" }, "family": "blue", "roles": { "main": "#5aa9a3" } }
       ]
     },
     {
       "id": "shawl-dupatta",
       "slot": "shawl",
-      "name": "Dupatta",
+      "name": { "de": "Dupatta", "en": "Dupatta" },
       "layer": "shawl",
       "area": "shoulders",
       "hides": [],
@@ -253,17 +253,17 @@
       "occasions": ["party", "family"],
       "thumb": [120, 170, 160, 170],
       "colours": [
-        { "id": "hotpink", "name": "Pink", "family": "pink", "roles": { "main": "#e97fa0", "trim": "#d9a93f" } },
-        { "id": "teal", "name": "Petrol", "family": "blue", "roles": { "main": "#5aa9a3", "trim": "#d9a93f" } },
-        { "id": "orange", "name": "Orange", "family": "orange", "roles": { "main": "#e39a3b", "trim": "#9c3b5a" } },
-        { "id": "purple", "name": "Lila", "family": "purple", "roles": { "main": "#6b4f7d", "trim": "#d9a93f" } },
-        { "id": "cream", "name": "Creme", "family": "white", "roles": { "main": "#fdf6e6", "trim": "#e8705a" } }
+        { "id": "hotpink", "name": { "de": "Pink", "en": "Hot pink" }, "family": "pink", "roles": { "main": "#e97fa0", "trim": "#d9a93f" } },
+        { "id": "teal", "name": { "de": "Petrol", "en": "Teal" }, "family": "blue", "roles": { "main": "#5aa9a3", "trim": "#d9a93f" } },
+        { "id": "orange", "name": { "de": "Orange", "en": "Orange" }, "family": "orange", "roles": { "main": "#e39a3b", "trim": "#9c3b5a" } },
+        { "id": "purple", "name": { "de": "Lila", "en": "Purple" }, "family": "purple", "roles": { "main": "#6b4f7d", "trim": "#d9a93f" } },
+        { "id": "cream", "name": { "de": "Creme", "en": "Cream" }, "family": "white", "roles": { "main": "#fdf6e6", "trim": "#e8705a" } }
       ]
     },
     {
       "id": "shawl-wrap",
       "slot": "shawl",
-      "name": "Umschlagtuch",
+      "name": { "de": "Umschlagtuch", "en": "Wrap" },
       "layer": "shawl",
       "area": "shoulders",
       "hides": [],
@@ -271,17 +271,17 @@
       "occasions": ["school", "family", "leisure"],
       "thumb": [96, 176, 208, 220],
       "colours": [
-        { "id": "olive", "name": "Oliv", "family": "green", "roles": { "main": "#7a8f5a", "trim": "#fdf6e6" } },
-        { "id": "camel", "name": "Camel", "family": "brown", "roles": { "main": "#a8875f", "trim": "#fdf6e6" } },
-        { "id": "berry", "name": "Beere", "family": "red", "roles": { "main": "#9c3b5a", "trim": "#e9b3c0" } },
-        { "id": "charcoal", "name": "Anthrazit", "family": "grey", "roles": { "main": "#4d4a5c", "trim": "#a9aab5" } },
-        { "id": "denim", "name": "Jeansblau", "family": "blue", "roles": { "main": "#46648f", "trim": "#8fa8d8" } }
+        { "id": "olive", "name": { "de": "Oliv", "en": "Olive" }, "family": "green", "roles": { "main": "#7a8f5a", "trim": "#fdf6e6" } },
+        { "id": "camel", "name": { "de": "Camel", "en": "Camel" }, "family": "brown", "roles": { "main": "#a8875f", "trim": "#fdf6e6" } },
+        { "id": "berry", "name": { "de": "Beere", "en": "Berry" }, "family": "red", "roles": { "main": "#9c3b5a", "trim": "#e9b3c0" } },
+        { "id": "charcoal", "name": { "de": "Anthrazit", "en": "Charcoal" }, "family": "grey", "roles": { "main": "#4d4a5c", "trim": "#a9aab5" } },
+        { "id": "denim", "name": { "de": "Jeansblau", "en": "Denim blue" }, "family": "blue", "roles": { "main": "#46648f", "trim": "#8fa8d8" } }
       ]
     },
     {
       "id": "shawl-bandana",
       "slot": "shawl",
-      "name": "Bandana",
+      "name": { "de": "Bandana", "en": "Bandana" },
       "layer": "shawl",
       "area": "neck",
       "hides": [],
@@ -289,17 +289,17 @@
       "occasions": ["school", "party", "leisure"],
       "thumb": [140, 170, 120, 100],
       "colours": [
-        { "id": "red", "name": "Rot", "family": "red", "roles": { "main": "#c94747", "trim": "#fdf6e6" } },
-        { "id": "navy", "name": "Dunkelblau", "family": "blue", "roles": { "main": "#34436b", "trim": "#fdfaf3" } },
-        { "id": "yellow", "name": "Sonnengelb", "family": "yellow", "roles": { "main": "#f2bb45", "trim": "#8a5a3c" } },
-        { "id": "mint", "name": "Mint", "family": "green", "roles": { "main": "#9fd3bd", "trim": "#fdfaf3" } },
-        { "id": "black", "name": "Schwarz", "family": "black", "roles": { "main": "#3b3440", "trim": "#fdfaf3" } }
+        { "id": "red", "name": { "de": "Rot", "en": "Red" }, "family": "red", "roles": { "main": "#c94747", "trim": "#fdf6e6" } },
+        { "id": "navy", "name": { "de": "Dunkelblau", "en": "Navy" }, "family": "blue", "roles": { "main": "#34436b", "trim": "#fdfaf3" } },
+        { "id": "yellow", "name": { "de": "Sonnengelb", "en": "Sunny yellow" }, "family": "yellow", "roles": { "main": "#f2bb45", "trim": "#8a5a3c" } },
+        { "id": "mint", "name": { "de": "Mint", "en": "Mint" }, "family": "green", "roles": { "main": "#9fd3bd", "trim": "#fdfaf3" } },
+        { "id": "black", "name": { "de": "Schwarz", "en": "Black" }, "family": "black", "roles": { "main": "#3b3440", "trim": "#fdfaf3" } }
       ]
     },
     {
       "id": "acc-crossbody-bag",
       "slot": "accessories",
-      "name": "Umhängetasche",
+      "name": { "de": "Umhängetasche", "en": "Crossbody bag" },
       "layer": "bag",
       "area": "bag",
       "hides": [],
@@ -307,18 +307,18 @@
       "occasions": ["school", "party", "family", "leisure"],
       "thumb": [115, 190, 150, 275],
       "colours": [
-        { "id": "forest", "name": "Tannengrün", "family": "green", "roles": { "main": "#2f7d6b", "trim": "#f4d58a" } },
-        { "id": "purple", "name": "Lila", "family": "purple", "roles": { "main": "#6b4f7d", "trim": "#f4d58a" } },
-        { "id": "orange", "name": "Orange", "family": "orange", "roles": { "main": "#e39a3b", "trim": "#fff1cf" } },
-        { "id": "black", "name": "Schwarz", "family": "black", "roles": { "main": "#3b3440", "trim": "#b9bcc8" } },
-        { "id": "pink", "name": "Rosa", "family": "pink", "roles": { "main": "#e9b3c0", "trim": "#d9a93f" } },
-        { "id": "brown", "name": "Braun", "family": "brown", "roles": { "main": "#8a5a3c", "trim": "#d9a93f" } }
+        { "id": "forest", "name": { "de": "Tannengrün", "en": "Forest green" }, "family": "green", "roles": { "main": "#2f7d6b", "trim": "#f4d58a" } },
+        { "id": "purple", "name": { "de": "Lila", "en": "Purple" }, "family": "purple", "roles": { "main": "#6b4f7d", "trim": "#f4d58a" } },
+        { "id": "orange", "name": { "de": "Orange", "en": "Orange" }, "family": "orange", "roles": { "main": "#e39a3b", "trim": "#fff1cf" } },
+        { "id": "black", "name": { "de": "Schwarz", "en": "Black" }, "family": "black", "roles": { "main": "#3b3440", "trim": "#b9bcc8" } },
+        { "id": "pink", "name": { "de": "Rosa", "en": "Pink" }, "family": "pink", "roles": { "main": "#e9b3c0", "trim": "#d9a93f" } },
+        { "id": "brown", "name": { "de": "Braun", "en": "Brown" }, "family": "brown", "roles": { "main": "#8a5a3c", "trim": "#d9a93f" } }
       ]
     },
     {
       "id": "acc-backpack",
       "slot": "accessories",
-      "name": "Rucksack",
+      "name": { "de": "Rucksack", "en": "Backpack" },
       "layer": "bag",
       "area": "bag",
       "hides": [],
@@ -327,17 +327,17 @@
       "occasions": ["school", "leisure"],
       "thumb": [110, 190, 180, 200],
       "colours": [
-        { "id": "coral", "name": "Koralle", "family": "red", "roles": { "main": "#e8705a", "trim": "#fbe9d0" } },
-        { "id": "navy", "name": "Dunkelblau", "family": "blue", "roles": { "main": "#34436b", "trim": "#8fa8d8" } },
-        { "id": "forest", "name": "Tannengrün", "family": "green", "roles": { "main": "#2f7d6b", "trim": "#f2bb45" } },
-        { "id": "black", "name": "Schwarz", "family": "black", "roles": { "main": "#3b3440", "trim": "#a9aab5" } },
-        { "id": "lilac", "name": "Flieder", "family": "purple", "roles": { "main": "#b9a5e0", "trim": "#fdf6e6" } }
+        { "id": "coral", "name": { "de": "Koralle", "en": "Coral" }, "family": "red", "roles": { "main": "#e8705a", "trim": "#fbe9d0" } },
+        { "id": "navy", "name": { "de": "Dunkelblau", "en": "Navy" }, "family": "blue", "roles": { "main": "#34436b", "trim": "#8fa8d8" } },
+        { "id": "forest", "name": { "de": "Tannengrün", "en": "Forest green" }, "family": "green", "roles": { "main": "#2f7d6b", "trim": "#f2bb45" } },
+        { "id": "black", "name": { "de": "Schwarz", "en": "Black" }, "family": "black", "roles": { "main": "#3b3440", "trim": "#a9aab5" } },
+        { "id": "lilac", "name": { "de": "Flieder", "en": "Lilac" }, "family": "purple", "roles": { "main": "#b9a5e0", "trim": "#fdf6e6" } }
       ]
     },
     {
       "id": "acc-round-glasses",
       "slot": "accessories",
-      "name": "Runde Brille",
+      "name": { "de": "Runde Brille", "en": "Round glasses" },
       "layer": "glasses",
       "area": "face",
       "hides": [],
@@ -345,17 +345,17 @@
       "occasions": ["school", "party", "family", "leisure"],
       "thumb": [140, 90, 120, 70],
       "colours": [
-        { "id": "black", "name": "Schwarz", "family": "black", "roles": { "main": "#3b3440" } },
-        { "id": "brown", "name": "Braun", "family": "brown", "roles": { "main": "#8a5a3c" } },
-        { "id": "gold", "name": "Gold", "family": "yellow", "roles": { "main": "#d9a93f" } },
-        { "id": "red", "name": "Rot", "family": "red", "roles": { "main": "#c94747" } },
-        { "id": "denim", "name": "Jeansblau", "family": "blue", "roles": { "main": "#46648f" } }
+        { "id": "black", "name": { "de": "Schwarz", "en": "Black" }, "family": "black", "roles": { "main": "#3b3440" } },
+        { "id": "brown", "name": { "de": "Braun", "en": "Brown" }, "family": "brown", "roles": { "main": "#8a5a3c" } },
+        { "id": "gold", "name": { "de": "Gold", "en": "Gold" }, "family": "yellow", "roles": { "main": "#d9a93f" } },
+        { "id": "red", "name": { "de": "Rot", "en": "Red" }, "family": "red", "roles": { "main": "#c94747" } },
+        { "id": "denim", "name": { "de": "Jeansblau", "en": "Denim blue" }, "family": "blue", "roles": { "main": "#46648f" } }
       ]
     },
     {
       "id": "acc-sunglasses",
       "slot": "accessories",
-      "name": "Sonnenbrille",
+      "name": { "de": "Sonnenbrille", "en": "Sunglasses" },
       "layer": "glasses",
       "area": "face",
       "hides": [],
@@ -363,17 +363,17 @@
       "occasions": ["party", "leisure"],
       "thumb": [140, 90, 120, 70],
       "colours": [
-        { "id": "black", "name": "Schwarz", "family": "black", "roles": { "main": "#3b3440", "trim": "#4d4a5c" } },
-        { "id": "brown", "name": "Braun", "family": "brown", "roles": { "main": "#8a5a3c", "trim": "#8a5a3c" } },
-        { "id": "white", "name": "Weiß", "family": "white", "roles": { "main": "#fdfaf3", "trim": "#46648f" } },
-        { "id": "red", "name": "Rot", "family": "red", "roles": { "main": "#c94747", "trim": "#3b3440" } },
-        { "id": "gold", "name": "Gold", "family": "yellow", "roles": { "main": "#d9a93f", "trim": "#5aa9a3" } }
+        { "id": "black", "name": { "de": "Schwarz", "en": "Black" }, "family": "black", "roles": { "main": "#3b3440", "trim": "#4d4a5c" } },
+        { "id": "brown", "name": { "de": "Braun", "en": "Brown" }, "family": "brown", "roles": { "main": "#8a5a3c", "trim": "#8a5a3c" } },
+        { "id": "white", "name": { "de": "Weiß", "en": "White" }, "family": "white", "roles": { "main": "#fdfaf3", "trim": "#46648f" } },
+        { "id": "red", "name": { "de": "Rot", "en": "Red" }, "family": "red", "roles": { "main": "#c94747", "trim": "#3b3440" } },
+        { "id": "gold", "name": { "de": "Gold", "en": "Gold" }, "family": "yellow", "roles": { "main": "#d9a93f", "trim": "#5aa9a3" } }
       ]
     },
     {
       "id": "acc-hoops",
       "slot": "accessories",
-      "name": "Creolen",
+      "name": { "de": "Creolen", "en": "Hoop earrings" },
       "layer": "ears",
       "area": "ears",
       "hides": [],
@@ -381,16 +381,16 @@
       "occasions": ["school", "party", "family", "leisure"],
       "thumb": [136, 110, 128, 80],
       "colours": [
-        { "id": "gold", "name": "Gold", "family": "yellow", "roles": { "main": "#d9a93f" } },
-        { "id": "silver", "name": "Silber", "family": "grey", "roles": { "main": "#b9bcc8" } },
-        { "id": "rosegold", "name": "Roségold", "family": "pink", "roles": { "main": "#d99a8a" } },
-        { "id": "coral", "name": "Koralle", "family": "red", "roles": { "main": "#e8705a" } }
+        { "id": "gold", "name": { "de": "Gold", "en": "Gold" }, "family": "yellow", "roles": { "main": "#d9a93f" } },
+        { "id": "silver", "name": { "de": "Silber", "en": "Silver" }, "family": "grey", "roles": { "main": "#b9bcc8" } },
+        { "id": "rosegold", "name": { "de": "Roségold", "en": "Rose gold" }, "family": "pink", "roles": { "main": "#d99a8a" } },
+        { "id": "coral", "name": { "de": "Koralle", "en": "Coral" }, "family": "red", "roles": { "main": "#e8705a" } }
       ]
     },
     {
       "id": "acc-star-earrings",
       "slot": "accessories",
-      "name": "Sternohrringe",
+      "name": { "de": "Sternohrringe", "en": "Star earrings" },
       "layer": "ears",
       "area": "ears",
       "hides": [],
@@ -398,16 +398,16 @@
       "occasions": ["party", "family", "leisure"],
       "thumb": [136, 110, 128, 80],
       "colours": [
-        { "id": "gold", "name": "Gold", "family": "yellow", "roles": { "main": "#d9a93f" } },
-        { "id": "silver", "name": "Silber", "family": "grey", "roles": { "main": "#b9bcc8" } },
-        { "id": "hotpink", "name": "Pink", "family": "pink", "roles": { "main": "#e97fa0" } },
-        { "id": "teal", "name": "Petrol", "family": "blue", "roles": { "main": "#5aa9a3" } }
+        { "id": "gold", "name": { "de": "Gold", "en": "Gold" }, "family": "yellow", "roles": { "main": "#d9a93f" } },
+        { "id": "silver", "name": { "de": "Silber", "en": "Silver" }, "family": "grey", "roles": { "main": "#b9bcc8" } },
+        { "id": "hotpink", "name": { "de": "Pink", "en": "Hot pink" }, "family": "pink", "roles": { "main": "#e97fa0" } },
+        { "id": "teal", "name": { "de": "Petrol", "en": "Teal" }, "family": "blue", "roles": { "main": "#5aa9a3" } }
       ]
     },
     {
       "id": "acc-pendant",
       "slot": "accessories",
-      "name": "Herzkette",
+      "name": { "de": "Herzkette", "en": "Heart necklace" },
       "layer": "necklace",
       "area": "neck",
       "hides": [],
@@ -415,16 +415,16 @@
       "occasions": ["school", "party", "family", "leisure"],
       "thumb": [160, 185, 80, 95],
       "colours": [
-        { "id": "gold", "name": "Gold", "family": "yellow", "roles": { "main": "#d9a93f", "trim": "#c94747" } },
-        { "id": "silver", "name": "Silber", "family": "grey", "roles": { "main": "#b9bcc8", "trim": "#8fa8d8" } },
-        { "id": "rosegold", "name": "Roségold", "family": "pink", "roles": { "main": "#d99a8a", "trim": "#e97fa0" } },
-        { "id": "gold-green", "name": "Gold mit Grün", "family": "yellow", "roles": { "main": "#d9a93f", "trim": "#2f7d6b" } }
+        { "id": "gold", "name": { "de": "Gold", "en": "Gold" }, "family": "yellow", "roles": { "main": "#d9a93f", "trim": "#c94747" } },
+        { "id": "silver", "name": { "de": "Silber", "en": "Silver" }, "family": "grey", "roles": { "main": "#b9bcc8", "trim": "#8fa8d8" } },
+        { "id": "rosegold", "name": { "de": "Roségold", "en": "Rose gold" }, "family": "pink", "roles": { "main": "#d99a8a", "trim": "#e97fa0" } },
+        { "id": "gold-green", "name": { "de": "Gold mit Grün", "en": "Gold and green" }, "family": "yellow", "roles": { "main": "#d9a93f", "trim": "#2f7d6b" } }
       ]
     },
     {
       "id": "acc-beanie",
       "slot": "accessories",
-      "name": "Beanie",
+      "name": { "de": "Beanie", "en": "Beanie" },
       "layer": "hat",
       "area": "head",
       "hides": [],
@@ -433,18 +433,18 @@
       "occasions": ["school", "leisure"],
       "thumb": [125, 20, 150, 100],
       "colours": [
-        { "id": "teal", "name": "Petrol", "family": "blue", "roles": { "main": "#5aa9a3", "trim": "#34436b" } },
-        { "id": "coral", "name": "Koralle", "family": "red", "roles": { "main": "#e8705a", "trim": "#fdf6e6" } },
-        { "id": "yellow", "name": "Sonnengelb", "family": "yellow", "roles": { "main": "#f2bb45", "trim": "#e39a3b" } },
-        { "id": "charcoal", "name": "Anthrazit", "family": "grey", "roles": { "main": "#4d4a5c", "trim": "#a9aab5" } },
-        { "id": "pink", "name": "Rosa", "family": "pink", "roles": { "main": "#e9b3c0", "trim": "#9c3b5a" } },
-        { "id": "olive", "name": "Oliv", "family": "green", "roles": { "main": "#7a8f5a", "trim": "#a8875f" } }
+        { "id": "teal", "name": { "de": "Petrol", "en": "Teal" }, "family": "blue", "roles": { "main": "#5aa9a3", "trim": "#34436b" } },
+        { "id": "coral", "name": { "de": "Koralle", "en": "Coral" }, "family": "red", "roles": { "main": "#e8705a", "trim": "#fdf6e6" } },
+        { "id": "yellow", "name": { "de": "Sonnengelb", "en": "Sunny yellow" }, "family": "yellow", "roles": { "main": "#f2bb45", "trim": "#e39a3b" } },
+        { "id": "charcoal", "name": { "de": "Anthrazit", "en": "Charcoal" }, "family": "grey", "roles": { "main": "#4d4a5c", "trim": "#a9aab5" } },
+        { "id": "pink", "name": { "de": "Rosa", "en": "Pink" }, "family": "pink", "roles": { "main": "#e9b3c0", "trim": "#9c3b5a" } },
+        { "id": "olive", "name": { "de": "Oliv", "en": "Olive" }, "family": "green", "roles": { "main": "#7a8f5a", "trim": "#a8875f" } }
       ]
     },
     {
       "id": "acc-cap",
       "slot": "accessories",
-      "name": "Basecap",
+      "name": { "de": "Basecap", "en": "Baseball cap" },
       "layer": "hat",
       "area": "head",
       "hides": [],
@@ -453,17 +453,17 @@
       "occasions": ["school", "leisure"],
       "thumb": [125, 20, 150, 100],
       "colours": [
-        { "id": "navy", "name": "Dunkelblau", "family": "blue", "roles": { "main": "#34436b", "trim": "#e8705a" } },
-        { "id": "black", "name": "Schwarz", "family": "black", "roles": { "main": "#3b3440", "trim": "#3b3440" } },
-        { "id": "red", "name": "Rot", "family": "red", "roles": { "main": "#c94747", "trim": "#fdfaf3" } },
-        { "id": "cream", "name": "Creme", "family": "white", "roles": { "main": "#fdf6e6", "trim": "#2f7d6b" } },
-        { "id": "lilac", "name": "Flieder", "family": "purple", "roles": { "main": "#b9a5e0", "trim": "#6b4f7d" } }
+        { "id": "navy", "name": { "de": "Dunkelblau", "en": "Navy" }, "family": "blue", "roles": { "main": "#34436b", "trim": "#e8705a" } },
+        { "id": "black", "name": { "de": "Schwarz", "en": "Black" }, "family": "black", "roles": { "main": "#3b3440", "trim": "#3b3440" } },
+        { "id": "red", "name": { "de": "Rot", "en": "Red" }, "family": "red", "roles": { "main": "#c94747", "trim": "#fdfaf3" } },
+        { "id": "cream", "name": { "de": "Creme", "en": "Cream" }, "family": "white", "roles": { "main": "#fdf6e6", "trim": "#2f7d6b" } },
+        { "id": "lilac", "name": { "de": "Flieder", "en": "Lilac" }, "family": "purple", "roles": { "main": "#b9a5e0", "trim": "#6b4f7d" } }
       ]
     },
     {
       "id": "acc-belt",
       "slot": "accessories",
-      "name": "Gürtel",
+      "name": { "de": "Gürtel", "en": "Belt" },
       "layer": "belt",
       "area": "waist",
       "hides": [],
@@ -471,17 +471,17 @@
       "occasions": ["school", "party", "family", "leisure"],
       "thumb": [135, 335, 130, 80],
       "colours": [
-        { "id": "brown", "name": "Braun", "family": "brown", "roles": { "main": "#8a5a3c", "trim": "#d9a93f" } },
-        { "id": "black", "name": "Schwarz", "family": "black", "roles": { "main": "#3b3440", "trim": "#b9bcc8" } },
-        { "id": "camel", "name": "Camel", "family": "brown", "roles": { "main": "#a8875f", "trim": "#d9a93f" } },
-        { "id": "white", "name": "Weiß", "family": "white", "roles": { "main": "#fdfaf3", "trim": "#d9a93f" } },
-        { "id": "berry", "name": "Beere", "family": "red", "roles": { "main": "#9c3b5a", "trim": "#b9bcc8" } }
+        { "id": "brown", "name": { "de": "Braun", "en": "Brown" }, "family": "brown", "roles": { "main": "#8a5a3c", "trim": "#d9a93f" } },
+        { "id": "black", "name": { "de": "Schwarz", "en": "Black" }, "family": "black", "roles": { "main": "#3b3440", "trim": "#b9bcc8" } },
+        { "id": "camel", "name": { "de": "Camel", "en": "Camel" }, "family": "brown", "roles": { "main": "#a8875f", "trim": "#d9a93f" } },
+        { "id": "white", "name": { "de": "Weiß", "en": "White" }, "family": "white", "roles": { "main": "#fdfaf3", "trim": "#d9a93f" } },
+        { "id": "berry", "name": { "de": "Beere", "en": "Berry" }, "family": "red", "roles": { "main": "#9c3b5a", "trim": "#b9bcc8" } }
       ]
     },
     {
       "id": "acc-watch",
       "slot": "accessories",
-      "name": "Armbanduhr",
+      "name": { "de": "Armbanduhr", "en": "Watch" },
       "layer": "wrist",
       "area": "wrist",
       "hides": [],
@@ -489,17 +489,17 @@
       "occasions": ["school", "party", "family", "leisure"],
       "thumb": [92, 398, 56, 48],
       "colours": [
-        { "id": "black", "name": "Schwarz", "family": "black", "roles": { "main": "#3b3440", "trim": "#fdfaf3" } },
-        { "id": "brown", "name": "Braun", "family": "brown", "roles": { "main": "#8a5a3c", "trim": "#fdf6e6" } },
-        { "id": "coral", "name": "Koralle", "family": "red", "roles": { "main": "#e8705a", "trim": "#fdfaf3" } },
-        { "id": "sky", "name": "Himmelblau", "family": "blue", "roles": { "main": "#8fa8d8", "trim": "#fdfaf3" } },
-        { "id": "silver", "name": "Silber", "family": "grey", "roles": { "main": "#b9bcc8", "trim": "#34436b" } }
+        { "id": "black", "name": { "de": "Schwarz", "en": "Black" }, "family": "black", "roles": { "main": "#3b3440", "trim": "#fdfaf3" } },
+        { "id": "brown", "name": { "de": "Braun", "en": "Brown" }, "family": "brown", "roles": { "main": "#8a5a3c", "trim": "#fdf6e6" } },
+        { "id": "coral", "name": { "de": "Koralle", "en": "Coral" }, "family": "red", "roles": { "main": "#e8705a", "trim": "#fdfaf3" } },
+        { "id": "sky", "name": { "de": "Himmelblau", "en": "Sky blue" }, "family": "blue", "roles": { "main": "#8fa8d8", "trim": "#fdfaf3" } },
+        { "id": "silver", "name": { "de": "Silber", "en": "Silver" }, "family": "grey", "roles": { "main": "#b9bcc8", "trim": "#34436b" } }
       ]
     },
     {
       "id": "top-stripe-sweater",
       "slot": "top",
-      "name": "Streifenpullover",
+      "name": { "de": "Streifenpullover", "en": "Striped jumper" },
       "layer": "top",
       "area": "base",
       "hides": [],
@@ -507,18 +507,18 @@
       "occasions": ["school", "family", "leisure"],
       "thumb": [80, 176, 240, 260],
       "colours": [
-        { "id": "coral", "name": "Koralle", "family": "red", "roles": { "main": "#e8705a", "trim": "#fbe9d0" } },
-        { "id": "teal", "name": "Petrol", "family": "blue", "roles": { "main": "#5aa9a3", "trim": "#ffffff" } },
-        { "id": "denim", "name": "Jeansblau", "family": "blue", "roles": { "main": "#46648f", "trim": "#ffffff" } },
-        { "id": "pink", "name": "Rosa", "family": "pink", "roles": { "main": "#e9b3c0", "trim": "#ffffff" } },
-        { "id": "yellow", "name": "Sonnengelb", "family": "yellow", "roles": { "main": "#f2bb45", "trim": "#ffffff" } },
-        { "id": "charcoal", "name": "Anthrazit", "family": "grey", "roles": { "main": "#4d4a5c", "trim": "#b9a5e0" } }
+        { "id": "coral", "name": { "de": "Koralle", "en": "Coral" }, "family": "red", "roles": { "main": "#e8705a", "trim": "#fbe9d0" } },
+        { "id": "teal", "name": { "de": "Petrol", "en": "Teal" }, "family": "blue", "roles": { "main": "#5aa9a3", "trim": "#ffffff" } },
+        { "id": "denim", "name": { "de": "Jeansblau", "en": "Denim blue" }, "family": "blue", "roles": { "main": "#46648f", "trim": "#ffffff" } },
+        { "id": "pink", "name": { "de": "Rosa", "en": "Pink" }, "family": "pink", "roles": { "main": "#e9b3c0", "trim": "#ffffff" } },
+        { "id": "yellow", "name": { "de": "Sonnengelb", "en": "Sunny yellow" }, "family": "yellow", "roles": { "main": "#f2bb45", "trim": "#ffffff" } },
+        { "id": "charcoal", "name": { "de": "Anthrazit", "en": "Charcoal" }, "family": "grey", "roles": { "main": "#4d4a5c", "trim": "#b9a5e0" } }
       ]
     },
     {
       "id": "top-bolt-tee",
       "slot": "top",
-      "name": "T-Shirt mit Blitz",
+      "name": { "de": "T-Shirt mit Blitz", "en": "Lightning T-shirt" },
       "layer": "top",
       "area": "base",
       "hides": [],
@@ -526,17 +526,17 @@
       "occasions": ["school", "party", "leisure"],
       "thumb": [80, 176, 240, 260],
       "colours": [
-        { "id": "cream", "name": "Creme", "family": "white", "roles": { "main": "#fdf6e6", "trim": "#f2bb45" } },
-        { "id": "teal", "name": "Petrol", "family": "blue", "roles": { "main": "#5aa9a3", "trim": "#fff1cf" } },
-        { "id": "black", "name": "Schwarz", "family": "black", "roles": { "main": "#3b3440", "trim": "#f2bb45" } },
-        { "id": "lilac", "name": "Flieder", "family": "purple", "roles": { "main": "#b9a5e0", "trim": "#6b4f7d" } },
-        { "id": "coral", "name": "Koralle", "family": "red", "roles": { "main": "#e8705a", "trim": "#fdf6e6" } }
+        { "id": "cream", "name": { "de": "Creme", "en": "Cream" }, "family": "white", "roles": { "main": "#fdf6e6", "trim": "#f2bb45" } },
+        { "id": "teal", "name": { "de": "Petrol", "en": "Teal" }, "family": "blue", "roles": { "main": "#5aa9a3", "trim": "#fff1cf" } },
+        { "id": "black", "name": { "de": "Schwarz", "en": "Black" }, "family": "black", "roles": { "main": "#3b3440", "trim": "#f2bb45" } },
+        { "id": "lilac", "name": { "de": "Flieder", "en": "Lilac" }, "family": "purple", "roles": { "main": "#b9a5e0", "trim": "#6b4f7d" } },
+        { "id": "coral", "name": { "de": "Koralle", "en": "Coral" }, "family": "red", "roles": { "main": "#e8705a", "trim": "#fdf6e6" } }
       ]
     },
     {
       "id": "top-hoodie",
       "slot": "top",
-      "name": "Hoodie",
+      "name": { "de": "Hoodie", "en": "Hoodie" },
       "layer": "top",
       "area": "base",
       "hides": [],
@@ -544,18 +544,18 @@
       "occasions": ["school", "leisure"],
       "thumb": [80, 176, 240, 260],
       "colours": [
-        { "id": "lilac", "name": "Flieder", "family": "purple", "roles": { "main": "#b9a5e0", "trim": "#fdfaf3" } },
-        { "id": "grey", "name": "Grau", "family": "grey", "roles": { "main": "#a9aab5", "trim": "#fdfaf3" } },
-        { "id": "forest", "name": "Tannengrün", "family": "green", "roles": { "main": "#2f7d6b", "trim": "#fdf6e6" } },
-        { "id": "black", "name": "Schwarz", "family": "black", "roles": { "main": "#3b3440", "trim": "#fdfaf3" } },
-        { "id": "orange", "name": "Orange", "family": "orange", "roles": { "main": "#e39a3b", "trim": "#fdf6e6" } },
-        { "id": "sky", "name": "Himmelblau", "family": "blue", "roles": { "main": "#8fa8d8", "trim": "#fdfaf3" } }
+        { "id": "lilac", "name": { "de": "Flieder", "en": "Lilac" }, "family": "purple", "roles": { "main": "#b9a5e0", "trim": "#fdfaf3" } },
+        { "id": "grey", "name": { "de": "Grau", "en": "Grey" }, "family": "grey", "roles": { "main": "#a9aab5", "trim": "#fdfaf3" } },
+        { "id": "forest", "name": { "de": "Tannengrün", "en": "Forest green" }, "family": "green", "roles": { "main": "#2f7d6b", "trim": "#fdf6e6" } },
+        { "id": "black", "name": { "de": "Schwarz", "en": "Black" }, "family": "black", "roles": { "main": "#3b3440", "trim": "#fdfaf3" } },
+        { "id": "orange", "name": { "de": "Orange", "en": "Orange" }, "family": "orange", "roles": { "main": "#e39a3b", "trim": "#fdf6e6" } },
+        { "id": "sky", "name": { "de": "Himmelblau", "en": "Sky blue" }, "family": "blue", "roles": { "main": "#8fa8d8", "trim": "#fdfaf3" } }
       ]
     },
     {
       "id": "top-check-shirt",
       "slot": "top",
-      "name": "Karohemd",
+      "name": { "de": "Karohemd", "en": "Checked shirt" },
       "layer": "top",
       "area": "base",
       "hides": [],
@@ -563,17 +563,17 @@
       "occasions": ["school", "family", "leisure"],
       "thumb": [80, 176, 240, 260],
       "colours": [
-        { "id": "red", "name": "Rot", "family": "red", "roles": { "main": "#c94747", "trim": "#34436b" } },
-        { "id": "forest", "name": "Tannengrün", "family": "green", "roles": { "main": "#2f7d6b", "trim": "#34436b" } },
-        { "id": "sky", "name": "Himmelblau", "family": "blue", "roles": { "main": "#8fa8d8", "trim": "#fdfaf3" } },
-        { "id": "sand", "name": "Sand", "family": "beige", "roles": { "main": "#d9bf98", "trim": "#8a5a3c" } },
-        { "id": "purple", "name": "Lila", "family": "purple", "roles": { "main": "#6b4f7d", "trim": "#e9b3c0" } }
+        { "id": "red", "name": { "de": "Rot", "en": "Red" }, "family": "red", "roles": { "main": "#c94747", "trim": "#34436b" } },
+        { "id": "forest", "name": { "de": "Tannengrün", "en": "Forest green" }, "family": "green", "roles": { "main": "#2f7d6b", "trim": "#34436b" } },
+        { "id": "sky", "name": { "de": "Himmelblau", "en": "Sky blue" }, "family": "blue", "roles": { "main": "#8fa8d8", "trim": "#fdfaf3" } },
+        { "id": "sand", "name": { "de": "Sand", "en": "Sand" }, "family": "beige", "roles": { "main": "#d9bf98", "trim": "#8a5a3c" } },
+        { "id": "purple", "name": { "de": "Lila", "en": "Purple" }, "family": "purple", "roles": { "main": "#6b4f7d", "trim": "#e9b3c0" } }
       ]
     },
     {
       "id": "top-kurta",
       "slot": "top",
-      "name": "Kurta",
+      "name": { "de": "Kurta", "en": "Kurta" },
       "layer": "top",
       "area": "base",
       "hides": [],
@@ -581,17 +581,17 @@
       "occasions": ["party", "family"],
       "thumb": [80, 176, 240, 410],
       "colours": [
-        { "id": "teal", "name": "Petrol", "family": "blue", "roles": { "main": "#5aa9a3", "trim": "#d9a93f" } },
-        { "id": "cream", "name": "Creme", "family": "white", "roles": { "main": "#fdf6e6", "trim": "#d9a93f" } },
-        { "id": "berry", "name": "Beere", "family": "red", "roles": { "main": "#9c3b5a", "trim": "#d9a93f" } },
-        { "id": "navy", "name": "Dunkelblau", "family": "blue", "roles": { "main": "#34436b", "trim": "#b9bcc8" } },
-        { "id": "orange", "name": "Orange", "family": "orange", "roles": { "main": "#e39a3b", "trim": "#9c3b5a" } }
+        { "id": "teal", "name": { "de": "Petrol", "en": "Teal" }, "family": "blue", "roles": { "main": "#5aa9a3", "trim": "#d9a93f" } },
+        { "id": "cream", "name": { "de": "Creme", "en": "Cream" }, "family": "white", "roles": { "main": "#fdf6e6", "trim": "#d9a93f" } },
+        { "id": "berry", "name": { "de": "Beere", "en": "Berry" }, "family": "red", "roles": { "main": "#9c3b5a", "trim": "#d9a93f" } },
+        { "id": "navy", "name": { "de": "Dunkelblau", "en": "Navy" }, "family": "blue", "roles": { "main": "#34436b", "trim": "#b9bcc8" } },
+        { "id": "orange", "name": { "de": "Orange", "en": "Orange" }, "family": "orange", "roles": { "main": "#e39a3b", "trim": "#9c3b5a" } }
       ]
     },
     {
       "id": "top-turtleneck",
       "slot": "top",
-      "name": "Rollkragenpullover",
+      "name": { "de": "Rollkragenpullover", "en": "Roll-neck jumper" },
       "layer": "top",
       "area": "base",
       "hides": [],
@@ -599,18 +599,18 @@
       "occasions": ["school", "party", "family"],
       "thumb": [80, 176, 240, 260],
       "colours": [
-        { "id": "black", "name": "Schwarz", "family": "black", "roles": { "main": "#3b3440" } },
-        { "id": "cream", "name": "Creme", "family": "white", "roles": { "main": "#fdf6e6" } },
-        { "id": "camel", "name": "Camel", "family": "brown", "roles": { "main": "#a8875f" } },
-        { "id": "berry", "name": "Beere", "family": "red", "roles": { "main": "#9c3b5a" } },
-        { "id": "olive", "name": "Oliv", "family": "green", "roles": { "main": "#7a8f5a" } },
-        { "id": "navy", "name": "Dunkelblau", "family": "blue", "roles": { "main": "#34436b" } }
+        { "id": "black", "name": { "de": "Schwarz", "en": "Black" }, "family": "black", "roles": { "main": "#3b3440" } },
+        { "id": "cream", "name": { "de": "Creme", "en": "Cream" }, "family": "white", "roles": { "main": "#fdf6e6" } },
+        { "id": "camel", "name": { "de": "Camel", "en": "Camel" }, "family": "brown", "roles": { "main": "#a8875f" } },
+        { "id": "berry", "name": { "de": "Beere", "en": "Berry" }, "family": "red", "roles": { "main": "#9c3b5a" } },
+        { "id": "olive", "name": { "de": "Oliv", "en": "Olive" }, "family": "green", "roles": { "main": "#7a8f5a" } },
+        { "id": "navy", "name": { "de": "Dunkelblau", "en": "Navy" }, "family": "blue", "roles": { "main": "#34436b" } }
       ]
     },
     {
       "id": "top-polo",
       "slot": "top",
-      "name": "Poloshirt",
+      "name": { "de": "Poloshirt", "en": "Polo shirt" },
       "layer": "top",
       "area": "base",
       "hides": [],
@@ -618,17 +618,17 @@
       "occasions": ["school", "family", "leisure"],
       "thumb": [80, 176, 240, 260],
       "colours": [
-        { "id": "mint", "name": "Mint", "family": "green", "roles": { "main": "#9fd3bd", "trim": "#fdfaf3" } },
-        { "id": "navy", "name": "Dunkelblau", "family": "blue", "roles": { "main": "#34436b", "trim": "#fdfaf3" } },
-        { "id": "white", "name": "Weiß", "family": "white", "roles": { "main": "#fdfaf3", "trim": "#c94747" } },
-        { "id": "hotpink", "name": "Pink", "family": "pink", "roles": { "main": "#e97fa0", "trim": "#fdf6e6" } },
-        { "id": "yellow", "name": "Sonnengelb", "family": "yellow", "roles": { "main": "#f2bb45", "trim": "#2f7d6b" } }
+        { "id": "mint", "name": { "de": "Mint", "en": "Mint" }, "family": "green", "roles": { "main": "#9fd3bd", "trim": "#fdfaf3" } },
+        { "id": "navy", "name": { "de": "Dunkelblau", "en": "Navy" }, "family": "blue", "roles": { "main": "#34436b", "trim": "#fdfaf3" } },
+        { "id": "white", "name": { "de": "Weiß", "en": "White" }, "family": "white", "roles": { "main": "#fdfaf3", "trim": "#c94747" } },
+        { "id": "hotpink", "name": { "de": "Pink", "en": "Hot pink" }, "family": "pink", "roles": { "main": "#e97fa0", "trim": "#fdf6e6" } },
+        { "id": "yellow", "name": { "de": "Sonnengelb", "en": "Sunny yellow" }, "family": "yellow", "roles": { "main": "#f2bb45", "trim": "#2f7d6b" } }
       ]
     },
     {
       "id": "top-denim-jacket",
       "slot": "top",
-      "name": "Jeansjacke",
+      "name": { "de": "Jeansjacke", "en": "Denim jacket" },
       "layer": "outer",
       "area": "outer",
       "hides": [],
@@ -636,17 +636,17 @@
       "occasions": ["school", "party", "family", "leisure"],
       "thumb": [80, 176, 240, 260],
       "colours": [
-        { "id": "denim", "name": "Jeansblau", "family": "blue", "roles": { "main": "#46648f", "trim": "#d9a93f" } },
-        { "id": "lightdenim", "name": "Hellblau", "family": "blue", "roles": { "main": "#8db0d1", "trim": "#b9bcc8" } },
-        { "id": "black", "name": "Schwarz", "family": "black", "roles": { "main": "#3b3440", "trim": "#b9bcc8" } },
-        { "id": "cream", "name": "Creme", "family": "white", "roles": { "main": "#fdf6e6", "trim": "#d9a93f" } },
-        { "id": "pink", "name": "Rosa", "family": "pink", "roles": { "main": "#e9b3c0", "trim": "#d9a93f" } }
+        { "id": "denim", "name": { "de": "Jeansblau", "en": "Denim blue" }, "family": "blue", "roles": { "main": "#46648f", "trim": "#d9a93f" } },
+        { "id": "lightdenim", "name": { "de": "Hellblau", "en": "Light blue" }, "family": "blue", "roles": { "main": "#8db0d1", "trim": "#b9bcc8" } },
+        { "id": "black", "name": { "de": "Schwarz", "en": "Black" }, "family": "black", "roles": { "main": "#3b3440", "trim": "#b9bcc8" } },
+        { "id": "cream", "name": { "de": "Creme", "en": "Cream" }, "family": "white", "roles": { "main": "#fdf6e6", "trim": "#d9a93f" } },
+        { "id": "pink", "name": { "de": "Rosa", "en": "Pink" }, "family": "pink", "roles": { "main": "#e9b3c0", "trim": "#d9a93f" } }
       ]
     },
     {
       "id": "top-bomber",
       "slot": "top",
-      "name": "Bomberjacke",
+      "name": { "de": "Bomberjacke", "en": "Bomber jacket" },
       "layer": "outer",
       "area": "outer",
       "hides": [],
@@ -654,17 +654,17 @@
       "occasions": ["school", "party", "leisure"],
       "thumb": [80, 176, 240, 260],
       "colours": [
-        { "id": "olive", "name": "Oliv", "family": "green", "roles": { "main": "#7a8f5a", "trim": "#3b3440" } },
-        { "id": "black", "name": "Schwarz", "family": "black", "roles": { "main": "#3b3440", "trim": "#4d4a5c" } },
-        { "id": "hotpink", "name": "Pink", "family": "pink", "roles": { "main": "#e97fa0", "trim": "#9c3b5a" } },
-        { "id": "navy", "name": "Dunkelblau", "family": "blue", "roles": { "main": "#34436b", "trim": "#e8705a" } },
-        { "id": "silver", "name": "Silber", "family": "grey", "roles": { "main": "#b9bcc8", "trim": "#34436b" } }
+        { "id": "olive", "name": { "de": "Oliv", "en": "Olive" }, "family": "green", "roles": { "main": "#7a8f5a", "trim": "#3b3440" } },
+        { "id": "black", "name": { "de": "Schwarz", "en": "Black" }, "family": "black", "roles": { "main": "#3b3440", "trim": "#4d4a5c" } },
+        { "id": "hotpink", "name": { "de": "Pink", "en": "Hot pink" }, "family": "pink", "roles": { "main": "#e97fa0", "trim": "#9c3b5a" } },
+        { "id": "navy", "name": { "de": "Dunkelblau", "en": "Navy" }, "family": "blue", "roles": { "main": "#34436b", "trim": "#e8705a" } },
+        { "id": "silver", "name": { "de": "Silber", "en": "Silver" }, "family": "grey", "roles": { "main": "#b9bcc8", "trim": "#34436b" } }
       ]
     },
     {
       "id": "top-cardigan",
       "slot": "top",
-      "name": "Strickjacke",
+      "name": { "de": "Strickjacke", "en": "Cardigan" },
       "layer": "outer",
       "area": "outer",
       "hides": [],
@@ -672,17 +672,17 @@
       "occasions": ["school", "family", "leisure"],
       "thumb": [80, 176, 240, 290],
       "colours": [
-        { "id": "sand", "name": "Sand", "family": "beige", "roles": { "main": "#d9bf98", "trim": "#8a5a3c" } },
-        { "id": "pink", "name": "Rosa", "family": "pink", "roles": { "main": "#e9b3c0", "trim": "#9c3b5a" } },
-        { "id": "forest", "name": "Tannengrün", "family": "green", "roles": { "main": "#2f7d6b", "trim": "#fdf6e6" } },
-        { "id": "grey", "name": "Grau", "family": "grey", "roles": { "main": "#a9aab5", "trim": "#fdfaf3" } },
-        { "id": "purple", "name": "Lila", "family": "purple", "roles": { "main": "#6b4f7d", "trim": "#b9a5e0" } }
+        { "id": "sand", "name": { "de": "Sand", "en": "Sand" }, "family": "beige", "roles": { "main": "#d9bf98", "trim": "#8a5a3c" } },
+        { "id": "pink", "name": { "de": "Rosa", "en": "Pink" }, "family": "pink", "roles": { "main": "#e9b3c0", "trim": "#9c3b5a" } },
+        { "id": "forest", "name": { "de": "Tannengrün", "en": "Forest green" }, "family": "green", "roles": { "main": "#2f7d6b", "trim": "#fdf6e6" } },
+        { "id": "grey", "name": { "de": "Grau", "en": "Grey" }, "family": "grey", "roles": { "main": "#a9aab5", "trim": "#fdfaf3" } },
+        { "id": "purple", "name": { "de": "Lila", "en": "Purple" }, "family": "purple", "roles": { "main": "#6b4f7d", "trim": "#b9a5e0" } }
       ]
     },
     {
       "id": "top-puffer-vest",
       "slot": "top",
-      "name": "Steppweste",
+      "name": { "de": "Steppweste", "en": "Puffer vest" },
       "layer": "outer",
       "area": "outer",
       "hides": [],
@@ -690,322 +690,322 @@
       "occasions": ["school", "leisure"],
       "thumb": [80, 176, 240, 260],
       "colours": [
-        { "id": "yellow", "name": "Sonnengelb", "family": "yellow", "roles": { "main": "#f2bb45", "trim": "#8a5a3c" } },
-        { "id": "red", "name": "Rot", "family": "red", "roles": { "main": "#c94747", "trim": "#3b3440" } },
-        { "id": "teal", "name": "Petrol", "family": "blue", "roles": { "main": "#5aa9a3", "trim": "#34436b" } },
-        { "id": "charcoal", "name": "Anthrazit", "family": "grey", "roles": { "main": "#4d4a5c", "trim": "#b9bcc8" } },
-        { "id": "mint", "name": "Mint", "family": "green", "roles": { "main": "#9fd3bd", "trim": "#2f7d6b" } }
+        { "id": "yellow", "name": { "de": "Sonnengelb", "en": "Sunny yellow" }, "family": "yellow", "roles": { "main": "#f2bb45", "trim": "#8a5a3c" } },
+        { "id": "red", "name": { "de": "Rot", "en": "Red" }, "family": "red", "roles": { "main": "#c94747", "trim": "#3b3440" } },
+        { "id": "teal", "name": { "de": "Petrol", "en": "Teal" }, "family": "blue", "roles": { "main": "#5aa9a3", "trim": "#34436b" } },
+        { "id": "charcoal", "name": { "de": "Anthrazit", "en": "Charcoal" }, "family": "grey", "roles": { "main": "#4d4a5c", "trim": "#b9bcc8" } },
+        { "id": "mint", "name": { "de": "Mint", "en": "Mint" }, "family": "green", "roles": { "main": "#9fd3bd", "trim": "#2f7d6b" } }
       ]
     },
     {
       "id": "bottom-wide-jeans",
       "slot": "bottoms",
-      "name": "Weite Jeans",
+      "name": { "de": "Weite Jeans", "en": "Wide jeans" },
       "layer": "bottoms-wide",
       "hides": [],
       "seasons": ["spring", "summer", "autumn", "winter"],
       "occasions": ["school", "party", "family", "leisure"],
       "thumb": [104, 364, 192, 400],
       "colours": [
-        { "id": "denim", "name": "Jeansblau", "family": "blue", "roles": { "main": "#46648f" } },
-        { "id": "lightdenim", "name": "Hellblau", "family": "blue", "roles": { "main": "#8db0d1" } },
-        { "id": "charcoal", "name": "Anthrazit", "family": "grey", "roles": { "main": "#4d4a5c" } },
-        { "id": "camel", "name": "Camel", "family": "brown", "roles": { "main": "#a8875f" } },
-        { "id": "cream", "name": "Creme", "family": "white", "roles": { "main": "#fdf6e6" } },
-        { "id": "purple", "name": "Lila", "family": "purple", "roles": { "main": "#6b4f7d" } }
+        { "id": "denim", "name": { "de": "Jeansblau", "en": "Denim blue" }, "family": "blue", "roles": { "main": "#46648f" } },
+        { "id": "lightdenim", "name": { "de": "Hellblau", "en": "Light blue" }, "family": "blue", "roles": { "main": "#8db0d1" } },
+        { "id": "charcoal", "name": { "de": "Anthrazit", "en": "Charcoal" }, "family": "grey", "roles": { "main": "#4d4a5c" } },
+        { "id": "camel", "name": { "de": "Camel", "en": "Camel" }, "family": "brown", "roles": { "main": "#a8875f" } },
+        { "id": "cream", "name": { "de": "Creme", "en": "Cream" }, "family": "white", "roles": { "main": "#fdf6e6" } },
+        { "id": "purple", "name": { "de": "Lila", "en": "Purple" }, "family": "purple", "roles": { "main": "#6b4f7d" } }
       ]
     },
     {
       "id": "bottom-pleated-skirt",
       "slot": "bottoms",
-      "name": "Faltenrock",
+      "name": { "de": "Faltenrock", "en": "Pleated skirt" },
       "layer": "bottoms",
       "hides": [],
       "seasons": ["spring", "summer", "autumn", "winter"],
       "occasions": ["school", "party", "family", "leisure"],
       "thumb": [104, 364, 192, 220],
       "colours": [
-        { "id": "olive", "name": "Oliv", "family": "green", "roles": { "main": "#7a8f5a" } },
-        { "id": "purple", "name": "Lila", "family": "purple", "roles": { "main": "#6b4f7d" } },
-        { "id": "navy", "name": "Dunkelblau", "family": "blue", "roles": { "main": "#34436b" } },
-        { "id": "red", "name": "Rot", "family": "red", "roles": { "main": "#c94747" } },
-        { "id": "grey", "name": "Grau", "family": "grey", "roles": { "main": "#a9aab5" } },
-        { "id": "pink", "name": "Rosa", "family": "pink", "roles": { "main": "#e9b3c0" } }
+        { "id": "olive", "name": { "de": "Oliv", "en": "Olive" }, "family": "green", "roles": { "main": "#7a8f5a" } },
+        { "id": "purple", "name": { "de": "Lila", "en": "Purple" }, "family": "purple", "roles": { "main": "#6b4f7d" } },
+        { "id": "navy", "name": { "de": "Dunkelblau", "en": "Navy" }, "family": "blue", "roles": { "main": "#34436b" } },
+        { "id": "red", "name": { "de": "Rot", "en": "Red" }, "family": "red", "roles": { "main": "#c94747" } },
+        { "id": "grey", "name": { "de": "Grau", "en": "Grey" }, "family": "grey", "roles": { "main": "#a9aab5" } },
+        { "id": "pink", "name": { "de": "Rosa", "en": "Pink" }, "family": "pink", "roles": { "main": "#e9b3c0" } }
       ]
     },
     {
       "id": "bottom-slim-jeans",
       "slot": "bottoms",
-      "name": "Schmale Jeans",
+      "name": { "de": "Schmale Jeans", "en": "Slim jeans" },
       "layer": "bottoms",
       "hides": [],
       "seasons": ["spring", "summer", "autumn", "winter"],
       "occasions": ["school", "party", "family", "leisure"],
       "thumb": [104, 364, 192, 400],
       "colours": [
-        { "id": "navy", "name": "Dunkelblau", "family": "blue", "roles": { "main": "#34436b" } },
-        { "id": "denim", "name": "Jeansblau", "family": "blue", "roles": { "main": "#46648f" } },
-        { "id": "black", "name": "Schwarz", "family": "black", "roles": { "main": "#3b3440" } },
-        { "id": "lightdenim", "name": "Hellblau", "family": "blue", "roles": { "main": "#8db0d1" } },
-        { "id": "grey", "name": "Grau", "family": "grey", "roles": { "main": "#a9aab5" } }
+        { "id": "navy", "name": { "de": "Dunkelblau", "en": "Navy" }, "family": "blue", "roles": { "main": "#34436b" } },
+        { "id": "denim", "name": { "de": "Jeansblau", "en": "Denim blue" }, "family": "blue", "roles": { "main": "#46648f" } },
+        { "id": "black", "name": { "de": "Schwarz", "en": "Black" }, "family": "black", "roles": { "main": "#3b3440" } },
+        { "id": "lightdenim", "name": { "de": "Hellblau", "en": "Light blue" }, "family": "blue", "roles": { "main": "#8db0d1" } },
+        { "id": "grey", "name": { "de": "Grau", "en": "Grey" }, "family": "grey", "roles": { "main": "#a9aab5" } }
       ]
     },
     {
       "id": "bottom-cargo",
       "slot": "bottoms",
-      "name": "Cargohose",
+      "name": { "de": "Cargohose", "en": "Cargo trousers" },
       "layer": "bottoms",
       "hides": [],
       "seasons": ["spring", "autumn", "winter"],
       "occasions": ["school", "leisure"],
       "thumb": [104, 364, 192, 400],
       "colours": [
-        { "id": "olive", "name": "Oliv", "family": "green", "roles": { "main": "#7a8f5a" } },
-        { "id": "sand", "name": "Sand", "family": "beige", "roles": { "main": "#d9bf98" } },
-        { "id": "black", "name": "Schwarz", "family": "black", "roles": { "main": "#3b3440" } },
-        { "id": "grey", "name": "Grau", "family": "grey", "roles": { "main": "#a9aab5" } },
-        { "id": "brown", "name": "Braun", "family": "brown", "roles": { "main": "#8a5a3c" } }
+        { "id": "olive", "name": { "de": "Oliv", "en": "Olive" }, "family": "green", "roles": { "main": "#7a8f5a" } },
+        { "id": "sand", "name": { "de": "Sand", "en": "Sand" }, "family": "beige", "roles": { "main": "#d9bf98" } },
+        { "id": "black", "name": { "de": "Schwarz", "en": "Black" }, "family": "black", "roles": { "main": "#3b3440" } },
+        { "id": "grey", "name": { "de": "Grau", "en": "Grey" }, "family": "grey", "roles": { "main": "#a9aab5" } },
+        { "id": "brown", "name": { "de": "Braun", "en": "Brown" }, "family": "brown", "roles": { "main": "#8a5a3c" } }
       ]
     },
     {
       "id": "bottom-shorts",
       "slot": "bottoms",
-      "name": "Shorts",
+      "name": { "de": "Shorts", "en": "Shorts" },
       "layer": "bottoms",
       "hides": [],
       "seasons": ["spring", "summer"],
       "occasions": ["school", "leisure"],
       "thumb": [104, 364, 192, 210],
       "colours": [
-        { "id": "lightdenim", "name": "Hellblau", "family": "blue", "roles": { "main": "#8db0d1" } },
-        { "id": "sand", "name": "Sand", "family": "beige", "roles": { "main": "#d9bf98" } },
-        { "id": "black", "name": "Schwarz", "family": "black", "roles": { "main": "#3b3440" } },
-        { "id": "coral", "name": "Koralle", "family": "red", "roles": { "main": "#e8705a" } },
-        { "id": "mint", "name": "Mint", "family": "green", "roles": { "main": "#9fd3bd" } }
+        { "id": "lightdenim", "name": { "de": "Hellblau", "en": "Light blue" }, "family": "blue", "roles": { "main": "#8db0d1" } },
+        { "id": "sand", "name": { "de": "Sand", "en": "Sand" }, "family": "beige", "roles": { "main": "#d9bf98" } },
+        { "id": "black", "name": { "de": "Schwarz", "en": "Black" }, "family": "black", "roles": { "main": "#3b3440" } },
+        { "id": "coral", "name": { "de": "Koralle", "en": "Coral" }, "family": "red", "roles": { "main": "#e8705a" } },
+        { "id": "mint", "name": { "de": "Mint", "en": "Mint" }, "family": "green", "roles": { "main": "#9fd3bd" } }
       ]
     },
     {
       "id": "bottom-joggers",
       "slot": "bottoms",
-      "name": "Jogginghose",
+      "name": { "de": "Jogginghose", "en": "Joggers" },
       "layer": "bottoms",
       "hides": [],
       "seasons": ["spring", "autumn", "winter"],
       "occasions": ["school", "leisure"],
       "thumb": [104, 364, 192, 400],
       "colours": [
-        { "id": "grey", "name": "Grau", "family": "grey", "roles": { "main": "#a9aab5", "trim": "#fdfaf3" } },
-        { "id": "black", "name": "Schwarz", "family": "black", "roles": { "main": "#3b3440", "trim": "#fdfaf3" } },
-        { "id": "navy", "name": "Dunkelblau", "family": "blue", "roles": { "main": "#34436b", "trim": "#e8705a" } },
-        { "id": "forest", "name": "Tannengrün", "family": "green", "roles": { "main": "#2f7d6b", "trim": "#fdf6e6" } },
-        { "id": "lilac", "name": "Flieder", "family": "purple", "roles": { "main": "#b9a5e0", "trim": "#6b4f7d" } }
+        { "id": "grey", "name": { "de": "Grau", "en": "Grey" }, "family": "grey", "roles": { "main": "#a9aab5", "trim": "#fdfaf3" } },
+        { "id": "black", "name": { "de": "Schwarz", "en": "Black" }, "family": "black", "roles": { "main": "#3b3440", "trim": "#fdfaf3" } },
+        { "id": "navy", "name": { "de": "Dunkelblau", "en": "Navy" }, "family": "blue", "roles": { "main": "#34436b", "trim": "#e8705a" } },
+        { "id": "forest", "name": { "de": "Tannengrün", "en": "Forest green" }, "family": "green", "roles": { "main": "#2f7d6b", "trim": "#fdf6e6" } },
+        { "id": "lilac", "name": { "de": "Flieder", "en": "Lilac" }, "family": "purple", "roles": { "main": "#b9a5e0", "trim": "#6b4f7d" } }
       ]
     },
     {
       "id": "bottom-flared",
       "slot": "bottoms",
-      "name": "Schlaghose",
+      "name": { "de": "Schlaghose", "en": "Flared trousers" },
       "layer": "bottoms-wide",
       "hides": [],
       "seasons": ["spring", "autumn", "winter"],
       "occasions": ["school", "party", "family"],
       "thumb": [100, 364, 200, 430],
       "colours": [
-        { "id": "brown", "name": "Braun", "family": "brown", "roles": { "main": "#8a5a3c" } },
-        { "id": "black", "name": "Schwarz", "family": "black", "roles": { "main": "#3b3440" } },
-        { "id": "berry", "name": "Beere", "family": "red", "roles": { "main": "#9c3b5a" } },
-        { "id": "cream", "name": "Creme", "family": "white", "roles": { "main": "#fdf6e6" } },
-        { "id": "teal", "name": "Petrol", "family": "blue", "roles": { "main": "#5aa9a3" } }
+        { "id": "brown", "name": { "de": "Braun", "en": "Brown" }, "family": "brown", "roles": { "main": "#8a5a3c" } },
+        { "id": "black", "name": { "de": "Schwarz", "en": "Black" }, "family": "black", "roles": { "main": "#3b3440" } },
+        { "id": "berry", "name": { "de": "Beere", "en": "Berry" }, "family": "red", "roles": { "main": "#9c3b5a" } },
+        { "id": "cream", "name": { "de": "Creme", "en": "Cream" }, "family": "white", "roles": { "main": "#fdf6e6" } },
+        { "id": "teal", "name": { "de": "Petrol", "en": "Teal" }, "family": "blue", "roles": { "main": "#5aa9a3" } }
       ]
     },
     {
       "id": "bottom-maxi-skirt",
       "slot": "bottoms",
-      "name": "Langer Rock",
+      "name": { "de": "Langer Rock", "en": "Long skirt" },
       "layer": "bottoms-wide",
       "hides": [],
       "seasons": ["spring", "summer", "autumn", "winter"],
       "occasions": ["school", "party", "family"],
       "thumb": [94, 364, 212, 410],
       "colours": [
-        { "id": "orange", "name": "Orange", "family": "orange", "roles": { "main": "#e39a3b", "trim": "#fdf6e6" } },
-        { "id": "teal", "name": "Petrol", "family": "blue", "roles": { "main": "#5aa9a3", "trim": "#fdf6e6" } },
-        { "id": "berry", "name": "Beere", "family": "red", "roles": { "main": "#9c3b5a", "trim": "#e9b3c0" } },
-        { "id": "black", "name": "Schwarz", "family": "black", "roles": { "main": "#3b3440", "trim": "#a9aab5" } },
-        { "id": "sky", "name": "Himmelblau", "family": "blue", "roles": { "main": "#8fa8d8", "trim": "#fdfaf3" } }
+        { "id": "orange", "name": { "de": "Orange", "en": "Orange" }, "family": "orange", "roles": { "main": "#e39a3b", "trim": "#fdf6e6" } },
+        { "id": "teal", "name": { "de": "Petrol", "en": "Teal" }, "family": "blue", "roles": { "main": "#5aa9a3", "trim": "#fdf6e6" } },
+        { "id": "berry", "name": { "de": "Beere", "en": "Berry" }, "family": "red", "roles": { "main": "#9c3b5a", "trim": "#e9b3c0" } },
+        { "id": "black", "name": { "de": "Schwarz", "en": "Black" }, "family": "black", "roles": { "main": "#3b3440", "trim": "#a9aab5" } },
+        { "id": "sky", "name": { "de": "Himmelblau", "en": "Sky blue" }, "family": "blue", "roles": { "main": "#8fa8d8", "trim": "#fdfaf3" } }
       ]
     },
     {
       "id": "socks-striped-crew",
       "slot": "socks",
-      "name": "Streifensocken",
+      "name": { "de": "Streifensocken", "en": "Striped socks" },
       "layer": "socks",
       "hides": [],
       "seasons": ["spring", "summer", "autumn", "winter"],
       "occasions": ["school", "leisure"],
       "thumb": [140, 640, 120, 160],
       "colours": [
-        { "id": "white", "name": "Weiß", "family": "white", "roles": { "main": "#fdfaf3", "trim": "#2f7d6b" } },
-        { "id": "cream", "name": "Creme", "family": "white", "roles": { "main": "#fdf6e6", "trim": "#e97fa0" } },
-        { "id": "black", "name": "Schwarz", "family": "black", "roles": { "main": "#3b3440", "trim": "#fdfaf3" } },
-        { "id": "yellow", "name": "Sonnengelb", "family": "yellow", "roles": { "main": "#f2bb45", "trim": "#34436b" } },
-        { "id": "sky", "name": "Himmelblau", "family": "blue", "roles": { "main": "#8fa8d8", "trim": "#fdfaf3" } }
+        { "id": "white", "name": { "de": "Weiß", "en": "White" }, "family": "white", "roles": { "main": "#fdfaf3", "trim": "#2f7d6b" } },
+        { "id": "cream", "name": { "de": "Creme", "en": "Cream" }, "family": "white", "roles": { "main": "#fdf6e6", "trim": "#e97fa0" } },
+        { "id": "black", "name": { "de": "Schwarz", "en": "Black" }, "family": "black", "roles": { "main": "#3b3440", "trim": "#fdfaf3" } },
+        { "id": "yellow", "name": { "de": "Sonnengelb", "en": "Sunny yellow" }, "family": "yellow", "roles": { "main": "#f2bb45", "trim": "#34436b" } },
+        { "id": "sky", "name": { "de": "Himmelblau", "en": "Sky blue" }, "family": "blue", "roles": { "main": "#8fa8d8", "trim": "#fdfaf3" } }
       ]
     },
     {
       "id": "socks-ankle",
       "slot": "socks",
-      "name": "Kurze Socken",
+      "name": { "de": "Kurze Socken", "en": "Ankle socks" },
       "layer": "socks",
       "hides": [],
       "seasons": ["spring", "summer"],
       "occasions": ["school", "leisure"],
       "thumb": [140, 700, 120, 100],
       "colours": [
-        { "id": "white", "name": "Weiß", "family": "white", "roles": { "main": "#ffffff", "trim": "#e8705a" } },
-        { "id": "black", "name": "Schwarz", "family": "black", "roles": { "main": "#3b3440", "trim": "#a9aab5" } },
-        { "id": "pink", "name": "Rosa", "family": "pink", "roles": { "main": "#e9b3c0", "trim": "#9c3b5a" } },
-        { "id": "mint", "name": "Mint", "family": "green", "roles": { "main": "#9fd3bd", "trim": "#2f7d6b" } },
-        { "id": "yellow", "name": "Sonnengelb", "family": "yellow", "roles": { "main": "#f2bb45", "trim": "#e39a3b" } }
+        { "id": "white", "name": { "de": "Weiß", "en": "White" }, "family": "white", "roles": { "main": "#ffffff", "trim": "#e8705a" } },
+        { "id": "black", "name": { "de": "Schwarz", "en": "Black" }, "family": "black", "roles": { "main": "#3b3440", "trim": "#a9aab5" } },
+        { "id": "pink", "name": { "de": "Rosa", "en": "Pink" }, "family": "pink", "roles": { "main": "#e9b3c0", "trim": "#9c3b5a" } },
+        { "id": "mint", "name": { "de": "Mint", "en": "Mint" }, "family": "green", "roles": { "main": "#9fd3bd", "trim": "#2f7d6b" } },
+        { "id": "yellow", "name": { "de": "Sonnengelb", "en": "Sunny yellow" }, "family": "yellow", "roles": { "main": "#f2bb45", "trim": "#e39a3b" } }
       ]
     },
     {
       "id": "socks-knee-high",
       "slot": "socks",
-      "name": "Kniestrümpfe",
+      "name": { "de": "Kniestrümpfe", "en": "Knee-high socks" },
       "layer": "socks",
       "hides": [],
       "seasons": ["autumn", "winter", "spring"],
       "occasions": ["school", "party", "leisure"],
       "thumb": [130, 575, 140, 220],
       "colours": [
-        { "id": "navy", "name": "Dunkelblau", "family": "blue", "roles": { "main": "#34436b", "trim": "#fdfaf3" } },
-        { "id": "white", "name": "Weiß", "family": "white", "roles": { "main": "#fdfaf3", "trim": "#c94747" } },
-        { "id": "forest", "name": "Tannengrün", "family": "green", "roles": { "main": "#2f7d6b", "trim": "#f2bb45" } },
-        { "id": "grey", "name": "Grau", "family": "grey", "roles": { "main": "#a9aab5", "trim": "#3b3440" } },
-        { "id": "berry", "name": "Beere", "family": "red", "roles": { "main": "#9c3b5a", "trim": "#e9b3c0" } }
+        { "id": "navy", "name": { "de": "Dunkelblau", "en": "Navy" }, "family": "blue", "roles": { "main": "#34436b", "trim": "#fdfaf3" } },
+        { "id": "white", "name": { "de": "Weiß", "en": "White" }, "family": "white", "roles": { "main": "#fdfaf3", "trim": "#c94747" } },
+        { "id": "forest", "name": { "de": "Tannengrün", "en": "Forest green" }, "family": "green", "roles": { "main": "#2f7d6b", "trim": "#f2bb45" } },
+        { "id": "grey", "name": { "de": "Grau", "en": "Grey" }, "family": "grey", "roles": { "main": "#a9aab5", "trim": "#3b3440" } },
+        { "id": "berry", "name": { "de": "Beere", "en": "Berry" }, "family": "red", "roles": { "main": "#9c3b5a", "trim": "#e9b3c0" } }
       ]
     },
     {
       "id": "socks-tights",
       "slot": "socks",
-      "name": "Strumpfhose",
+      "name": { "de": "Strumpfhose", "en": "Tights" },
       "layer": "socks",
       "hides": [],
       "seasons": ["autumn", "winter"],
       "occasions": ["school", "party", "family"],
       "thumb": [104, 380, 192, 415],
       "colours": [
-        { "id": "black", "name": "Schwarz", "family": "black", "roles": { "main": "#3b3440" } },
-        { "id": "navy", "name": "Dunkelblau", "family": "blue", "roles": { "main": "#34436b" } },
-        { "id": "berry", "name": "Beere", "family": "red", "roles": { "main": "#9c3b5a" } },
-        { "id": "cream", "name": "Creme", "family": "white", "roles": { "main": "#fdf6e6" } },
-        { "id": "forest", "name": "Tannengrün", "family": "green", "roles": { "main": "#2f7d6b" } }
+        { "id": "black", "name": { "de": "Schwarz", "en": "Black" }, "family": "black", "roles": { "main": "#3b3440" } },
+        { "id": "navy", "name": { "de": "Dunkelblau", "en": "Navy" }, "family": "blue", "roles": { "main": "#34436b" } },
+        { "id": "berry", "name": { "de": "Beere", "en": "Berry" }, "family": "red", "roles": { "main": "#9c3b5a" } },
+        { "id": "cream", "name": { "de": "Creme", "en": "Cream" }, "family": "white", "roles": { "main": "#fdf6e6" } },
+        { "id": "forest", "name": { "de": "Tannengrün", "en": "Forest green" }, "family": "green", "roles": { "main": "#2f7d6b" } }
       ]
     },
     {
       "id": "shoes-high-tops",
       "slot": "shoes",
-      "name": "High-Tops",
+      "name": { "de": "High-Tops", "en": "High-tops" },
       "layer": "shoes",
       "hides": [],
       "seasons": ["spring", "summer", "autumn", "winter"],
       "occasions": ["school", "party", "leisure"],
       "thumb": [130, 690, 140, 145],
       "colours": [
-        { "id": "lilac", "name": "Flieder", "family": "purple", "roles": { "main": "#b9a5e0", "trim": "#efe8fb", "sole": "#fffdf7" } },
-        { "id": "white", "name": "Weiß", "family": "white", "roles": { "main": "#fdfaf3", "trim": "#e97fa0", "sole": "#ffffff" } },
-        { "id": "black", "name": "Schwarz", "family": "black", "roles": { "main": "#3b3440", "trim": "#fdfaf3", "sole": "#ffffff" } },
-        { "id": "red", "name": "Rot", "family": "red", "roles": { "main": "#c94747", "trim": "#fdfaf3", "sole": "#fffdf7" } },
-        { "id": "teal", "name": "Petrol", "family": "blue", "roles": { "main": "#5aa9a3", "trim": "#fdf6e6", "sole": "#fffdf7" } }
+        { "id": "lilac", "name": { "de": "Flieder", "en": "Lilac" }, "family": "purple", "roles": { "main": "#b9a5e0", "trim": "#efe8fb", "sole": "#fffdf7" } },
+        { "id": "white", "name": { "de": "Weiß", "en": "White" }, "family": "white", "roles": { "main": "#fdfaf3", "trim": "#e97fa0", "sole": "#ffffff" } },
+        { "id": "black", "name": { "de": "Schwarz", "en": "Black" }, "family": "black", "roles": { "main": "#3b3440", "trim": "#fdfaf3", "sole": "#ffffff" } },
+        { "id": "red", "name": { "de": "Rot", "en": "Red" }, "family": "red", "roles": { "main": "#c94747", "trim": "#fdfaf3", "sole": "#fffdf7" } },
+        { "id": "teal", "name": { "de": "Petrol", "en": "Teal" }, "family": "blue", "roles": { "main": "#5aa9a3", "trim": "#fdf6e6", "sole": "#fffdf7" } }
       ]
     },
     {
       "id": "shoes-ankle-boots",
       "slot": "shoes",
-      "name": "Stiefeletten",
+      "name": { "de": "Stiefeletten", "en": "Ankle boots" },
       "layer": "shoes",
       "hides": [],
       "seasons": ["autumn", "winter", "spring"],
       "occasions": ["school", "party", "family", "leisure"],
       "thumb": [130, 690, 140, 145],
       "colours": [
-        { "id": "brown", "name": "Braun", "family": "brown", "roles": { "main": "#8a5a3c", "trim": "#4a3a36", "sole": "#3b2f2f" } },
-        { "id": "black", "name": "Schwarz", "family": "black", "roles": { "main": "#3b3440", "trim": "#4d4a5c", "sole": "#2b2230" } },
-        { "id": "camel", "name": "Camel", "family": "brown", "roles": { "main": "#a8875f", "trim": "#8a5a3c", "sole": "#4a3a36" } },
-        { "id": "berry", "name": "Beere", "family": "red", "roles": { "main": "#9c3b5a", "trim": "#3b3440", "sole": "#3b2f2f" } }
+        { "id": "brown", "name": { "de": "Braun", "en": "Brown" }, "family": "brown", "roles": { "main": "#8a5a3c", "trim": "#4a3a36", "sole": "#3b2f2f" } },
+        { "id": "black", "name": { "de": "Schwarz", "en": "Black" }, "family": "black", "roles": { "main": "#3b3440", "trim": "#4d4a5c", "sole": "#2b2230" } },
+        { "id": "camel", "name": { "de": "Camel", "en": "Camel" }, "family": "brown", "roles": { "main": "#a8875f", "trim": "#8a5a3c", "sole": "#4a3a36" } },
+        { "id": "berry", "name": { "de": "Beere", "en": "Berry" }, "family": "red", "roles": { "main": "#9c3b5a", "trim": "#3b3440", "sole": "#3b2f2f" } }
       ]
     },
     {
       "id": "shoes-sneakers",
       "slot": "shoes",
-      "name": "Sneaker",
+      "name": { "de": "Sneaker", "en": "Trainers" },
       "layer": "shoes",
       "hides": [],
       "seasons": ["spring", "summer", "autumn", "winter"],
       "occasions": ["school", "leisure"],
       "thumb": [130, 690, 140, 145],
       "colours": [
-        { "id": "white", "name": "Weiß", "family": "white", "roles": { "main": "#fdfaf3", "trim": "#e8705a", "sole": "#fdfaf3" } },
-        { "id": "grey", "name": "Grau", "family": "grey", "roles": { "main": "#a9aab5", "trim": "#34436b", "sole": "#fdfaf3" } },
-        { "id": "yellow", "name": "Sonnengelb", "family": "yellow", "roles": { "main": "#f2bb45", "trim": "#fdfaf3", "sole": "#fdfaf3" } },
-        { "id": "navy", "name": "Dunkelblau", "family": "blue", "roles": { "main": "#34436b", "trim": "#8fa8d8", "sole": "#fdfaf3" } },
-        { "id": "pink", "name": "Rosa", "family": "pink", "roles": { "main": "#e9b3c0", "trim": "#9c3b5a", "sole": "#fdfaf3" } }
+        { "id": "white", "name": { "de": "Weiß", "en": "White" }, "family": "white", "roles": { "main": "#fdfaf3", "trim": "#e8705a", "sole": "#fdfaf3" } },
+        { "id": "grey", "name": { "de": "Grau", "en": "Grey" }, "family": "grey", "roles": { "main": "#a9aab5", "trim": "#34436b", "sole": "#fdfaf3" } },
+        { "id": "yellow", "name": { "de": "Sonnengelb", "en": "Sunny yellow" }, "family": "yellow", "roles": { "main": "#f2bb45", "trim": "#fdfaf3", "sole": "#fdfaf3" } },
+        { "id": "navy", "name": { "de": "Dunkelblau", "en": "Navy" }, "family": "blue", "roles": { "main": "#34436b", "trim": "#8fa8d8", "sole": "#fdfaf3" } },
+        { "id": "pink", "name": { "de": "Rosa", "en": "Pink" }, "family": "pink", "roles": { "main": "#e9b3c0", "trim": "#9c3b5a", "sole": "#fdfaf3" } }
       ]
     },
     {
       "id": "shoes-loafers",
       "slot": "shoes",
-      "name": "Loafer",
+      "name": { "de": "Loafer", "en": "Loafers" },
       "layer": "shoes",
       "hides": [],
       "seasons": ["spring", "summer", "autumn"],
       "occasions": ["school", "party", "family"],
       "thumb": [130, 690, 140, 145],
       "colours": [
-        { "id": "berry", "name": "Beere", "family": "red", "roles": { "main": "#9c3b5a", "trim": "#d9a93f", "sole": "#3b2f2f" } },
-        { "id": "black", "name": "Schwarz", "family": "black", "roles": { "main": "#3b3440", "trim": "#b9bcc8", "sole": "#2b2230" } },
-        { "id": "brown", "name": "Braun", "family": "brown", "roles": { "main": "#8a5a3c", "trim": "#d9a93f", "sole": "#3b2f2f" } },
-        { "id": "cream", "name": "Creme", "family": "white", "roles": { "main": "#fdf6e6", "trim": "#d9a93f", "sole": "#a8875f" } }
+        { "id": "berry", "name": { "de": "Beere", "en": "Berry" }, "family": "red", "roles": { "main": "#9c3b5a", "trim": "#d9a93f", "sole": "#3b2f2f" } },
+        { "id": "black", "name": { "de": "Schwarz", "en": "Black" }, "family": "black", "roles": { "main": "#3b3440", "trim": "#b9bcc8", "sole": "#2b2230" } },
+        { "id": "brown", "name": { "de": "Braun", "en": "Brown" }, "family": "brown", "roles": { "main": "#8a5a3c", "trim": "#d9a93f", "sole": "#3b2f2f" } },
+        { "id": "cream", "name": { "de": "Creme", "en": "Cream" }, "family": "white", "roles": { "main": "#fdf6e6", "trim": "#d9a93f", "sole": "#a8875f" } }
       ]
     },
     {
       "id": "shoes-sandals",
       "slot": "shoes",
-      "name": "Sandalen",
+      "name": { "de": "Sandalen", "en": "Sandals" },
       "layer": "shoes",
       "hides": [],
       "seasons": ["summer"],
       "occasions": ["family", "leisure", "party"],
       "thumb": [130, 690, 140, 145],
       "colours": [
-        { "id": "camel", "name": "Camel", "family": "brown", "roles": { "main": "#a8875f", "trim": "#d9a93f", "sole": "#e6cfae" } },
-        { "id": "black", "name": "Schwarz", "family": "black", "roles": { "main": "#3b3440", "trim": "#b9bcc8", "sole": "#d9bf98" } },
-        { "id": "white", "name": "Weiß", "family": "white", "roles": { "main": "#fdfaf3", "trim": "#d9a93f", "sole": "#d9bf98" } },
-        { "id": "coral", "name": "Koralle", "family": "red", "roles": { "main": "#e8705a", "trim": "#d9a93f", "sole": "#e6cfae" } }
+        { "id": "camel", "name": { "de": "Camel", "en": "Camel" }, "family": "brown", "roles": { "main": "#a8875f", "trim": "#d9a93f", "sole": "#e6cfae" } },
+        { "id": "black", "name": { "de": "Schwarz", "en": "Black" }, "family": "black", "roles": { "main": "#3b3440", "trim": "#b9bcc8", "sole": "#d9bf98" } },
+        { "id": "white", "name": { "de": "Weiß", "en": "White" }, "family": "white", "roles": { "main": "#fdfaf3", "trim": "#d9a93f", "sole": "#d9bf98" } },
+        { "id": "coral", "name": { "de": "Koralle", "en": "Coral" }, "family": "red", "roles": { "main": "#e8705a", "trim": "#d9a93f", "sole": "#e6cfae" } }
       ]
     },
     {
       "id": "shoes-rain-boots",
       "slot": "shoes",
-      "name": "Gummistiefel",
+      "name": { "de": "Gummistiefel", "en": "Wellies" },
       "layer": "shoes-tall",
       "hides": [],
       "seasons": ["spring", "autumn", "winter"],
       "occasions": ["school", "leisure"],
       "thumb": [120, 630, 160, 200],
       "colours": [
-        { "id": "yellow", "name": "Sonnengelb", "family": "yellow", "roles": { "main": "#f2bb45", "trim": "#e39a3b", "sole": "#b9803a" } },
-        { "id": "navy", "name": "Dunkelblau", "family": "blue", "roles": { "main": "#34436b", "trim": "#fdfaf3", "sole": "#26304d" } },
-        { "id": "red", "name": "Rot", "family": "red", "roles": { "main": "#c94747", "trim": "#9c3b5a", "sole": "#7a2f3a" } },
-        { "id": "forest", "name": "Tannengrün", "family": "green", "roles": { "main": "#2f7d6b", "trim": "#9fd3bd", "sole": "#205a4d" } }
+        { "id": "yellow", "name": { "de": "Sonnengelb", "en": "Sunny yellow" }, "family": "yellow", "roles": { "main": "#f2bb45", "trim": "#e39a3b", "sole": "#b9803a" } },
+        { "id": "navy", "name": { "de": "Dunkelblau", "en": "Navy" }, "family": "blue", "roles": { "main": "#34436b", "trim": "#fdfaf3", "sole": "#26304d" } },
+        { "id": "red", "name": { "de": "Rot", "en": "Red" }, "family": "red", "roles": { "main": "#c94747", "trim": "#9c3b5a", "sole": "#7a2f3a" } },
+        { "id": "forest", "name": { "de": "Tannengrün", "en": "Forest green" }, "family": "green", "roles": { "main": "#2f7d6b", "trim": "#9fd3bd", "sole": "#205a4d" } }
       ]
     }
   ],
   "looks": [
     {
       "id": "look-monday",
-      "name": "Montagmorgen",
+      "name": { "de": "Montagmorgen", "en": "Monday morning" },
       "occasion": "school",
       "wear": [
         { "item": "hair-wavy-bob", "colour": "espresso" },
@@ -1019,7 +1019,7 @@
     },
     {
       "id": "look-library",
-      "name": "Lieblingsbuch",
+      "name": { "de": "Lieblingsbuch", "en": "Favourite book" },
       "occasion": "school",
       "wear": [
         { "item": "hair-long-straight", "colour": "chestnut" },
@@ -1033,7 +1033,7 @@
     },
     {
       "id": "look-concert",
-      "name": "Konzertabend",
+      "name": { "de": "Konzertabend", "en": "Concert night" },
       "occasion": "party",
       "wear": [
         { "item": "hair-fade", "colour": "black" },
@@ -1047,7 +1047,7 @@
     },
     {
       "id": "look-celebration",
-      "name": "Großes Fest",
+      "name": { "de": "Großes Fest", "en": "Big celebration" },
       "occasion": "family",
       "wear": [
         { "item": "hair-messy-bun", "colour": "espresso" },
@@ -1060,7 +1060,7 @@
     },
     {
       "id": "look-weekend",
-      "name": "Wochenende",
+      "name": { "de": "Wochenende", "en": "Weekend" },
       "occasion": "leisure",
       "wear": [
         { "item": "hair-box-braids", "colour": "black" },
@@ -1073,7 +1073,7 @@
     },
     {
       "id": "look-rain",
-      "name": "Regentag",
+      "name": { "de": "Regentag", "en": "Rainy day" },
       "occasion": "leisure",
       "wear": [
         { "item": "shawl-hijab", "colour": "sky" },
@@ -1088,7 +1088,7 @@
     },
     {
       "id": "look-park",
-      "name": "Sommer im Park",
+      "name": { "de": "Sommer im Park", "en": "Summer in the park" },
       "occasion": "leisure",
       "wear": [
         { "item": "hair-afro", "colour": "espresso" },

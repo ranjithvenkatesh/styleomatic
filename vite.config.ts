@@ -25,7 +25,7 @@ export default defineConfig({
         scope: base,
         name: 'Styleomatic',
         short_name: 'Styleomatic',
-        description: 'Outfits mixen und ansehen',
+        description: 'Outfits mixen und ansehen. Mix outfits and see how they look.',
         lang: 'de',
         dir: 'ltr',
         display: 'standalone',
@@ -43,8 +43,8 @@ export default defineConfig({
         globPatterns: ['**/*.{html,js,css,json,svg,png}'],
         cleanupOutdatedCaches: true,
         navigateFallback: `${base}index.html`,
-        // These pages come from the server, never from the app.
-        navigateFallbackDenylist: [new RegExp(`^${base}(legal/|healthz)`)],
+        // This page comes from the server, never from the app.
+        navigateFallbackDenylist: [new RegExp(`^${base}healthz`)],
       },
     }),
   ],

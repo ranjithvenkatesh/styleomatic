@@ -6,7 +6,7 @@ import { issueFor } from '../../feedback/github.ts'
 import { createHandler, type Services } from '../../feedback/handler.ts'
 import { mailFor } from '../../feedback/mail.ts'
 
-const good = { name: 'Zoë-Marie', email: 'zoe@example.com', message: 'Ich hätte gern mehr Hüte.' }
+const good = { name: 'Zoë-Marie', email: 'zoe@example.com', message: 'Ich hätte gern mehr Hüte.', language: 'de' as const }
 const issue = { number: 12, url: 'https://github.com/example/app/issues/12' }
 
 describe('checking feedback', () => {
@@ -34,6 +34,11 @@ describe('checking feedback', () => {
     expect(check({ ...good, message })).toEqual({ ...good, message }),
   )
 
+  it('takes only the languages of the app', () => {
+    expect(check({ ...good, language: 'en' })).toMatchObject({ language: 'en' })
+    for (const language of [undefined, 'fr', 'constructor', 5]) expect(check({ ...good, language })).toMatchObject({ language: 'de' })
+  })
+
   it.each([undefined, null, 'text', []])('survives %j', (input) => expect(check(input)).toBe('name'))
 })
 
@@ -57,8 +62,9 @@ describe('the public issue', () => {
   })
 })
 
-it('the email holds the link and not the message', () => {
-  const mail = mailFor(good, issue)
+it.each([['de', 'Dein Feedback'], ['en', 'Your feedback']] as const)('the email in %s holds the link and not the message', (language, subject) => {
+  const mail = mailFor({ ...good, language }, issue)
+  expect(mail.subject).toContain(subject)
   expect(mail.to).toEqual({ name: '', address: good.email })
   expect(mail.text).toContain(issue.url)
   expect(mail.text).not.toContain(good.message)

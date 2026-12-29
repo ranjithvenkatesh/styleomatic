@@ -18,7 +18,7 @@ import {
 import { itemIdOf } from '../own/registry.ts'
 import { go } from '../route.ts'
 import type { Studio } from '../studio.ts'
-import { text } from '../text.ts'
+import { nameOf, text } from '../text.ts'
 
 const SWIPE = 40
 
@@ -175,7 +175,7 @@ export function EditScreen({ catalogue, studio, avatar }: { catalogue: Catalogue
                 <li key={item.id}>
                   <button type="button" className="item" data-item={item.id} aria-pressed={Boolean(on)} onClick={() => tap(item)}>
                     <ItemThumb item={item} colour={colourOf(item, on?.colour ?? filteredColour(item, filter)?.id)} />
-                    <span>{item.name}</span>
+                    <span>{nameOf(item)}</span>
                   </button>
                 </li>
               )
@@ -206,10 +206,10 @@ export function EditScreen({ catalogue, studio, avatar }: { catalogue: Catalogue
           <Choice
             name="colour"
             className="chips colours"
-            legend={text.editor.colours(activeItem.name)}
+            legend={text.editor.colours(nameOf(activeItem))}
             value={active.colour}
             onChange={(colour) => studio.wear((o) => recolour(o, active.item, colour))}
-            options={activeItem.colours.map((c) => ({ value: c.id, label: c.name, swatch: c.roles.main! }))}
+            options={activeItem.colours.map((c) => ({ value: c.id, label: nameOf(c), swatch: c.roles.main! }))}
           />
         )}
       </div>

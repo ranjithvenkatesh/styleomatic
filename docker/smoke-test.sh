@@ -31,7 +31,6 @@ expect "service worker is checked on each visit" "$(header "${base}sw.js" cache-
 expect "manifest" "$(header "${base}manifest.webmanifest" content-type)" application/manifest+json
 expect "catalogue" "$(status "${base}catalogue/catalogue.json")" 200
 expect "missing item" "$(status "${base}catalogue/items/none.json")" 404
-expect "missing legal page" "$(status "${base}legal/impressum")" 404
 [ "$base" = / ] || expect "outside the app" "$(status /)" 40
 
 # The log must not say who visited.

@@ -72,13 +72,6 @@ test('deletes everything of this app and nothing of another app', async ({ page 
   await expect(page.getByRole('button', { name: /Meine Looks/ })).toHaveCount(0)
 })
 
-test('legal pages are two taps away', async ({ page }) => {
-  await setUpAvatar(page)
-  await page.getByRole('button', { name: 'Einstellungen' }).click()
-  await expect(page.getByRole('link', { name: 'Impressum' })).toHaveAttribute('href', '/styleomatic/legal/impressum')
-  await expect(page.getByRole('link', { name: 'Datenschutz' })).toHaveAttribute('href', '/styleomatic/legal/datenschutz')
-})
-
 test('suggests installing once, before the first save', async ({ page }) => {
   await startBlank(page)
   await page.getByRole('button', { name: 'Speichern' }).click()

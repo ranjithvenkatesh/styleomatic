@@ -131,6 +131,6 @@ describe('stored outfits', () => {
     expect(sameOutfit(wear('hair-fade'), wear('hair-afro'))).toBe(false)
   })
   it('accepts every ready-made look unchanged', () => {
-    for (const look of catalogue.looks) expect(sameOutfit(restore(catalogue, look.wear), look.wear), look.name).toBe(true)
+    for (const look of catalogue.looks) expect(sameOutfit(restore(catalogue, look.wear), look.wear), look.id).toBe(true)
   })
 })

@@ -140,8 +140,7 @@ legend { padding: 0 0 0.35rem; font-weight: 600; font-size: 0.95rem; }
 .settings-screen section { display: grid; justify-items: start; gap: 0.6rem; padding: 1.1rem; border: 1.5px solid var(--edge); border-radius: 22px; background: var(--card); }
 .settings-screen p:empty { display: none; }
 [role='alert'] { color: #a32a17; font-weight: 600; }
-.legal { display: flex; flex-wrap: wrap; gap: 0.25rem 1.5rem; }
-.legal a { display: inline-flex; align-items: center; min-height: 44px; color: inherit; }
+.issue-link a { display: inline-flex; align-items: center; min-height: 44px; color: inherit; }
 .reminder { display: grid; gap: 0.5rem; padding: 0.9rem 1.1rem; border-radius: 22px; background: var(--accent-soft); }
 .update { position: fixed; z-index: 4; inset: auto 0.75rem calc(0.75rem + env(safe-area-inset-bottom)); display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0.6rem 1rem; max-width: 34rem; margin-inline: auto; padding: 0.8rem 1.1rem; border-radius: 20px; background: var(--ink); color: #fff; }
 .file-button { position: relative; display: inline-flex; }

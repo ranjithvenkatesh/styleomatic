@@ -1,13 +1,12 @@
 import { Avatar } from '../components/Avatar.tsx'
 import { Icon, IconButton } from '../components/Icon.tsx'
-import { LegalLinks } from '../components/LegalLinks.tsx'
 import { blankOutfit, wornIn } from '../domain/outfit.ts'
 import { backupDue } from '../domain/reminder.ts'
 import { shuffle } from '../domain/shuffle.ts'
 import type { AvatarChoice, Catalogue, Outfit } from '../domain/types.ts'
 import { go } from '../route.ts'
 import type { Studio } from '../studio.ts'
-import { text } from '../text.ts'
+import { nameOf, text } from '../text.ts'
 
 export function StartScreen({ catalogue, studio, avatar }: { catalogue: Catalogue; studio: Studio; avatar: AvatarChoice }) {
   const blank = blankOutfit(catalogue, wornIn(catalogue, studio.outfit, 'hair')[0])
@@ -69,12 +68,11 @@ export function StartScreen({ catalogue, studio, avatar }: { catalogue: Catalogu
         {catalogue.looks.map((look) => (
           <button type="button" key={look.id} className="tile" onClick={() => begin(look.wear)}>
             <Avatar catalogue={catalogue} outfit={look.wear} avatar={avatar} label="" />
-            <strong>{look.name}</strong>
+            <strong>{nameOf(look)}</strong>
             <span>{text.occasions[look.occasion]}</span>
           </button>
         ))}
       </div>
-      <LegalLinks />
     </main>
   )
 }

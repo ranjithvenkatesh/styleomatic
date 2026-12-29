@@ -1,4 +1,4 @@
-# Copy to the server as compose.yaml, next to .env (see .env.example) and legal/.
+# Copy to the server as compose.yaml, next to .env (see .env.example).
 name: styleomatic
 
 services:
@@ -13,8 +13,6 @@ services:
     security_opt: ["no-new-privileges:true"]
     mem_limit: 128m
     pids_limit: 100
-    volumes:
-      - ./legal:/srv/www/styleomatic/legal:ro
     logging: &logging
       driver: json-file
       options: { max-size: "10m", max-file: "3" }

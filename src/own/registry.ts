@@ -1,4 +1,4 @@
-import type { Bundle, Catalogue, Drawing, Item, Shape, Slot, View } from '../domain/types.ts'
+import type { Bundle, Catalogue, Drawing, Item, Name, Shape, Slot, View } from '../domain/types.ts'
 import { OCCASIONS, SEASONS } from '../domain/types.ts'
 import { backOf, familyOf, fitPixels } from './pixels.ts'
 
@@ -19,10 +19,12 @@ export const THUMBS: Record<Slot, Item['thumb']> = {
 export function withDrawings(catalogue: Catalogue, drawings: Drawing[]): Catalogue {
   known.clear()
   for (const d of drawings) known.set(itemIdOf(d), d)
+  // Teens name their drawings themselves, so the name is the same in every language.
+  const nameOf = (d: Drawing): Name => ({ de: d.name, en: d.name })
   const items = drawings.map((d): Item => ({
     id: itemIdOf(d),
     slot: d.slot,
-    name: d.name,
+    name: nameOf(d),
     layer: LAYERS[d.slot],
     // Each own accessory has an area of its own: the app cannot tell where it is worn.
     area: d.slot === 'top' ? 'base' : itemIdOf(d),
@@ -31,7 +33,7 @@ export function withDrawings(catalogue: Catalogue, drawings: Drawing[]): Catalog
     occasions: [...OCCASIONS],
     thumb: THUMBS[d.slot],
     own: { back: d.back },
-    colours: [{ id: 'own', name: d.name, family: familyOf(d.colour), roles: { main: d.colour } }],
+    colours: [{ id: 'own', name: nameOf(d), family: familyOf(d.colour), roles: { main: d.colour } }],
   }))
   return { ...catalogue, items: [...catalogue.items, ...items] }
 }

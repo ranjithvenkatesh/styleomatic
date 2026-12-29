@@ -8,7 +8,7 @@ import { styleNote } from '../domain/note.ts'
 import type { AvatarChoice, Catalogue, View } from '../domain/types.ts'
 import { go } from '../route.ts'
 import type { Studio } from '../studio.ts'
-import { text } from '../text.ts'
+import { nameOf, text } from '../text.ts'
 
 export function PreviewScreen({ catalogue, studio, avatar }: { catalogue: Catalogue; studio: Studio; avatar: AvatarChoice }) {
   const [view, setView] = useState<View>('front')
@@ -47,7 +47,7 @@ export function PreviewScreen({ catalogue, studio, avatar }: { catalogue: Catalo
           legend={text.preview.backgrounds}
           value={background}
           onChange={setBackground}
-          options={[{ value: '', label: text.preview.plain }, ...catalogue.backgrounds.map((b) => ({ value: b.id, label: b.name }))]}
+          options={[{ value: '', label: text.preview.plain }, ...catalogue.backgrounds.map((b) => ({ value: b.id, label: nameOf(b) }))]}
         />
       </div>
     </main>

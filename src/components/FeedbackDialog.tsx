@@ -1,9 +1,8 @@
 import { useState, type FormEvent } from 'react'
 import { LIMITS } from '../../feedback/check.ts'
 import { FeedbackError, sendFeedback, type Sent } from '../feedback.ts'
-import { text } from '../text.ts'
+import { language, text } from '../text.ts'
 import { Dialog } from './Dialog.tsx'
-import { LegalLinks } from './LegalLinks.tsx'
 
 export function FeedbackDialog({ onClose }: { onClose: () => void }) {
   const [name, setName] = useState('')
@@ -18,7 +17,7 @@ export function FeedbackDialog({ onClose }: { onClose: () => void }) {
     setSending(true)
     setProblem(undefined)
     try {
-      setSent(await sendFeedback({ name, email, message }))
+      setSent(await sendFeedback({ name, email, message, language }))
     } catch (error) {
       setProblem((error instanceof FeedbackError && text.feedback.problems[error.problem]) || text.feedback.problems.failed)
     } finally {
@@ -31,7 +30,7 @@ export function FeedbackDialog({ onClose }: { onClose: () => void }) {
       <Dialog title={text.feedback.thanks} onClose={onClose}>
         <div className="form">
           <p role="status">{sent.emailed ? text.feedback.emailed(email.trim()) : text.feedback.notEmailed}</p>
-          <p className="legal">
+          <p className="issue-link">
             <a href={sent.url} target="_blank" rel="noreferrer">
               {text.feedback.link(sent.number)}
             </a>
@@ -87,8 +86,6 @@ export function FeedbackDialog({ onClose }: { onClose: () => void }) {
           />
         </label>
         <p id="feedback-message">{text.feedback.public}</p>
-        {/* In a new tab, so that a half-written message is not lost. */}
-        <LegalLinks newTab />
         <p role="alert">{problem}</p>
         <button type="submit" className="primary" disabled={sending}>
           {sending ? text.feedback.sending : text.feedback.send}
