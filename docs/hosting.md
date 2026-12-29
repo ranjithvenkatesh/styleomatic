@@ -5,7 +5,7 @@ Run all commands in the folder with `compose.yaml`.
 
 ## Update
 
-Set the new `VERSION` in `.env`, then run:
+This gets the newest release, unless you set `VERSION` in `.env`:
 
 ```sh
 docker compose pull && docker compose up -d
@@ -15,7 +15,7 @@ People keep the old version until they accept the update message in the app.
 
 ## Go back to an older version
 
-Set the old `VERSION` and run the same command. First check that `UPGRADES` in
+Set `VERSION` in `.env` to the old version and run the same command. First check that `UPGRADES` in
 `src/storage/db.ts` has the same number of steps in both versions. If the newer
 version has more, do not go back: the old app cannot open the newer data.
 

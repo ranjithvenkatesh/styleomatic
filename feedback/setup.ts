@@ -11,9 +11,9 @@ export const setting = (name: string) => {
 }
 
 /** Call after reading every setting. */
-export function finish(file: string) {
+export function finish() {
   if (!missing.length) return
-  console.error(`Missing in ${file}: ${missing.join(', ')}`)
+  console.error(`Missing in .env: ${missing.join(', ')}`)
   process.exit(1)
 }
 

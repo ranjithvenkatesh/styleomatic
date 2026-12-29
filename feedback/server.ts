@@ -6,7 +6,7 @@ import { finish, log, mailer, serve, setting } from './setup.ts'
 const repo = setting('GITHUB_REPO')
 const token = setting('GITHUB_TOKEN')
 const sendMail = mailer()
-finish('feedback.env')
+finish()
 
 const handle = createHandler({
   createIssue: (message) => createIssue(message, repo, token),

@@ -77,43 +77,38 @@ curl -fo .env $from/.env.example
 
 `compose.yaml` tells Docker Compose what to run. You do not need to change it.
 
-**2. Change the settings in `.env`**
+**2. Fill in `.env`**
+
+All settings are in this one file. It will hold passwords, so run
+`chmod 600 .env` and never put it on GitHub.
 
 | Setting | What it is |
 | --- | --- |
-| `VERSION` | The [release](https://github.com/ranjithvenkatesh/styleomatic/releases) to run, without the `v` |
 | `PORT` | A free port on your server |
-| `COMPOSE_PROFILES` | The extras to turn on: `accounts`, `feedback`, or `accounts,feedback`. Remove the `#` in front to use it. Without it you get the app alone |
+| `COMPOSE_PROFILES` | The extras to turn on: `accounts`, `feedback`, or `accounts,feedback`. Leave it empty for the app alone |
+
+You always get the newest release. To stay on one version, set `VERSION`.
 
 **3. Set up email**
 
-Skip this step if you turned on neither extra. Both send emails, so they need a
-mailbox. Get the file for each extra you use:
-
-```sh
-curl -fo accounts.env $from/accounts.env.example
-curl -fo feedback.env $from/feedback.env.example
-chmod 600 .env *.env
-```
-
-Your email provider tells you the values for the mailbox. They go in both files:
+Skip this step if you turned on neither extra. Both use the same mailbox. Your
+email provider tells you the values:
 
 | Setting | What it is |
 | --- | --- |
 | `SMTP_HOST` | The mail server, such as `smtp.example.com` |
 | `SMTP_PORT` | `587` or `465`. The connection is always encrypted |
-| `SMTP_USER` and `SMTP_PASSWORD` | The sign-in for the mailbox |
-| `MAIL_FROM` | The sender people see, such as `Styleomatic <hello@example.com>` |
+| `SMTP_USER` | The user name of the mailbox, often its email address |
+| `SMTP_PASSWORD` | The password of the mailbox. Keep it in single quotes |
+| `MAIL_FROM` | The sender people see, such as `'Styleomatic <hello@example.com>'` |
 
-Each file also needs its own settings:
+Then fill in what your extras need:
 
-- **`accounts.env`:** set `PUBLIC_URL` to the full address of the app, such as
-  `https://example.com/styleomatic/`. The links in the emails start with it.
-- **`feedback.env`:** set `GITHUB_REPO` to the repository that gets the feedback.
-  Set `GITHUB_TOKEN` to a [fine-grained token](https://github.com/settings/personal-access-tokens/new)
-  for only that repository, with only the permission **Issues: Read and write**.
-
-Never put these files on GitHub.
+| Setting | For | What it is |
+| --- | --- | --- |
+| `PUBLIC_URL` | Accounts | The full address of the app, such as `https://example.com/styleomatic/`. The links in the emails start with it |
+| `GITHUB_REPO` | Feedback | The repository that gets the feedback |
+| `GITHUB_TOKEN` | Feedback | A [fine-grained token](https://github.com/settings/personal-access-tokens/new) for only that repository, with only the permission **Issues: Read and write** |
 
 **4. Start it**
 
