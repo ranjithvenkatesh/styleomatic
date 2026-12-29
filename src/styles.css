@@ -159,7 +159,8 @@ dialog::backdrop { background: rgb(40 30 45 / 0.45); }
 .form h3 { font-size: 1rem; margin: 0 0 0.3rem; }
 .form ol { margin: 0; padding-left: 1.3rem; display: grid; gap: 0.3rem; }
 .field { display: grid; gap: 0.3rem; font-weight: 600; }
-.field input { font: inherit; font-weight: 400; min-height: 46px; padding: 0 0.8rem; border: 1.5px solid #8a7f8f; border-radius: 12px; background: var(--card); color: inherit; }
+.field input, .field textarea { font: inherit; font-weight: 400; min-height: 46px; padding: 0 0.8rem; border: 1.5px solid #8a7f8f; border-radius: 12px; background: var(--card); color: inherit; }
+.field textarea { min-height: 8rem; padding-block: 0.6rem; resize: vertical; }
 .toast { position: fixed; z-index: 5; left: 50%; top: calc(4.2rem + env(safe-area-inset-top)); translate: -50% 0; max-width: calc(100vw - 2rem); padding: 0.7rem 1.1rem; border-radius: 16px; background: var(--ink); color: #fff; text-align: center; }
 .toast:empty { display: none; }
 

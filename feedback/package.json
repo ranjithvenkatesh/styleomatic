@@ -1,0 +1,11 @@
+{
+  "name": "styleomatic-feedback",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node server.ts"
+  },
+  "dependencies": {
+    "nodemailer": "^11.4.1"
+  }
+}

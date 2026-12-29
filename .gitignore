@@ -4,5 +4,6 @@ test-results/
 playwright-report/
 __pycache__/
 .env
+feedback.env
 legal/
 .DS_Store

@@ -3,6 +3,7 @@ FROM --platform=$BUILDPLATFORM node:26-alpine AS build
 ARG BASE_PATH=/styleomatic/
 WORKDIR /app
 COPY package.json package-lock.json ./
+COPY feedback/package.json feedback/
 RUN npm ci
 COPY . .
 RUN BASE_PATH="$BASE_PATH" npm run build \
@@ -10,7 +11,24 @@ RUN BASE_PATH="$BASE_PATH" npm run build \
  && cp -r dist/. "/out/www$BASE_PATH" \
  && sed "s|__BASE__|$BASE_PATH|g" docker/nginx.conf > /out/nginx.conf
 
-FROM nginxinc/nginx-unprivileged:1.31-alpine-slim
+# The small service behind the feedback form: docker build --target feedback
+FROM node:26-alpine AS feedback
+WORKDIR /app
+COPY package.json package-lock.json ./
+COPY feedback/package.json feedback/
+# npm is only needed here. Without it the image has less that can go out of date.
+RUN apk upgrade --no-cache \
+ && npm ci --omit=dev --workspace feedback \
+ && rm -rf /usr/local/lib/node_modules /usr/local/bin/npm /usr/local/bin/npx /root/.npm
+COPY feedback/*.ts feedback/
+USER node
+WORKDIR /app/feedback
+EXPOSE 8081
+HEALTHCHECK --interval=30s --timeout=3s --start-period=5s \
+  CMD wget -qO- http://127.0.0.1:8081/ || exit 1
+CMD ["node", "server.ts"]
+
+FROM nginxinc/nginx-unprivileged:1.31-alpine-slim AS app
 # The base image can be weeks old, so fetch the security updates released since.
 USER root
 RUN apk upgrade --no-cache

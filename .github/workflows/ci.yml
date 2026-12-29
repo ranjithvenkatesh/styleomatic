@@ -66,11 +66,21 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with: { persist-credentials: false }
       - run: docker build -t styleomatic:test .
+      - run: docker build -t styleomatic-feedback:test --target feedback .
       - run: docker/smoke-test.sh styleomatic:test
+      - run: docker/smoke-test-feedback.sh styleomatic:test styleomatic-feedback:test
       - name: Scan for known security holes that have a fix
         uses: anchore/scan-action@11983a512817154c80a9db660c1a184be7513ed6 # v7.4.3
         with:
           image: styleomatic:test
+          severity-cutoff: high
+          only-fixed: true
+          fail-build: true
+          output-format: table
+      - name: Scan the feedback image too
+        uses: anchore/scan-action@11983a512817154c80a9db660c1a184be7513ed6 # v7.4.3
+        with:
+          image: styleomatic-feedback:test
           severity-cutoff: high
           only-fixed: true
           fail-build: true

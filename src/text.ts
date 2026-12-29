@@ -1,4 +1,5 @@
 import type { BackupProblem } from './backup/backup.ts'
+import type { FeedbackProblem } from '../feedback/check.ts'
 import type { StyleNote } from './domain/note.ts'
 import type { Family, Occasion, Season, Slot } from './domain/types.ts'
 import type { DrawingProblem } from './own/canvas.ts'
@@ -229,6 +230,32 @@ export const text = {
       newer: 'Diese Sicherung stammt aus einer neueren Version. Aktualisiere erst die App. Es wurde nichts geändert.',
       size: 'Diese Datei ist zu groß. Es wurde nichts geändert.',
     } satisfies Record<BackupProblem, string>,
+  },
+
+  feedback: {
+    title: 'Feedback',
+    why: 'Fehlt dir etwas oder klappt etwas nicht? Schreib es uns.',
+    open: 'Feedback geben',
+    public: 'Deine Nachricht kann jeder im Internet auf GitHub lesen. Schreib nichts Privates hinein, auch nicht über andere.',
+    name: 'Name',
+    nameHint: 'Dein Vorname oder ein Spitzname reicht.',
+    email: 'E-Mail',
+    emailHint: 'Dorthin schicken wir dir den Link zu deinem Feedback. Name und E-Mail werden nicht veröffentlicht.',
+    message: 'Deine Nachricht',
+    send: 'Abschicken',
+    sending: 'Wird gesendet …',
+    thanks: 'Danke für dein Feedback!',
+    emailed: (email: string) => `Wir haben den Link an ${email} geschickt.`,
+    notEmailed: 'Dein Feedback ist angekommen, aber die E-Mail ließ sich nicht verschicken. Merk dir am besten den Link.',
+    link: (n: number) => `Dein Feedback ansehen (Nr. ${n})`,
+    problems: {
+      name: 'Bitte nimm für den Namen nur Buchstaben und Zahlen.',
+      email: 'Diese E-Mail-Adresse stimmt nicht ganz. Schau noch einmal nach.',
+      message: 'Schreib bitte eine Nachricht mit höchstens 2000 Zeichen.',
+      contact: 'In deiner Nachricht steht eine E-Mail-Adresse oder Telefonnummer. Nimm sie heraus, denn die Nachricht ist öffentlich.',
+      busy: 'Gerade kommt sehr viel Feedback an. Versuche es später noch einmal.',
+      failed: 'Das hat nicht geklappt. Prüfe deine Internetverbindung und versuche es später noch einmal.',
+    } satisfies Record<FeedbackProblem, string>,
   },
 
   note(note: StyleNote): string {
