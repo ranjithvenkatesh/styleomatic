@@ -1,4 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
+import type { Session } from '../accounts/protocol.ts'
+import { AccountError, deleteAccount, endSession, exchange } from './account.ts'
 import { makeBackup, type Backup } from './backup/backup.ts'
 import { change, mapHistory, redo, startHistory, undo, type History } from './domain/history.ts'
 import { blankOutfit, restore } from './domain/outfit.ts'
@@ -9,7 +11,8 @@ import { dropOwn } from './drawings.ts'
 import { askForLastingStorage } from './install.ts'
 import { itemIdOf, withDrawings } from './own/registry.ts'
 import { go } from './route.ts'
-import { deleteStorage, openStorage, type Settings, type Storage } from './storage/db.ts'
+import { deleteStorage, openStorage, type Account, type Settings, type Storage } from './storage/db.ts'
+import { useSync } from './sync.ts'
 import { forgetLanguage, text } from './text.ts'
 
 const pick = <T,>(list: readonly T[]): T => list[Math.floor(Math.random() * list.length)]!
@@ -45,6 +48,7 @@ export function useStudio(builtIn: Catalogue) {
   const [drawings, setDrawings] = useState<Drawing[]>([])
   const [hints, setHints] = useState<Hints>({})
   const [message, setMessage] = useState<string>()
+  const [account, setAccount] = useState<Account>()
   /** Goes up when all data was replaced, so everything is read again. */
   const [round, setRound] = useState(0)
   const catalogue = useMemo(() => withDrawings(builtIn, drawings), [builtIn, drawings])
@@ -54,15 +58,16 @@ export function useStudio(builtIn: Catalogue) {
     let opened: Storage | undefined
     const load = async () => {
       opened = await openStorage()
-      const [a, notes, draft, saved, own, lastBackup, installHintSeen, backupHintAfter] = await Promise.all([
+      const [a, notes, draft, saved, own, lastBackup, installHintSeen, backupHintAfter, signedIn] = await Promise.all([
         opened.get('avatar'), opened.get('styleNotes'), opened.get('draft'), opened.looks(), opened.drawings(),
-        opened.get('lastBackup'), opened.get('installHintSeen'), opened.get('backupHintAfter'),
+        opened.get('lastBackup'), opened.get('installHintSeen'), opened.get('backupHintAfter'), opened.get('account'),
       ])
       if (!active) return opened.close()
       setAvatarState(validAvatar(builtIn, a))
       setStyleNotesState(notes ?? true)
       setLooks(saved)
       setDrawings(own)
+      setAccount(signedIn)
       setHints({
         ...(lastBackup && { lastBackup }),
         ...(installHintSeen && { installHintSeen }),
@@ -92,6 +97,30 @@ export function useStudio(builtIn: Catalogue) {
     [storage],
   )
 
+  /** Undo must not bring a deleted drawing back. */
+  const forgetDrawings = (ids: string[]) => {
+    const gone = new Set(ids.map((id) => itemIdOf({ id })))
+    setHistory((h) =>
+      mapHistory(h, (o) => (o.some((w) => gone.has(w.item)) ? restore(catalogue, o.filter((w) => !gone.has(w.item))) : o)),
+    )
+    for (const id of gone) dropOwn(id)
+  }
+
+  const { syncState, syncNow, syncSoon } = useSync(
+    storage,
+    account,
+    exchange,
+    async (gone) => {
+      if (!storage) return
+      const [a, saved, own] = [await storage.get('avatar'), await storage.looks(), await storage.drawings()]
+      setAvatarState(validAvatar(builtIn, a))
+      setLooks(saved)
+      setDrawings(own)
+      if (gone.length) forgetDrawings(gone)
+    },
+    () => setAccount((old) => old && { ...old, signedOut: true }),
+  )
+
   const outfit = history.present
   useEffect(() => {
     if (hasDraft) remember('draft', { outfit: [...outfit], ...(lookId && { lookId }) })
@@ -103,6 +132,7 @@ export function useStudio(builtIn: Catalogue) {
       setAvatar(next: AvatarChoice) {
         setAvatarState(next)
         remember('avatar', next)
+        syncSoon()
       },
       setStyleNotes(on: boolean) {
         setStyleNotesState(on)
@@ -125,7 +155,7 @@ export function useStudio(builtIn: Catalogue) {
           return next
         }),
     }),
-    [catalogue, remember],
+    [catalogue, remember, syncSoon],
   )
 
   /** Write to the device first and show the result only once it is safe there. */
@@ -138,6 +168,7 @@ export function useStudio(builtIn: Catalogue) {
       await work(storage)
       setLooks(await storage.looks())
       setDrawings(await storage.drawings())
+      syncSoon()
       return true
     } catch {
       setMessage(failed)
@@ -150,13 +181,27 @@ export function useStudio(builtIn: Catalogue) {
     remember(key, value)
   }
 
+  /** Empty this device and start again. */
+  const clearDevice = async (done: string) => {
+    storage?.close()
+    try {
+      await deleteStorage()
+      dropOwn()
+      setMessage(done)
+      go('start')
+    } catch {
+      setMessage(text.settings.deleteFailed)
+    }
+    setRound((n) => n + 1)
+  }
+
   const currentLook = looks.find((l) => l.id === lookId)
 
   return {
     loaded: storage !== undefined,
     ...hints,
     catalogue, drawings,
-    avatar, outfit, locked, looks, currentLook, hasDraft, styleNotes, message,
+    avatar, outfit, locked, looks, currentLook, hasDraft, styleNotes, message, account, syncState,
     canUndo: history.past.length > 0,
     canRedo: history.future.length > 0,
     ...actions,
@@ -198,10 +243,7 @@ export function useStudio(builtIn: Catalogue) {
       store((s) => s.putDrawing({ ...drawing, ...details }), text.drawings.saveFailed),
     async deleteDrawing(drawing: Drawing) {
       if (!(await store((s) => s.deleteDrawing(drawing.id), text.drawings.saveFailed))) return
-      const id = itemIdOf(drawing)
-      // Undo must not bring it back.
-      setHistory((h) => mapHistory(h, (o) => (o.some((w) => w.item === id) ? restore(catalogue, o.filter((w) => w.item !== id)) : o)))
-      dropOwn(id)
+      forgetDrawings([drawing.id])
     },
 
     installHintDone: () => hint('installHintSeen', true),
@@ -233,19 +275,40 @@ export function useStudio(builtIn: Catalogue) {
       setMessage(text.settings.imported)
       go('looks')
     },
-    /** Removes only what this app stored. Other apps on the domain keep theirs. */
-    async deleteEverything() {
-      storage?.close()
+    async signIn(session: Session) {
+      if (!storage) return setMessage(text.storageFailed)
       try {
-        await deleteStorage()
-        dropOwn()
-        forgetLanguage()
-        setMessage(text.settings.deleted)
-        go('start')
+        await storage.startAccount(session)
+        setAccount(await storage.get('account'))
+        setMessage(text.account.welcome)
       } catch {
-        setMessage(text.settings.deleteFailed)
+        setMessage(text.storageFailed)
       }
-      setRound((n) => n + 1)
+    },
+    /** The looks stay in the account and leave this device, because others may use it too. */
+    async signOut() {
+      if (!account?.signedOut) {
+        if (!(await syncNow())) return setMessage(text.account.signOutFailed)
+        try {
+          await endSession()
+        } catch {
+          return setMessage(text.account.signOutFailed)
+        }
+      }
+      await clearDevice(text.account.signedOut)
+    },
+    /** Removes only what this app stored, here and in the account. Other apps on the domain keep theirs. */
+    async deleteEverything() {
+      if (account) {
+        try {
+          await deleteAccount()
+        } catch (error) {
+          const again = error instanceof AccountError && error.problem === 'signedOut'
+          return setMessage(again ? text.account.signInFirst : text.account.deleteFailed)
+        }
+      }
+      forgetLanguage()
+      await clearDevice(text.settings.deleted)
     },
   }
 }

@@ -24,7 +24,16 @@ export function StartScreen({ catalogue, studio, avatar }: { catalogue: Catalogu
         </button>
         <IconButton name="settings" label={text.settings.title} onClick={() => go('settings')} />
       </header>
-      {backupDue({ ...studio, hintAfter: studio.backupHintAfter }, new Date()) && (
+      {studio.account?.signedOut && (
+        <aside className="reminder" aria-label={text.account.title}>
+          <p>{text.account.ended}</p>
+          <button type="button" onClick={() => go('settings')}>
+            {text.account.signIn}
+          </button>
+        </aside>
+      )}
+      {/* With an account everything is already safe somewhere else. */}
+      {!studio.account && backupDue({ ...studio, hintAfter: studio.backupHintAfter }, new Date()) && (
         <aside className="reminder" aria-label={text.settings.backup}>
           <p>{text.settings.remind}</p>
           <div className="row">

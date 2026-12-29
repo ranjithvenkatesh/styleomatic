@@ -18,7 +18,7 @@ type Cleaned = Pick<Drawing, 'image' | 'colour'>
 const canvas = () => import('../own/canvas.ts')
 
 /** Get a template, choose a picture, check the result, name it. */
-export function AddDrawingDialog({ slot, onAdd, onClose }: { slot: Slot; onAdd: (d: Cleaned & DrawingDetails) => void; onClose: () => void }) {
+export function AddDrawingDialog({ slot, synced, onAdd, onClose }: { slot: Slot; synced: boolean; onAdd: (d: Cleaned & DrawingDetails) => void; onClose: () => void }) {
   const [cleaned, setCleaned] = useState<Cleaned>()
   const [status, setStatus] = useState<string>()
   const [busy, setBusy] = useState(false)
@@ -65,7 +65,7 @@ export function AddDrawingDialog({ slot, onAdd, onClose }: { slot: Slot; onAdd: 
           <DrawingForm slot={slot} start={{ name: text.drawings.defaultName, back: slot !== 'accessories' }} action={text.drawings.add} onSave={(d) => onAdd({ ...cleaned, ...d })} onClose={onClose} />
         ) : (
           <>
-            <p className="hint">{text.drawings.private}</p>
+            <p className="hint">{synced ? text.drawings.privateAccount : text.drawings.private}</p>
             <button type="button" className="quiet" onClick={onClose}>
               {text.cancel}
             </button>

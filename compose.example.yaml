@@ -29,3 +29,21 @@ services:
     mem_limit: 128m
     pids_limit: 100
     logging: *logging
+
+  # Accounts that keep looks and drawings. Starts only with COMPOSE_PROFILES=accounts in .env.
+  accounts:
+    profiles: [accounts]
+    image: ghcr.io/ranjithvenkatesh/styleomatic-accounts:${VERSION}
+    restart: unless-stopped
+    env_file: [{ path: accounts.env, required: false }]
+    # Everything people save is in here. Back it up, and never run "docker compose down -v".
+    volumes: ["accounts:/data"]
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 256m
+    pids_limit: 100
+    logging: *logging
+
+volumes:
+  accounts:

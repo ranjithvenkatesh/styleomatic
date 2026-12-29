@@ -1,6 +1,7 @@
 import type { IncomingMessage, ServerResponse } from 'node:http'
 import { check, type Feedback, type FeedbackProblem } from './check.ts'
 import type { Issue } from './github.ts'
+import { readJson, reason } from './http.ts'
 
 export interface Services {
   createIssue: (message: string) => Promise<Issue>
@@ -9,29 +10,6 @@ export interface Services {
   log: (line: string) => void
   /** Stops a flood of issues and emails. nginx also limits each visitor. */
   perDay: number
-}
-
-const MAX_BYTES = 16_384
-
-async function readJson(request: IncomingMessage): Promise<unknown> {
-  const parts: Buffer[] = []
-  let size = 0
-  for await (const part of request as AsyncIterable<Buffer>) {
-    size += part.length
-    if (size > MAX_BYTES) return undefined
-    parts.push(part)
-  }
-  try {
-    return JSON.parse(Buffer.concat(parts).toString('utf8'))
-  } catch {
-    return undefined
-  }
-}
-
-/** Mail and network errors can quote the address, so only their code is logged. */
-const reason = (error: unknown) => {
-  const { code, responseCode } = error as { code?: unknown; responseCode?: unknown }
-  return [code, responseCode].filter((v) => typeof v === 'string' || typeof v === 'number').join(' ') || 'unknown error'
 }
 
 export function createHandler({ createIssue, sendMail, log, perDay }: Services) {
@@ -51,7 +29,7 @@ export function createHandler({ createIssue, sendMail, log, perDay }: Services) 
     // A page on another site cannot send this type without asking first.
     if (!request.headers['content-type']?.startsWith('application/json')) return refuse(415, 'failed')
 
-    const feedback = check(await readJson(request))
+    const feedback = check(await readJson(request, 16_384))
     if (typeof feedback === 'string') return refuse(422, feedback)
 
     const now = new Date().toISOString().slice(0, 10)

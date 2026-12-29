@@ -18,14 +18,21 @@ for teens from 13 to 17. The app is in German and English.
 - Save everything in one zip file and open it on a new phone.
 - Use the app in German or English. It starts in the language of the phone, and
   you can change it.
+- Create an account to have everything on several devices, if the server has that
+  turned on.
 - Send feedback, if the server has that turned on.
 
 ## Privacy
 
-There are no accounts, no ads and no tracking. Outfits and drawings stay on the
-person's own device. The server only sends the app's files.
+There are no ads and no tracking. Without an account, outfits and drawings stay on
+the person's own device, and the server only sends the app's files.
 
-The feedback form is the one exception. The message becomes a public GitHub
+Accounts are optional, for the server and for each person. With one, the server
+stores the email address, outfits, drawings and avatar. People under 16 are told
+that they need a parent's consent. The app does not check this. Deleting
+everything in the settings also deletes the account.
+
+If the feedback form is on, the message becomes a public GitHub
 issue. The name and the email address are used only for one email with the link
 to that issue. They are not published, stored or logged by the app.
 
@@ -138,6 +145,39 @@ them are refused. Nobody checks a message before it is public, so look at new
 issues regularly. When the token runs out, the form stops working until you put
 in a new one.
 
+### Turn on accounts
+
+Without this step the app works as before and does not offer accounts. With it,
+people can sign up with their email address. There are no passwords: each sign-in
+sends a code by email.
+
+1. Copy `accounts.env.example` to the server as `accounts.env`. Fill in the
+   mailbox that sends the codes, then run `chmod 600 accounts.env`.
+2. In `.env`, set `COMPOSE_PROFILES=accounts`, or
+   `COMPOSE_PROFILES=feedback,accounts` for both.
+3. Run `docker compose up -d`, then create an account in the app. If something
+   goes wrong, look at `docker compose logs accounts`.
+
+You now store personal data of young people. Back it up every day, and keep the
+copies as safe as the server:
+
+```sh
+docker compose exec accounts node -e "new (require('node:sqlite').DatabaseSync)('/data/accounts.db').exec(\"VACUUM INTO '/data/copy.db'\")"
+docker compose cp accounts:/data/copy.db accounts-backup.db
+docker compose exec accounts rm /data/copy.db
+```
+
+To put a copy back, run `docker compose stop accounts`, then:
+
+```sh
+docker compose run --rm --no-deps -v ./accounts-backup.db:/copy.db:ro accounts \
+  sh -c 'rm -f /data/accounts.db*; cat /copy.db > /data/accounts.db'
+docker compose up -d
+```
+
+At most 300 emails are sent in a day, and 5 in an hour to one address. An account
+holds up to 100 MB.
+
 ### Update
 
 Set the new `VERSION` in `.env`, then run:
@@ -180,6 +220,8 @@ docker build --build-arg BASE_PATH=/style/ -t styleomatic .
 | `src/backup/` | The zip file |
 | `src/storage/` | Saving on the device |
 | `feedback/` | The small service that turns feedback into GitHub issues |
+| `accounts/` | The small service that stores accounts and what is in them |
+| `src/sync.ts` | Keeping the device and the account the same |
 | `src/text/` | All text in the app, one file for each language |
 
 ### Add a piece of clothing
@@ -203,7 +245,8 @@ You can also draw the item once in `illustrations/items.py` and run
 2. Copy `src/text/en.ts`, translate it, and add it to `src/text.ts`.
 3. Add its button in `src/components/LanguageChoice.tsx`, and each name in
    `catalogue/catalogue.json`.
-4. Add its email in `feedback/mail.ts`, and accept its code in `feedback/check.ts`.
+4. Add its emails in `feedback/mail.ts` and `accounts/mail.ts`, and accept its code
+   in `feedback/check.ts` and `accounts/check.ts`.
 
 `npm run build` tells you what is still missing.
 
@@ -211,11 +254,13 @@ You can also draw the item once in `illustrations/items.py` and run
 
 Push a tag such as `v1.0.0`. GitHub runs all tests, checks the image for known
 security problems, and publishes it as
-`ghcr.io/ranjithvenkatesh/styleomatic:1.0.0`, and the feedback service as
-`ghcr.io/ranjithvenkatesh/styleomatic-feedback:1.0.0`.
+`ghcr.io/ranjithvenkatesh/styleomatic:1.0.0`, and the two services as
+`ghcr.io/ranjithvenkatesh/styleomatic-feedback:1.0.0` and
+`ghcr.io/ranjithvenkatesh/styleomatic-accounts:1.0.0`.
 
 Never change or remove an old step in `UPGRADES` in `src/storage/db.ts`. People
-would lose their saved outfits.
+would lose their saved outfits. The same goes for `UPGRADES` in
+`accounts/store.ts`.
 
 ## Licence
 

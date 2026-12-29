@@ -1,3 +1,5 @@
+import type { AccountProblem } from '../../accounts/protocol.ts'
+import type { SyncState } from '../sync.ts'
 import type { BackupProblem } from '../backup/backup.ts'
 import type { FeedbackProblem } from '../../feedback/check.ts'
 import type { StyleNote } from '../domain/note.ts'
@@ -153,6 +155,7 @@ export const de = {
     pickOther: 'Anderes Bild auswählen',
     working: 'Einen Moment …',
     private: 'Deine Zeichnung bleibt auf diesem Gerät. Niemand sonst sieht sie.',
+    privateAccount: 'Deine Zeichnung wird auch in deinem Konto gespeichert. Niemand sonst sieht sie in der App.',
     preview: 'So sieht deine Zeichnung aus',
     defaultName: 'Meine Zeichnung',
     fromBehind: 'Auch von hinten zu sehen',
@@ -228,6 +231,53 @@ export const de = {
       newer: 'Diese Sicherung stammt aus einer neueren Version. Aktualisiere erst die App. Es wurde nichts geändert.',
       size: 'Diese Datei ist zu groß. Es wurde nichts geändert.',
     } satisfies Record<BackupProblem, string>,
+  },
+
+  account: {
+    title: 'Konto',
+    why: 'Mit einem Konto hast du deine Looks, Zeichnungen und deinen Avatar auf all deinen Geräten. Die App geht auch ohne.',
+    register: 'Konto anlegen',
+    signIn: 'Anmelden',
+    have: 'Ich habe schon ein Konto',
+    parents: 'Bist du unter 16? Dann brauchst du die Zustimmung eines Elternteils, um ein Konto anzulegen.',
+    email: 'E-Mail',
+    emailHint: 'Dorthin schicken wir dir einen Code. Ein Passwort brauchst du nicht.',
+    stored: 'Mit dem Konto werden deine E-Mail-Adresse, Looks, Zeichnungen und dein Avatar auf unserem Server gespeichert.',
+    sendCode: 'Code schicken',
+    working: 'Einen Moment …',
+    codeTitle: 'Code eingeben',
+    codeSent: (email: string) => `Wir haben eine E-Mail an ${email} geschickt. Sie ist nicht da? Schau auch im Spam nach.`,
+    code: 'Code aus der E-Mail',
+    sendAgain: 'Neuen Code schicken',
+    welcome: 'Du bist angemeldet. Deine Looks werden jetzt im Konto gespeichert.',
+    signedInAs: (email: string) => `Angemeldet als ${email}`,
+    states: {
+      saving: 'Wird im Konto gespeichert …',
+      saved: 'Alles ist im Konto gespeichert.',
+      waiting: 'Noch nicht alles ist im Konto. Das wird nachgeholt, sobald du Internet hast.',
+      full: 'Dein Konto ist voll. Lösche Zeichnungen, die du nicht mehr brauchst.',
+    } satisfies Record<SyncState, string>,
+    ended: 'Du bist nicht mehr angemeldet. Melde dich wieder an, damit deine Looks im Konto gespeichert werden.',
+    signOut: 'Abmelden',
+    signOutAsk: 'Abmelden?',
+    signOutDetail: 'Deine Looks bleiben im Konto und verschwinden von diesem Gerät.',
+    signOutLoses: 'Alles verschwindet von diesem Gerät. Was noch nicht im Konto ist, geht verloren.',
+    signedOut: 'Du bist abgemeldet.',
+    signOutFailed: 'Das Abmelden hat nicht geklappt, weil noch nicht alles im Konto ist. Prüfe deine Internetverbindung.',
+    dataWhere: (looks: number, drawings: number) => `Alles liegt auf diesem Gerät und in deinem Konto: ${counted(looks, drawings)}.`,
+    deleteDetail:
+      'Dein Konto und alles darin wird gelöscht, auf diesem Gerät und auf dem Server. Das lässt sich nicht rückgängig machen.',
+    deleteFailed: 'Das Löschen hat nicht geklappt. Prüfe deine Internetverbindung und versuche es noch einmal.',
+    signInFirst: 'Melde dich erst wieder an. Dann kannst du dein Konto löschen.',
+    problems: {
+      email: 'Diese E-Mail-Adresse stimmt nicht ganz. Schau noch einmal nach.',
+      code: 'Dieser Code stimmt nicht. Schau noch einmal nach.',
+      expired: 'Dieser Code gilt nicht mehr. Lass dir einen neuen schicken.',
+      busy: 'Das waren gerade zu viele Versuche. Versuche es später noch einmal.',
+      full: 'Dein Konto ist voll.',
+      signedOut: 'Melde dich noch einmal an.',
+      failed: 'Das hat nicht geklappt. Prüfe deine Internetverbindung und versuche es später noch einmal.',
+    } satisfies Record<AccountProblem, string>,
   },
 
   feedback: {
